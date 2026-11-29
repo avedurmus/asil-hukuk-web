@@ -8,6 +8,12 @@ export interface Service {
     shortDescription: string;
     /** Arama sonuçlarında görünen başlık; yerel arama ifadesini (Kartal) içerir. */
     seoTitle: string;
+    /**
+     * Hizmet sayfasının H1 başlığı: aranan ifadenin kendisi ("Kartal Boşanma
+     * Avukatı"). Sade ve olgusal tutulur; "en iyi", "uzman" gibi reklam
+     * niteliğindeki sıfatlar kullanılmaz (Avukatlık Kanunu m. 55).
+     */
+    heading: string;
     /** Arama sonuçlarında görünen açıklama (≈150-160 karakter). */
     seoDescription: string;
     /** Hizmet sayfasında listelenecek ilgili blog kategorileri. */
@@ -33,13 +39,14 @@ export const services: Service[] = [
         id: "bosanma-ve-aile-hukuku",
         title: "Boşanma ve Aile Hukuku",
         shortDescription: "Boşanma, velayet, nafaka, mal paylaşımı ve düğün takıları. Haklarınızı anlatır, davanızı baştan sona takip ederiz.",
-        seoTitle: "Kartal Boşanma Avukatı: Anlaşmalı ve Çekişmeli Dava",
+        seoTitle: "Kartal Boşanma Avukatı: Anlaşmalı, Çekişmeli Dava",
+        heading: "Kartal Boşanma Avukatı",
         seoDescription: "Kartal boşanma avukatı Av. Emre Durmuş: anlaşmalı ve çekişmeli boşanma, velayet, nafaka ve mal paylaşımı davaları. Anadolu Adliyesi. Randevu: 0530 432 20 25",
         blogCategories: ["Aile Hukuku"],
         faqCategories: ["Aile Hukuku"],
         icon: Users,
         detailContent: {
-            intro: "Aile hukuku, bireylerin en hassas süreçlerini kapsayan ve uzmanlık gerektiren bir alandır. Asil Hukuk olarak, boşanma ve aile hukuku kapsamındaki tüm uyuşmazlıklarda müvekkillerimizin haklarını korurken, sürecin psikolojik ve sosyal etkilerini de gözeterek en sağlıklı çözüme ulaşmayı hedefliyoruz.",
+            intro: "Aile hukuku, bireylerin en hassas süreçlerini kapsayan ve özen gerektiren bir alandır. Asil Hukuk olarak, boşanma ve aile hukuku kapsamındaki tüm uyuşmazlıklarda müvekkillerimizin haklarını korurken, sürecin psikolojik ve sosyal etkilerini de gözeterek en sağlıklı çözüme ulaşmayı hedefliyoruz.",
             features: [
                 "Anlaşmalı ve Çekişmeli Boşanma Davaları",
                 "Velayet ve Nafaka Talepleri",
@@ -82,6 +89,7 @@ export const services: Service[] = [
         title: "Ceza Hukuku",
         shortDescription: "İfadeye mi çağrıldınız, hakkınızda dava mı açıldı ya da bir suçun mağduru musunuz? Karakoldan duruşmaya kadar yanınızdayız.",
         seoTitle: "Kartal Ceza Avukatı: İfade, Tutuklama ve Savunma",
+        heading: "Kartal Ceza Avukatı",
         seoDescription: "Kartal ceza avukatı: ifade, gözaltı ve tutuklamaya itiraz, ağır ceza ve asliye ceza davalarında savunma. Anadolu Adliyesi'nde müdafilik. Tel: 0530 432 20 25",
         blogCategories: ["Ceza Hukuku"],
         faqCategories: ["Ceza Hukuku"],
@@ -125,7 +133,8 @@ export const services: Service[] = [
         id: "ticaret-ve-sirketler-hukuku",
         title: "Ticaret ve Şirketler Hukuku",
         shortDescription: "Şirket kurarken, sözleşme imzalarken ya da alacağınızı tahsil edemediğinizde işletmenizi hukuki risklere karşı koruruz.",
-        seoTitle: "Kartal Ticaret Avukatı: Şirket, Sözleşme ve Alacak",
+        seoTitle: "Kartal Ticaret Avukatı: Şirket, Sözleşme, Alacak",
+        heading: "Kartal Ticaret Avukatı",
         seoDescription: "Kartal ticaret avukatı: şirket kuruluşu, genel kurul, ticari sözleşmeler, çek-senet, alacak tahsili, haksız rekabet ve konkordato. Randevu: 0530 432 20 25",
         blogCategories: ["Ticaret Hukuku"],
         faqCategories: ["İcra ve Ticaret Hukuku"],
@@ -170,6 +179,7 @@ export const services: Service[] = [
         title: "İcra Hukuku",
         shortDescription: "Ödeme emri mi geldi, maaşınıza ya da evinize haciz mi konuldu, alacağınızı mı tahsil edemiyorsunuz? Borçlu veya alacaklı olarak icra sürecinde yanınızdayız.",
         seoTitle: "Kartal İcra Avukatı: Takip, İtiraz ve Haciz",
+        heading: "Kartal İcra Avukatı",
         seoDescription: "Kartal icra avukatı: icra takibi, ödeme emrine itiraz, maaş ve emekli maaşı haczi, evin haczi (meskeniyet) ve menfi tespit davası. Randevu: 0530 432 20 25",
         blogCategories: ["İcra Hukuku"],
         faqCategories: [],
@@ -277,6 +287,7 @@ export const services: Service[] = [
         title: "Gayrimenkul Hukuku",
         shortDescription: "Kiracı çıkarma, kira artışı, tapu ve ortak mülk sorunları. Ev sahibi ya da kiracı olarak haklarınızı koruruz.",
         seoTitle: "Kartal Kira ve Gayrimenkul Avukatı: Tahliye, Tapu",
+        heading: "Kartal Kira ve Gayrimenkul Avukatı",
         seoDescription: "Kartal kira ve gayrimenkul avukatı: kiracı tahliyesi, kira tespiti ve artışı, tapu iptal ve tescil, ortaklığın giderilmesi, önalım ve kat karşılığı davaları.",
         blogCategories: ["Gayrimenkul Hukuku"],
         faqCategories: ["Gayrimenkul ve Kira Hukuku", "Kentsel Dönüşüm"],
@@ -325,6 +336,7 @@ export const services: Service[] = [
         title: "Miras Hukuku",
         shortDescription: "Veraset ilamı, mirasın reddi, miras paylaşımı, vasiyetname ve mirastan mal kaçırma davaları. Mirasçı olarak haklarınızı anlatır, süreci baştan sona takip ederiz.",
         seoTitle: "Kartal Miras Avukatı: Miras Paylaşımı ve Davaları",
+        heading: "Kartal Miras Avukatı",
         seoDescription: "Kartal miras avukatı: veraset ilamı, mirasın reddi, miras paylaşımı, tenkis, muris muvazaası ve vasiyetname iptali davaları. Randevu: 0530 432 20 25",
         blogCategories: ["Miras Hukuku"],
         faqCategories: ["Miras Hukuku"],
@@ -431,6 +443,7 @@ export const services: Service[] = [
         title: "İş ve Sosyal Güvenlik Hukuku",
         shortDescription: "İşten mi çıkarıldınız, maaşınız, fazla mesainiz veya tazminatınız mı ödenmedi? İşe iade ve alacak davalarında yanınızdayız.",
         seoTitle: "Kartal İş Avukatı: İşe İade ve Kıdem Tazminatı",
+        heading: "Kartal İş Avukatı",
         seoDescription: "Kartal iş avukatı: işe iade, kıdem ve ihbar tazminatı, fazla mesai, yıllık izin, iş kazası ve hizmet tespiti davaları; işçi ve işverene destek. 0530 432 20 25",
         blogCategories: ["İş Hukuku"],
         faqCategories: ["İş Hukuku"],
@@ -475,6 +488,7 @@ export const services: Service[] = [
         title: "Arabuluculuk",
         shortDescription: "Mahkemeye gitmeden, daha kısa sürede ve daha az masrafla anlaşmanın yolu. İş, kira ve ticari anlaşmazlıklarda kayıtlı arabulucu olarak görev yapıyoruz.",
         seoTitle: "Kartal Arabulucu: İş, Kira ve Ticari Arabuluculuk",
+        heading: "Kartal Arabulucu",
         seoDescription: "Kartal'da kayıtlı arabulucu Av. Emre Durmuş: iş, kira, ticari ve tüketici uyuşmazlıklarında zorunlu ve ihtiyari arabuluculuk. Randevu: 0530 432 20 25",
         blogCategories: ["Arabuluculuk"],
         faqCategories: [],

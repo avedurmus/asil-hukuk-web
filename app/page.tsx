@@ -100,7 +100,7 @@ export default function Home() {
                 <PodcastStrip episode={latestEpisode} />
 
                 {/* --- ÇALIŞMA ALANLARI --- */}
-                <section id="uzmanliklar" className="border-t border-slate-200/70 bg-white py-20 dark:border-slate-800 dark:bg-slate-900 lg:py-24">
+                <section id="calisma-alanlari" className="border-t border-slate-200/70 bg-white py-20 dark:border-slate-800 dark:bg-slate-900 lg:py-24">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading
                             eyebrow="Çalışma Alanlarımız"

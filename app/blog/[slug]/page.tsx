@@ -7,6 +7,7 @@ import type { BlogPost } from "@/data/blogPosts";
 import { getAllPosts, getPost } from "@/lib/posts";
 import { getEpisodeForPost } from "@/lib/podcast";
 import { faqs } from "@/data/faq";
+import { services } from "@/data/services";
 import {
     Calendar,
     Clock,
@@ -101,6 +102,9 @@ export default async function BlogPostPage({ params }: Props) {
 
     const episode = getEpisodeForPost(post.id);
     const relatedFaqs = faqs.filter((faq) => faq.relatedPostId === post.id).slice(0, 4);
+    // Yazının ait olduğu çalışma alanı sayfası: her yazı, aramada hedeflenen
+    // hizmet sayfasına ("Kartal Boşanma Avukatı" vb.) iç bağlantı verir.
+    const relatedService = services.find((service) => service.blogCategories.includes(post.category));
 
     const jsonLd = {
         "@context": "https://schema.org",
@@ -187,9 +191,18 @@ export default async function BlogPostPage({ params }: Props) {
                             </Link>
 
                             <div className="flex flex-wrap items-center gap-2 mb-6">
-                                <span className="rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-gold-400/40">
-                                    {post.category}
-                                </span>
+                                {relatedService ? (
+                                    <Link
+                                        href={`/calisma-alanlarimiz/${relatedService.id}`}
+                                        className="rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-gold-400/40 transition-colors hover:bg-gold-400/10"
+                                    >
+                                        {post.category}
+                                    </Link>
+                                ) : (
+                                    <span className="rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-gold-400/40">
+                                        {post.category}
+                                    </span>
+                                )}
                                 {post.kind === "ictihat" && (
                                     <span className="inline-flex items-center gap-1 rounded-full bg-gold-500 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-950">
                                         <Scale className="w-3 h-3" /> İçtihat Notu
@@ -353,6 +366,31 @@ export default async function BlogPostPage({ params }: Props) {
                                         </span>
                                     ))}
                                 </div>
+                            )}
+
+                            {/* İlgili çalışma alanı */}
+                            {relatedService && (
+                                <aside
+                                    aria-labelledby="ilgili-calisma-alani"
+                                    className="mt-12 rounded-2xl border border-slate-200/80 bg-ivory-50 p-6 dark:border-slate-800 dark:bg-slate-950"
+                                >
+                                    <h2
+                                        id="ilgili-calisma-alani"
+                                        className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-700 dark:text-gold-400"
+                                    >
+                                        İlgili Çalışma Alanı
+                                    </h2>
+                                    <Link
+                                        href={`/calisma-alanlarimiz/${relatedService.id}`}
+                                        className="group mt-3 inline-flex items-center gap-2 font-serif text-xl text-slate-900 hover:text-primary-800 dark:text-slate-100 dark:hover:text-gold-300"
+                                    >
+                                        {relatedService.heading}: {relatedService.title}
+                                        <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+                                    </Link>
+                                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                                        {relatedService.shortDescription}
+                                    </p>
+                                </aside>
                             )}
 
                             {/* İlgili SSS */}

@@ -542,7 +542,7 @@ export const blogPosts: BlogPost[] = [
             <h3>Dava Açma Süresi ve Arabuluculuk</h3>
             <p>İş sözleşmesi feshedilen işçi, fesih bildiriminin tebliğinden itibaren <strong>1 ay içinde</strong> arabulucuya başvurmak zorundadır. Arabuluculuk sürecinde anlaşma sağlanamazsa, son tutanağın düzenlendiği tarihten itibaren 2 hafta içinde iş mahkemesinde dava açılmalıdır.</p>
 
-            <p>Süresi içinde başvuru yapılmaması hak düşürücü niteliktedir ve davanın reddine sebep olur. Bu nedenle sürecin uzman bir avukatla takibi önemlidir.</p>
+            <p>Süresi içinde başvuru yapılmaması hak düşürücü niteliktedir ve davanın reddine sebep olur. Bu nedenle sürelerin baştan doğru hesaplanması önemlidir.</p>
         `
     },
     {
@@ -836,7 +836,7 @@ export const blogPosts: BlogPost[] = [
                 </table>
             </div>
 
-            <p><em>Not: Şirketlerin alacak takipleri yüksek meblağlar içerdiğinden, usul hataları alacağın tamamen tahsil edilemez hale gelmesine sebep olabilir. Sürecin başından itibaren uzman bir ticaret ve icra avukatı ile çalışılması firmanızın finansal güvenliği için elzemdir.</em></p>
+            <p><em>Not: Şirketlerin alacak takipleri yüksek meblağlar içerdiğinden, usul hataları alacağın tamamen tahsil edilemez hale gelmesine sebep olabilir. Bu nedenle takip türünün, delillerin ve sürelerin sürecin başında doğru belirlenmesi önem taşır.</em></p>
         `
     },
     {

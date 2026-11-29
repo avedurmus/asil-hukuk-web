@@ -116,8 +116,11 @@ export default async function ServiceDetailPage({ params }: Props) {
                         <div className="mt-8 flex h-16 w-16 items-center justify-center rounded-2xl border border-gold-500/30 bg-white/5">
                             <Icon className="h-8 w-8 text-gold-300" strokeWidth={1.5} />
                         </div>
-                        <h1 className="mt-6 max-w-3xl font-serif text-4xl font-medium leading-tight md:text-6xl">
+                        <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-gold-300">
                             {service.title}
+                        </p>
+                        <h1 className="mt-3 max-w-3xl font-serif text-4xl font-medium leading-tight md:text-6xl">
+                            {service.heading}
                         </h1>
                         <p className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-slate-300">
                             {service.shortDescription}

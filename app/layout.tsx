@@ -90,7 +90,6 @@ const jsonLd = {
     'url': SITE_URL,
     'telephone': '+90 530 432 20 25',
     'email': 'emre@asilhukuk.net',
-    'priceRange': '$$',
     'knowsLanguage': ['tr'],
     'hasOfferCatalog': {
         '@type': 'OfferCatalog',

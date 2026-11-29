@@ -8,7 +8,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
     title: "KVKK Aydınlatma Metni ve Gizlilik Politikası",
     description:
-        "Asil Hukuk Bürosu'nun web sitesi, iletişim formu, sohbet asistanı ve WhatsApp hattı üzerinden işlenen kişisel veriler hakkında 6698 sayılı KVKK kapsamında aydınlatma metni.",
+        "Asil Hukuk Bürosu web sitesi, iletişim formu, sohbet asistanı ve WhatsApp hattında işlenen kişisel veriler hakkında 6698 sayılı KVKK aydınlatma metni.",
     path: "/kvkk",
 });
 

@@ -11,7 +11,7 @@ const content = {
   tr: {
     badge: "GELECEĞİN HUKUK BÜROSU",
     title: "Hızlı Büyüyen Şirketler İçin Yapay Zeka Destekli Hukuk Çözümleri",
-    subtitle: "Yapay zeka hızıyla çalışır, Av. Emre Durmuş güvencesiyle karara varırız. Start-up ve scale-up'lar için teknoloji odaklı, şeffaf ve çevik hukuk hizmeti.",
+    subtitle: "Yapay zeka araçlarıyla hızlı çalışır, her işi Av. Emre Durmuş'un denetiminde sonuçlandırırız. Start-up ve scale-up'lar için teknoloji odaklı, şeffaf ve çevik hukuk hizmeti.",
     ctaPrimary: "Randevu Al (1 Saat İçinde Dönüş)",
     ctaSecondary: "Nasıl Çalışıyoruz?",
     whyTitle: "Neden Bizi Seçmelisiniz?",
@@ -38,7 +38,7 @@ const content = {
         desc: "Araştırma ve taslaklarda yapay zeka hızını, son karar ve stratejide Av. Emre Durmuş'un tecrübesini alırsınız."
       }
     ],
-    expertiseTitle: "Uzmanlık Alanlarımız",
+    expertiseTitle: "Çalışma Alanlarımız",
     expertise: [
       { icon: <FileText className="w-5 h-5" />, title: "Ticari Sözleşmeler", desc: "Gizlilik Sözleşmeleri (NDA), Tedarikçi Sözleşmeleri, Bayilik Anlaşmaları." },
       { icon: <Briefcase className="w-5 h-5" />, title: "Şirketler Hukuku", desc: "Şirket kuruluşları, genel kurul işlemleri, hisse devirleri ve ortaklık zafiyetleri." },

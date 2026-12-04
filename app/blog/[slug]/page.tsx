@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactCTA from "@/components/ContactCTA";
 import PodcastPlayer from "@/components/PodcastPlayer";
+import ShareButtons from "@/components/ShareButtons";
 import type { BlogPost } from "@/data/blogPosts";
 import { getAllPosts, getPost } from "@/lib/posts";
 import { getEpisodeForPost } from "@/lib/podcast";
@@ -14,8 +15,6 @@ import {
     ArrowRight,
     Share2,
     Linkedin,
-    Facebook,
-    Twitter,
     Scale,
     BookOpen,
     ExternalLink,
@@ -419,35 +418,7 @@ export default async function BlogPostPage({ params }: Props) {
                                     <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-700 dark:text-gold-400 mb-4 flex items-center">
                                         <Share2 className="w-4 h-4 mr-2" /> Paylaş
                                     </h2>
-                                    <div className="flex gap-3 mb-6">
-                                        <a
-                                            href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="w-10 h-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full flex items-center justify-center hover:border-gold-500 hover:text-primary-900 dark:hover:text-gold-300 transition-colors"
-                                            aria-label="LinkedIn'de Paylaş"
-                                        >
-                                            <Linkedin className="w-5 h-5" />
-                                        </a>
-                                        <a
-                                            href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(post.title)}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="w-10 h-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full flex items-center justify-center hover:border-gold-500 hover:text-primary-900 dark:hover:text-gold-300 transition-colors"
-                                            aria-label="X'te Paylaş"
-                                        >
-                                            <Twitter className="w-5 h-5" />
-                                        </a>
-                                        <a
-                                            href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="w-10 h-10 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-full flex items-center justify-center hover:border-gold-500 hover:text-primary-900 dark:hover:text-gold-300 transition-colors"
-                                            aria-label="Facebook'ta Paylaş"
-                                        >
-                                            <Facebook className="w-5 h-5" />
-                                        </a>
-                                    </div>
+                                    <ShareButtons url={shareUrl} title={post.title} />
                                     <Link
                                         href="/randevu"
                                         className="block w-full rounded-full bg-primary-900 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-800 dark:bg-gold-500 dark:text-slate-950 dark:hover:bg-gold-400"

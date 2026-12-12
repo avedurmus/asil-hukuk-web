@@ -79,7 +79,7 @@ export default function Header() {
         <header
             className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
                 scrolled || isMenuOpen
-                    ? "border-b border-slate-200/70 bg-ivory-50/90 shadow-[0_8px_30px_-12px_rgb(15_26_44/0.18)] backdrop-blur-xl dark:border-slate-800/70 dark:bg-slate-950/90"
+                    ? "border-b border-slate-200/70 bg-ivory-50/90 shadow-[0_8px_30px_-12px_rgb(10_21_41/0.18)] backdrop-blur-xl dark:border-slate-800/70 dark:bg-slate-950/90"
                     : "border-b border-slate-200/40 bg-ivory-50/95 backdrop-blur-md dark:border-slate-800/40 dark:bg-slate-950/90"
             }`}
         >

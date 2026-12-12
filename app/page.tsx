@@ -71,19 +71,28 @@ function SectionHeading({
     eyebrow,
     title,
     description,
+    inverse = false,
 }: {
     eyebrow: string;
     title: React.ReactNode;
     description?: string;
+    /** Koyu lacivert bant üzerinde kullanıldığında açık renk metin */
+    inverse?: boolean;
 }) {
     return (
         <Reveal className="mx-auto mb-12 max-w-2xl text-center">
-            <span className="eyebrow justify-center">{eyebrow}</span>
-            <h2 className="mt-4 font-serif text-3xl font-medium leading-tight text-slate-900 dark:text-slate-100 lg:text-4xl">
+            <span className={`eyebrow justify-center ${inverse ? "!text-gold-300" : ""}`}>{eyebrow}</span>
+            <h2
+                className={`mt-4 font-serif text-3xl font-medium leading-tight lg:text-4xl ${
+                    inverse ? "text-white" : "text-slate-900 dark:text-slate-100"
+                }`}
+            >
                 {title}
             </h2>
             {description && (
-                <p className="mt-4 text-lg leading-relaxed text-slate-600 dark:text-slate-400">{description}</p>
+                <p className={`mt-4 text-lg leading-relaxed ${inverse ? "text-slate-300" : "text-slate-600 dark:text-slate-400"}`}>
+                    {description}
+                </p>
             )}
         </Reveal>
     );
@@ -108,14 +117,10 @@ export default function Home() {
                             description="Konunuzu seçin; haklarınızı ve ne yapmanız gerektiğini sade bir dille anlatalım."
                         />
 
-                        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                        {/* Sekiz alan geniş ekranda iki düzenli sıra (4 + 4) oluşturur; yarım kalan sıra olmaz. */}
+                        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
                             {siteContent.services.map((service, i) => (
-                                <Reveal
-                                    key={service.id}
-                                    delay={(i % 3) * 90}
-                                    // Son satırda tek kart kalırsa geniş ekranda ortalanır.
-                                    className={`h-full ${i === siteContent.services.length - 1 && siteContent.services.length % 3 === 1 ? "lg:col-start-2" : ""}`}
-                                >
+                                <Reveal key={service.id} delay={(i % 4) * 80} className="h-full">
                                     <ServiceCard
                                         id={service.id}
                                         title={service.title}
@@ -196,11 +201,15 @@ export default function Home() {
                 </section>
 
                 {/* --- NASIL ÇALIŞIYORUZ --- */}
-                <section className="bg-white py-20 dark:bg-slate-900 lg:py-24">
+                {/* Açık bölümlerin arasında koyu lacivert bir bant: sayfaya ritim katar. */}
+                <section className="relative isolate overflow-hidden bg-primary-950 py-20 lg:py-24">
+                    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-noise opacity-[0.06]" />
+                    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-hero-glow" />
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <SectionHeading
                             eyebrow="Nasıl Çalışıyoruz"
                             title="Bize ulaştığınızda ne olur?"
+                            inverse
                         />
 
                         <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -216,12 +225,12 @@ export default function Home() {
                                             : ""
                                     }`}
                                 >
-                                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-500/50 bg-ivory-50 font-serif text-lg text-primary-900 shadow-sm dark:bg-slate-950 dark:text-gold-400">
+                                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gold-400/60 bg-primary-900 font-serif text-lg text-gold-300 shadow-gold-glow">
                                         {i + 1}
                                     </span>
                                     <div>
-                                        <h3 className="font-serif text-xl text-slate-900 dark:text-slate-100 lg:mt-5">{step.title}</h3>
-                                        <p className="mt-2 text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+                                        <h3 className="font-serif text-xl text-white lg:mt-5">{step.title}</h3>
+                                        <p className="mt-2 text-[15px] leading-relaxed text-slate-300">
                                             {step.description}
                                         </p>
                                     </div>

@@ -419,7 +419,7 @@ export default function BookingWizard() {
                     </div>
 
                     <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                        <input type="checkbox" name="kvkk" required className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 accent-[#1a2942]" />
+                        <input type="checkbox" name="kvkk" required className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 accent-[#13233e]" />
                         <span>
                             Paylaştığım bilgilerin randevumun planlanması ve bana dönüş yapılması amacıyla{" "}
                             <Link href="/kvkk" target="_blank" className="font-semibold text-primary-800 underline underline-offset-2 dark:text-gold-400">

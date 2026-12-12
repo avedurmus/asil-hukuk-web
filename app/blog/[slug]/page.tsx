@@ -39,18 +39,21 @@ export async function generateStaticParams() {
     }));
 }
 
-/** Paylaşım ve şema alanlarında kullanılacak mutlak görsel adresi. */
-function coverImage(post: BlogPost): string {
-    return `https://asilhukuk.net${post.imageUrl ?? "/images/justice-symbol.png"}`;
-}
-
 /**
- * Paylaşım kartı görseli. Facebook, LinkedIn ve X önizlemelerinde SVG
- * gösterilmediği için SVG kapaklı yazılarda varsayılan görsel kullanılır.
+ * Paylaşım kartı görseli. Kendi (SVG olmayan) kapağı olan yazılar onu kullanır;
+ * diğerleri için yazının başlığıyla derlemede üretilen 1200×630 kart kullanılır
+ * (bkz. app/og/blog/[slug]/route.tsx). Facebook, LinkedIn ve X SVG göstermez.
  */
 function socialImage(post: BlogPost) {
-    if (!post.imageUrl || post.imageUrl.endsWith(".svg")) return DEFAULT_OG_IMAGE;
+    if (!post.imageUrl || post.imageUrl.endsWith(".svg")) {
+        return { ...DEFAULT_OG_IMAGE, url: `/og/blog/${post.id}`, alt: post.title };
+    }
     return { url: post.imageUrl, alt: post.title };
+}
+
+/** Şema (JSON-LD) alanında kullanılacak mutlak görsel adresi. */
+function coverImage(post: BlogPost): string {
+    return `${SITE_URL}${socialImage(post).url}`;
 }
 
 /** Kararın "E. 2013/11078, K. 2014/3241" biçimindeki künyesi. */
@@ -106,7 +109,7 @@ export default async function BlogPostPage({ params }: Props) {
         "@type": post.kind === "ictihat" ? "ScholarlyArticle" : "BlogPosting",
         headline: post.title,
         description: post.excerpt,
-        image: Array.from(new Set([coverImage(post), `${SITE_URL}${socialImage(post).url}`])),
+        image: [coverImage(post)],
         datePublished: post.dateISO,
         dateModified: post.updatedISO ?? post.dateISO,
         inLanguage: "tr-TR",

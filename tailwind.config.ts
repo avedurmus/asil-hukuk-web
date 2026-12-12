@@ -22,40 +22,42 @@ const config: Config = {
                     "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
             },
             colors: {
-                // Derin lacivert — hukuk bürosuna yakışan ağırbaşlı ana renk
+                // Gece laciverti — eski tonlara göre daha doygun ve derin; koyu bölümler
+                // daha "kurumsal", açık zeminde metinler daha net görünür.
                 primary: {
-                    50: '#f3f6fa',
-                    100: '#e4eaf3',
-                    200: '#c7d4e6',
-                    300: '#9db3d1',
-                    400: '#7190bb',
-                    500: '#4f6f9e',
-                    600: '#3c5883',
-                    700: '#30476b',
-                    800: '#253857',
-                    900: '#1a2942', // Deep navy
-                    950: '#0f1a2c',
+                    50: '#f2f5fa',
+                    100: '#e2e8f2',
+                    200: '#c3d0e4',
+                    300: '#95abcd',
+                    400: '#6584b3',
+                    500: '#43669b',
+                    600: '#32517e',
+                    700: '#274167',
+                    800: '#1c3153',
+                    900: '#13233e', // Ana lacivert
+                    950: '#0a1529',
                 },
-                // Şampanya altını — parlak sarı yerine daha rafine, mat bir vurgu
+                // Pirinç altını — eski mat altından biraz daha sıcak ve canlı;
+                // fildişi zeminde 700 tonu metin için WCAG AA kontrastını korur.
                 gold: {
-                    50: '#fbf7ef',
-                    100: '#f4ead6',
-                    200: '#e8d4ae',
-                    300: '#dbbd86',
-                    400: '#cfaa68',
-                    500: '#c09652', // Gold highlight
-                    600: '#a67c3e',
-                    700: '#866233',
-                    800: '#6b4e2c',
-                    900: '#584127',
-                    950: '#2f2213',
+                    50: '#fbf7ee',
+                    100: '#f5ead1',
+                    200: '#ebd4a4',
+                    300: '#dfba75',
+                    400: '#d2a456',
+                    500: '#bf8d3d', // Vurgu altını
+                    600: '#a1732f',
+                    700: '#805a27',
+                    800: '#664725',
+                    900: '#543b21',
+                    950: '#2e1f10',
                 },
-                // Sıcak fildişi zeminler
+                // Sıcak fildişi zeminler (kâğıt dokusu hissi)
                 ivory: {
-                    50: '#fdfcf9',
-                    100: '#f8f5ef',
-                    200: '#f0ebe1',
-                    300: '#e4dccd',
+                    50: '#fdfbf6',
+                    100: '#f8f4eb',
+                    200: '#efe8d9',
+                    300: '#e3d9c4',
                 },
                 // In-between slate shades used across the site for finer
                 // light/dark contrast steps than Tailwind's default scale.
@@ -75,9 +77,9 @@ const config: Config = {
             boxShadow: {
                 // Kartların hover'da kazandığı yumuşak, markaya uygun derinlik
                 'card': '0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06)',
-                'card-hover': '0 18px 40px -12px rgb(26 41 66 / 0.22), 0 4px 10px -4px rgb(15 23 42 / 0.10)',
-                'gold-glow': '0 0 0 1px rgb(192 150 82 / 0.35), 0 12px 32px -12px rgb(192 150 82 / 0.45)',
-                'elegant': '0 30px 60px -20px rgb(15 26 44 / 0.25), 0 12px 24px -12px rgb(15 26 44 / 0.12)',
+                'card-hover': '0 18px 40px -12px rgb(19 35 62 / 0.24), 0 4px 10px -4px rgb(15 23 42 / 0.10)',
+                'gold-glow': '0 0 0 1px rgb(191 141 61 / 0.35), 0 12px 32px -12px rgb(191 141 61 / 0.45)',
+                'elegant': '0 30px 60px -20px rgb(10 21 41 / 0.28), 0 12px 24px -12px rgb(10 21 41 / 0.12)',
             },
             keyframes: {
                 // Hero ve bölüm arkalarındaki yumuşak gradyan kütleleri

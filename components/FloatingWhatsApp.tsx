@@ -5,7 +5,7 @@ import { MessageCircle } from "lucide-react";
 import { trackEvent, whatsappHref } from "@/lib/contact";
 
 /**
- * Masaüstünde sağ altta, sohbet asistanı düğmesinin üzerinde beliren WhatsApp düğmesi. Mobilde alt gezinme çubuğu
+ * Masaüstünde sağ altta (yuvarlak ve sade), sohbet asistanı düğmesinin üzerinde beliren WhatsApp düğmesi. Mobilde alt gezinme çubuğu
  * aynı işlevi gördüğü için gizlidir.
  */
 export default function FloatingWhatsApp() {
@@ -25,16 +25,15 @@ export default function FloatingWhatsApp() {
             rel="noopener noreferrer"
             onClick={() => trackEvent("click_whatsapp", "Floating Button - WhatsApp")}
             aria-label="WhatsApp üzerinden yazın"
-            className={`group fixed bottom-28 right-6 z-40 hidden items-center gap-3 rounded-full bg-[#167c43] py-3 pl-3 pr-5 text-white shadow-elegant transition-all duration-500 hover:bg-[#12683a] md:flex ${
+            title="WhatsApp ile yazın"
+            className={`group fixed bottom-28 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full bg-[#167c43] text-white shadow-elegant ring-4 ring-white/70 transition-all duration-500 hover:bg-[#12683a] dark:ring-slate-900/70 md:flex ${
                 visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
             }`}
         >
-            <span className="flex h-10 w-10 animate-soft-pulse items-center justify-center rounded-full bg-white/15">
-                <MessageCircle className="h-5 w-5" />
-            </span>
-            <span className="text-sm font-semibold leading-tight">
-                Sorunuzu yazın
-                <span className="block text-[11px] font-normal text-white/80">WhatsApp ile hızlı iletişim</span>
+            {/* Masaüstünde yer kaplamayan yuvarlak düğme; açıklama üzerine gelince görünür. */}
+            <MessageCircle className="h-6 w-6" />
+            <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full bg-primary-950 px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-card transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                WhatsApp ile yazın
             </span>
         </a>
     );

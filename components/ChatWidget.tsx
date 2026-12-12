@@ -309,7 +309,7 @@ export default function ChatWidget() {
                 >
                     {/* Başlık */}
                     <header className="relative isolate flex items-center gap-3 overflow-hidden bg-primary-950 px-4 pb-4 pt-[calc(1rem+env(safe-area-inset-top))] text-white md:pt-4">
-                        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_120%_at_100%_0%,rgb(192_150_82/0.25),transparent_60%)]" />
+                        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_120%_at_100%_0%,rgb(191_141_61/0.25),transparent_60%)]" />
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-primary-950">
                             <Scale className="h-5 w-5" strokeWidth={1.75} />
                         </span>

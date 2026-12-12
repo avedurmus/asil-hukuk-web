@@ -10,12 +10,12 @@
     }
 
     ::selection {
-        background-color: #1a2942;
+        background-color: #13233e;
         color: #ffffff;
     }
 
     .dark ::selection {
-        background-color: #c09652;
+        background-color: #bf8d3d;
         color: #0f172a;
     }
 
@@ -25,7 +25,7 @@
 
     /* Klavye kullanıcıları için belirgin, markaya uygun odak halkası */
     :focus-visible {
-        outline: 2px solid #c09652;
+        outline: 2px solid #bf8d3d;
         outline-offset: 3px;
     }
 
@@ -90,13 +90,13 @@
     /* Koyu sayfa başlıklarının ortak arka planı: sağ üstte altın, sol altta
        lacivert ışıma. Tek yerde tanımlı ki tüm başlıklar aynı görünsün. */
     .bg-hero-glow {
-        background-image: radial-gradient(ellipse 60% 80% at 100% 0%, rgb(192 150 82 / 0.14), transparent 60%),
-            radial-gradient(ellipse 50% 70% at 0% 100%, rgb(79 111 158 / 0.35), transparent 60%);
+        background-image: radial-gradient(ellipse 60% 80% at 100% 0%, rgb(191 141 61 / 0.18), transparent 60%),
+            radial-gradient(ellipse 50% 70% at 0% 100%, rgb(67 102 155 / 0.38), transparent 60%);
     }
 
     /* Altın ince ayraç */
     .rule-gold {
-        background-image: linear-gradient(90deg, transparent, #c09652, transparent);
+        background-image: linear-gradient(90deg, transparent, #bf8d3d, transparent);
     }
 
     /* Scroll ile beliren bölümler — Reveal bileşeni tarafından kullanılır.

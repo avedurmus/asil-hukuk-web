@@ -6,7 +6,7 @@ import { PHONE_HREF, trackEvent, whatsappHref } from "@/lib/contact";
 
 export default function MobileBottomNav() {
     return (
-        <div className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/80 bg-ivory-50/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_30px_-12px_rgb(15_26_44/0.25)] backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95 md:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200/80 bg-ivory-50/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_30px_-12px_rgb(10_21_41/0.25)] backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95 md:hidden">
             <div className="grid grid-cols-3 gap-2 px-3 py-2.5">
                 <a
                     href={PHONE_HREF}

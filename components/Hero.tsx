@@ -25,10 +25,13 @@ const quickTopics = [
 export default function Hero() {
     return (
         <section className="relative isolate overflow-hidden bg-ivory-100 pb-16 pt-28 dark:bg-slate-950 lg:pb-24 lg:pt-36">
+            {/* Yumuşak lacivert ve altın ışık lekeleri: düz fildişi zemine derinlik verir. */}
             <div
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_60%_at_85%_20%,rgb(26_41_66/0.07),transparent_60%)] dark:bg-[radial-gradient(ellipse_70%_60%_at_85%_20%,rgb(79_111_158/0.16),transparent_60%)]"
+                className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_55%_at_88%_18%,rgb(19_35_62/0.10),transparent_62%),radial-gradient(ellipse_45%_45%_at_8%_95%,rgb(191_141_61/0.12),transparent_60%)] dark:bg-[radial-gradient(ellipse_60%_55%_at_88%_18%,rgb(67_102_155/0.20),transparent_62%),radial-gradient(ellipse_45%_45%_at_8%_95%,rgb(191_141_61/0.10),transparent_60%)]"
             />
+            {/* İnce altın çizgi: hero ile sonraki bölüm arasında zarif bir geçiş */}
+            <div aria-hidden="true" className="rule-gold absolute inset-x-0 bottom-0 h-px opacity-60" />
 
             <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
                 {/* --- Metin --- (animasyonsuz: sayfanın en büyük öğesi, gecikmeden görünmeli) */}
@@ -99,7 +102,13 @@ export default function Hero() {
 
                 {/* --- Portre --- */}
                 <figure className="mx-auto w-full max-w-[240px] animate-fade-up [animation-delay:150ms] sm:max-w-[280px] lg:col-span-4 lg:max-w-[320px]">
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-t-[10rem] rounded-b-3xl bg-primary-900 shadow-elegant">
+                    <div className="relative">
+                    {/* Portrenin arkasında kaydırılmış altın çerçeve */}
+                    <div
+                        aria-hidden="true"
+                        className="absolute inset-0 translate-x-3 translate-y-3 rounded-t-[10rem] rounded-b-3xl border border-gold-500/60 dark:border-gold-400/40"
+                    />
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-t-[10rem] rounded-b-3xl bg-primary-900 shadow-elegant ring-1 ring-primary-950/10">
                         <Image
                             src="/images/emre-durmus-800.webp"
                             alt="Av. Emre Durmuş, Asil Hukuk Bürosu kurucu avukatı"
@@ -109,7 +118,8 @@ export default function Hero() {
                             className="object-cover object-[60%_20%]"
                         />
                     </div>
-                    <figcaption className="mt-4 text-center">
+                    </div>
+                    <figcaption className="mt-6 text-center">
                         <span className="block font-serif text-xl text-primary-950 dark:text-white">Av. Emre Durmuş</span>
                         <span className="mt-0.5 block text-sm text-slate-500 dark:text-slate-400">Kurucu Avukat · Arabulucu</span>
                     </figcaption>

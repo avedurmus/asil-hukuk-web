@@ -9,6 +9,5 @@ export default function robots(): MetadataRoute.Robots {
             disallow: ['/api/', '/randevu/yonetim'],
         },
         sitemap: 'https://asilhukuk.net/sitemap.xml',
-        host: 'https://asilhukuk.net',
     }
 }

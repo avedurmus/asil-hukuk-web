@@ -43,7 +43,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     const post = getPost((await params).slug);
     if (!post) return new Response("Bulunamadı", { status: 404 });
 
-    const label = post.kind === "ictihat" ? "İçtihat Notu" : post.category;
+    // Türkçe büyük harf (i → İ) için CSS dönüşümü yerine yerel ayarlı dönüşüm kullanılır.
+    const label = (post.kind === "ictihat" ? "İçtihat Notu" : post.category).toLocaleUpperCase("tr-TR");
 
     return new ImageResponse(
         (
@@ -63,7 +64,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
             >
                 <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
                     <div style={{ width: 56, height: 2, backgroundColor: GOLD }} />
-                    <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: 3, color: GOLD, textTransform: "uppercase" }}>
+                    <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: 3, color: GOLD }}>
                         {label}
                     </div>
                 </div>

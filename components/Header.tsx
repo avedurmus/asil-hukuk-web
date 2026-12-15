@@ -97,7 +97,7 @@ export default function Header() {
                             alt=""
                             width={649}
                             height={128}
-                            className="h-auto w-[200px] max-w-full sm:w-[220px] lg:w-[196px] xl:w-[226px] 2xl:w-[240px] dark:hidden"
+                            className="h-auto w-[200px] max-w-full sm:w-[220px] lg:w-[196px] xl:w-[226px] dark:hidden"
                             priority
                         />
                         <Image
@@ -105,7 +105,7 @@ export default function Header() {
                             alt=""
                             width={649}
                             height={128}
-                            className="hidden h-auto w-[200px] max-w-full sm:w-[220px] lg:w-[196px] xl:w-[226px] 2xl:w-[240px] dark:block"
+                            className="hidden h-auto w-[200px] max-w-full sm:w-[220px] lg:w-[196px] xl:w-[226px] dark:block"
                             priority
                         />
                     </Link>

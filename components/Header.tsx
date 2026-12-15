@@ -86,23 +86,28 @@ export default function Header() {
             <nav aria-label="Ana menü" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="flex h-20 items-center justify-between gap-6">
                     {/* Logo */}
-                    <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${siteContent.brand.name} ana sayfa`}>
+                    {/* Açık temada renkli logo, koyu temada koyu zemin için açık renkli logo */}
+                    <Link
+                        href="/"
+                        className="flex min-w-0 shrink items-center"
+                        aria-label={`${siteContent.brand.name} ana sayfa`}
+                    >
                         <Image
-                            src="/logo-128.webp"
+                            src="/brand/asil-hukuk-logo.svg"
                             alt=""
-                            width={44}
-                            height={44}
-                            className="shrink-0 rounded-xl shadow-sm"
+                            width={649}
+                            height={128}
+                            className="h-auto w-[200px] max-w-full sm:w-[236px] xl:w-[270px] dark:hidden"
                             priority
                         />
-                        <span className="flex flex-col">
-                            <span className="font-serif text-[1.6rem] font-semibold leading-none tracking-tight text-primary-900 dark:text-slate-100">
-                                {siteContent.brand.name}
-                            </span>
-                            <span className="mt-1.5 text-[10px] uppercase tracking-[0.28em] text-gold-700 dark:text-gold-400">
-                                {siteContent.brand.slogan}
-                            </span>
-                        </span>
+                        <Image
+                            src="/brand/asil-hukuk-logo-acik.svg"
+                            alt=""
+                            width={649}
+                            height={128}
+                            className="hidden h-auto w-[200px] max-w-full sm:w-[236px] xl:w-[270px] dark:block"
+                            priority
+                        />
                     </Link>
 
                     {/* Masaüstü menü */}

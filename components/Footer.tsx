@@ -33,22 +33,14 @@ export default function Footer() {
                 <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
                     {/* Marka */}
                     <div className="space-y-6 lg:col-span-4">
-                        <Link href="/" className="flex items-center gap-3">
+                        <Link href="/" className="inline-flex" aria-label={`${siteContent.brand.name} ana sayfa`}>
                             <Image
-                                src="/logo-128.webp"
-                                alt={`${siteContent.brand.name} Logo`}
-                                width={48}
-                                height={48}
-                                className="shrink-0 rounded-xl"
+                                src="/brand/asil-hukuk-logo-acik.svg"
+                                alt=""
+                                width={649}
+                                height={128}
+                                className="h-auto w-[260px] max-w-full"
                             />
-                            <span>
-                                <span className="block font-serif text-2xl font-medium tracking-tight text-white">
-                                    {siteContent.brand.name}
-                                </span>
-                                <span className="mt-1 block text-[10px] uppercase tracking-[0.28em] text-gold-400">
-                                    {siteContent.brand.slogan}
-                                </span>
-                            </span>
                         </Link>
                         <p className="max-w-sm font-light leading-relaxed">
                             2004&apos;ten bu yana Kartal&apos;da; hukuki süreçlerinizde güvenilir, şeffaf ve özenli

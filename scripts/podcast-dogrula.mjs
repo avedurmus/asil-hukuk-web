@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 /**
  * content/podcast/<YYYY-MM-DD>.json bölüm dosyalarını seslendirme ve yayın öncesi denetler.
- * Kullanım: npm run podcast:dogrula            (tüm bölümler)
- *           npm run podcast:dogrula -- <dosya>  (yalnızca verilen dosyalar)
+ * Kullanım: npm run podcast:dogrula                     (tüm bölümler)
+ *           npm run podcast:dogrula -- <dosya>           (yalnızca verilen dosyalar)
+ *           npm run podcast:dogrula -- <dosya> --uzak    (sesin GitHub'da olduğunu da denetler)
  *
  * Kurallar docs/podcast.md ile uyumludur; hata varsa çıkış kodu 1'dir.
  */
 import fs from "node:fs";
 import path from "node:path";
+import { downloadUrl, findAsset, publicPath } from "./podcast-depo.mjs";
 
 const ROOT = process.cwd();
 const DIR = path.join(ROOT, "content", "podcast");
@@ -29,7 +31,9 @@ const FORBIDDEN_PHRASES = [
 ];
 
 const EPISODE_FILE = /^\d{4}-\d{2}-\d{2}\.json$/;
-const args = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const remote = argv.includes("--uzak");
+const args = argv.filter((a) => !a.startsWith("--"));
 const files = (
     args.length
         ? args.map((f) => path.resolve(f))
@@ -102,15 +106,33 @@ function check(file) {
     }
 
     if (ep.audio !== undefined) {
-        if (ep.audio !== `/podcast/${ep.dateISO}.mp3`) errors.push(`audio "/podcast/${ep.dateISO}.mp3" olmalı`);
-        else if (!fs.existsSync(path.join(ROOT, "public", ep.audio))) errors.push(`ses dosyası yok: public${ep.audio}`);
+        // Ses GitHub'dadır (bkz. docs/podcast.md); audio alanı sitedeki kalıcı adrestir.
+        if (ep.audio !== publicPath(ep.dateISO)) errors.push(`audio "${publicPath(ep.dateISO)}" olmalı`);
         if (typeof ep.durationSec !== "number" || ep.durationSec <= 0) errors.push("audio varken durationSec sayı olmalı");
+        if (remote && !errors.length) {
+            try {
+                const asset = findAsset(ep.dateISO);
+                if (!asset) errors.push(`ses dosyası GitHub'da yok: ${downloadUrl(ep.dateISO)} (npm run podcast:yukle -- ${ep.dateISO})`);
+                else if (asset.size < 100_000) errors.push(`GitHub'daki ses dosyası şüpheli derecede küçük (${asset.size} bayt)`);
+            } catch (error) {
+                errors.push(`GitHub denetlenemedi: ${error.message}`);
+            }
+        }
     }
 
     return { errors, warnings, words };
 }
 
 let errorCount = 0;
+
+// Ses dosyaları Vercel yayınına girmemeli: public/podcast altında MP3 olmamalı.
+const legacyDir = path.join(ROOT, "public", "podcast");
+const legacy = fs.existsSync(legacyDir) ? fs.readdirSync(legacyDir).filter((f) => f.endsWith(".mp3")) : [];
+if (legacy.length) {
+    errorCount += 1;
+    console.error(`✗ public/podcast altında ${legacy.length} ses dosyası var (${legacy.slice(0, 3).join(", ")}…).`);
+    console.error("   - Ses dosyaları GitHub'a yüklenir, depoya eklenmez: npm run podcast:yukle -- <tarih> (bkz. docs/podcast.md)");
+}
 for (const file of files) {
     const { errors, warnings, words } = check(file);
     const rel = path.relative(ROOT, file);

@@ -4,8 +4,13 @@ import config from "@/data/podcast.json";
 
 /**
  * Günlük podcast bölümleri `content/podcast/<YYYY-MM-DD>.json` dosyalarındadır
- * (bkz. docs/podcast.md). Her bölüm o günün makalelerini anlatır; sesi
- * `public/podcast/<YYYY-MM-DD>.mp3` dosyasıdır. Yalnızca sunucu bileşenlerinden çağrılmalıdır.
+ * (bkz. docs/podcast.md). Her bölüm o günün makalelerini anlatır.
+ *
+ * Ses dosyaları Vercel yayınına girmez; GitHub'da bu deponun `podcast-<YYYY>`
+ * sürümündedir. Bölümün `audio` alanı sitedeki kalıcı adrestir
+ * (`/podcast/<YYYY-MM-DD>.mp3`); next.config.js bu adresi GitHub'daki dosyaya
+ * yönlendirir. Seslendirme betiği `audio` alanını yalnızca ses GitHub'a
+ * yüklendikten sonra yazar. Yalnızca sunucu bileşenlerinden çağrılmalıdır.
  */
 export interface PodcastEpisode {
     dateISO: string;
@@ -22,7 +27,7 @@ export const podcastConfig = config;
 const DIR = path.join(process.cwd(), "content", "podcast");
 let cache: PodcastEpisode[] | null = null;
 
-/** Sesi üretilmiş bölümler, en yeniden eskiye. */
+/** Sesi yayımlanmış bölümler, en yeniden eskiye. */
 export function getEpisodes(): PodcastEpisode[] {
     if (cache) return cache;
     if (!fs.existsSync(DIR)) return (cache = []);
@@ -32,7 +37,7 @@ export function getEpisodes(): PodcastEpisode[] {
         .flatMap((f) => {
             try {
                 const ep = JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8")) as PodcastEpisode;
-                if (!ep.audio || !fs.existsSync(path.join(process.cwd(), "public", ep.audio))) return [];
+                if (!ep.audio || !ep.durationSec) return [];
                 return [ep];
             } catch (error) {
                 console.warn(`[podcast] ${f}: okunamadı, atlandı`, error);

@@ -27,6 +27,23 @@ const legacyWixRedirects = [
 ];
 
 /**
+ * Podcast ses dosyaları Vercel yayınına girmez; GitHub'da bu deponun
+ * `podcast-<YYYY>` sürümündedir (bkz. docs/podcast.md, scripts/podcast-depo.mjs).
+ * E-postalarla gönderilmiş ve oynatıcıların kullandığı
+ * `https://asilhukuk.net/podcast/<YYYY-MM-DD>.mp3` adresleri aynı kalır ve
+ * oradaki dosyaya yönlendirilir. Yönlendirme geçicidir (307); depolama yeri
+ * ileride değişirse yalnızca bu hedef değiştirilir.
+ */
+const podcastStorage = require("./data/podcast.json").audioStorage ?? {};
+const podcastAudioRedirect = {
+    source: "/podcast/:year(\\d{4})-:monthDay(\\d{2}-\\d{2}).mp3",
+    destination: `https://github.com/${podcastStorage.repo || "avedurmus/asil-hukuk-web"}/releases/download/${
+        podcastStorage.tagPrefix || "podcast-"
+    }:year/:year-:monthDay.mp3`,
+    permanent: false,
+};
+
+/**
  * Tüm sayfalara eklenen güvenlik başlıkları:
  * - sayfa başka sitelerde çerçeve içinde açılamaz (tıklama tuzağı / clickjacking),
  * - tarayıcı dosya türünü tahmin etmez,
@@ -54,6 +71,7 @@ const nextConfig = {
     async redirects() {
         return [
             ...legacyWixRedirects.map((r) => ({ ...r, permanent: true })),
+            podcastAudioRedirect,
             // Vercel'in varsayılan alan adı asıl sitenin kopyası gibi
             // taranmasın; tüm trafik asıl alan adına toplanır.
             {

@@ -20,8 +20,12 @@ export default function PodcastPlayer({ episode }: { episode: PodcastEpisode }) 
                 <span className="font-semibold">{podcastConfig.podcastName}</span> · {episode.title}
                 {duration && <span className="text-slate-500 dark:text-slate-400"> · {duration}</span>}
             </p>
-            <audio controls preload="none" src={episode.audio} className="w-full">
-                Tarayıcınız ses oynatmayı desteklemiyor.
+            {/* Ses GitHub'dadır; adres yönlendirmeyle oraya gider. Tür açıkça verilir,
+                çünkü GitHub dosyayı "application/octet-stream" olarak sunar. */}
+            <audio controls preload="none" className="w-full">
+                <source src={episode.audio} type="audio/mpeg" />
+                Tarayıcınız ses oynatmayı desteklemiyor.{" "}
+                <a href={episode.audio}>Bölümü MP3 olarak indirin.</a>
             </audio>
             {links.length > 0 && (
                 <p className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">

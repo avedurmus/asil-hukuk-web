@@ -4,6 +4,10 @@
     "showUrl": "https://open.spotify.com/show/1SaWQn1KdfmOsT7pBGl2TH",
     "spotifyShowUrl": "",
     "showOnSite": true,
+    "audioStorage": {
+        "repo": "avedurmus/asil-hukuk-web",
+        "tagPrefix": "podcast-"
+    },
     "aiDisclosure": "Bu bölüm, asilhukuk.net'te yayımlanan makalelerin özetidir ve Av. Emre Durmuş'un sesi kullanılarak yapay zekâ ile seslendirilmiştir.",
     "elevenlabs": {
         "voiceId": "vl5ht88Ar42t3MMT0oee",

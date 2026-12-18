@@ -24,14 +24,36 @@ Bu belge hem büro için açıklama hem de otomatik görevin podcast adımı iç
 |---|---|
 | Ayarlar (podcast adı, ses kimliği, yapay zekâ beyanı) | `data/podcast.json` |
 | Bölüm dosyaları (konuşma metni, başlık, açıklama) | `content/podcast/YYYY-MM-DD.json` |
-| Ses dosyaları | `public/podcast/YYYY-MM-DD.mp3` → `https://asilhukuk.net/podcast/YYYY-MM-DD.mp3` |
-| Seslendirme (ElevenLabs) | `scripts/podcast-seslendir.mjs` (`npm run podcast:seslendir`) |
+| Ses dosyaları | GitHub'da bu deponun **`podcast-<YYYY>` sürümü** (Releases), dosya adı `YYYY-MM-DD.mp3` |
+| Sitedeki ses adresi | `https://asilhukuk.net/podcast/YYYY-MM-DD.mp3` → GitHub'daki dosyaya yönlendirilir (`next.config.js`) |
+| Seslendirme (ElevenLabs) ve GitHub'a yükleme | `scripts/podcast-seslendir.mjs` (`npm run podcast:seslendir`) |
+| Yalnızca yükleme (yeniden deneme, taşıma) | `scripts/podcast-yukle.mjs` (`npm run podcast:yukle`); ortak kod `scripts/podcast-depo.mjs` |
 | Yayın öncesi denetim | `scripts/podcast-dogrula.mjs` (`npm run podcast:dogrula`) |
 | Sitedeki oynatıcı | `components/PodcastPlayer.tsx`, `lib/podcast.ts` |
 
-Bir bölümü sitede yayından kaldırmak için ilgili `.mp3` dosyasını silmek
-yeterlidir. Oynatıcıyı tamamen kapatmak için `data/podcast.json` içinde
-`"showOnSite": false` yapın.
+### Ses dosyaları neden GitHub'da?
+
+Ses dosyaları eskiden `public/podcast/` altındaydı ve her Vercel yayınına
+(günde yaklaşık iki yayın) arşivin tamamı giriyordu. Arşiv yılda ~1 GB
+büyüdüğü için Vercel'in ücretsiz paketindeki 10 GB'lık yayın depolama sınırı
+Aralık 2026'da doldu. Artık ses dosyaları yayına girmez:
+
+- Her yılın bölümleri GitHub'da `podcast-<YYYY>` sürümüne yüklenir
+  (ör. <https://github.com/avedurmus/asil-hukuk-web/releases/tag/podcast-2026>).
+  GitHub sürüm dosyalarında toplam boyut ve indirme trafiği sınırı yoktur;
+  dosya başına sınır 2 GiB, sürüm başına sınır 1.000 dosyadır (yılda ~365 bölüm).
+- Bölüm dosyasındaki `audio` alanı yine `/podcast/<tarih>.mp3` olarak kalır. Bu
+  adres `next.config.js`'teki yönlendirmeyle GitHub'daki dosyaya gider. Böylece
+  e-postalarla gönderilmiş eski bağlantılar da çalışır.
+- Yönlendirme geçicidir (307). Depolama yeri ileride değişirse yalnızca
+  `next.config.js`'teki hedef ve `scripts/podcast-depo.mjs` değiştirilir.
+- `public/podcast/` altına ses dosyası **konmaz**. `npm run podcast:dogrula`
+  orada bir MP3 görürse hata verir.
+
+Bir bölümü sitede yayından kaldırmak için bölüm dosyasından (`content/podcast/<tarih>.json`)
+`audio` ve `durationSec` alanlarını silin. GitHub'daki dosyayı silmek gerekmez.
+Silinirse e-postadaki bağlantı da çalışmaz. Oynatıcıyı tamamen kapatmak için
+`data/podcast.json` içinde `"showOnSite": false` yapın.
 
 ## Kurulum (bir kez)
 
@@ -51,7 +73,11 @@ yeterlidir. Oynatıcıyı tamamen kapatmak için `data/podcast.json` içinde
    yalnızca "Text to Speech" yeterlidir. Anahtarı **sohbete yazmayın**. Claude
    oturumda güvenli bir form açar, anahtarı oraya girersiniz. Anahtar bulut
    ortamının ağ ayarlarında saklanır ve yalnızca `api.elevenlabs.io` isteklerine eklenir.
-5. **Ses ayarları (isteğe bağlı):** `data/podcast.json` → `elevenlabs.voiceSettings`.
+5. **GitHub'a yükleme izni:** Ses dosyaları `gh api` ile yüklenir; ayrı bir
+   anahtar gerekmez, otomatik görevin GitHub erişimi yeterlidir. Ancak yükleme
+   `uploads.github.com` adresine gider. Bulut ortamının ağ ayarlarında
+   (izinli alan adları) bu adres bulunmalıdır.
+6. **Ses ayarları (isteğe bağlı):** `data/podcast.json` → `elevenlabs.voiceSettings`.
    - `stability` düştükçe tonlama canlanır ama dalgalanabilir.
    - `similarity_boost` yükseldikçe ses size daha çok benzer.
    - `speed` 0,7–1,2 arasıdır.
@@ -158,23 +184,43 @@ Hata varsa düzelt. Uyarılar (`!`) engel değildir, ama bak.
 npm run podcast:seslendir -- <YYYY-MM-DD>
 ```
 
-- Betik `public/podcast/<tarih>.mp3` dosyasını üretir ve bölüm dosyasına
-  `audio` ve `durationSec` alanlarını yazar.
+- Betik sesi `.podcast/<tarih>.mp3` dosyasına (git dışı, yerel kopya) üretir,
+  GitHub'daki `podcast-<YYYY>` sürümüne yükler (sürüm yoksa oluşturur) ve ancak
+  yükleme başarılı olunca bölüm dosyasına `audio` ve `durationSec` alanlarını yazar.
+- Yükleme başarısız olursa ElevenLabs'ı yeniden **çağırma**. Sesi yeniden
+  üretmeden yalnızca yüklemeyi bir kez daha dene:
+
+  ```bash
+  npm run podcast:yukle -- <YYYY-MM-DD>
+  ```
+
+  Yine olmazsa bölüm dosyasını sessiz olarak (audio alanı olmadan) commit'e
+  ekle ve hatayı e-postada bildir. 403 veya "proxy/host" hatası, ağ ayarlarında
+  `uploads.github.com` izninin olmadığını gösterir.
 - Süre 5–8 dakikanın dışındaysa konuşma metnini düzeltip `--force` ile **bir kez**
   yeniden üret. ElevenLabs kotasını boşa harcamamak için en fazla iki deneme yap.
 - 401 hatası anahtarın eksik veya geçersiz olduğu anlamına gelir. 403 veya bağlantı
   hatası ağ izninin olmadığını gösterir. Bu durumlarda yeniden deneme. Bölüm
   dosyasını sessiz olarak (audio alanı olmadan) commit'e ekle, hatayı e-postada bildir.
 - Ses dosyası yalnızca bir kez üretilir. Var olan sesi `--force` olmadan ezmez.
+- Yükleme bitince sesin GitHub'da olduğunu doğrula:
+
+  ```bash
+  npm run podcast:dogrula -- content/podcast/<YYYY-MM-DD>.json --uzak
+  ```
+
+- `.mp3` dosyasını **depoya ekleme**; `public/podcast/` altına kopyalama.
 
 ### P4. Commit ve e-posta
 
-- `content/podcast/<tarih>.json` ve `public/podcast/<tarih>.mp3` makalelerle
-  **aynı commit'e ve aynı PR'a** girer. PR gövdesine bölüm başlığını ve süresini ekle.
+- `content/podcast/<tarih>.json` makalelerle **aynı commit'e ve aynı PR'a** girer.
+  Ses dosyası commit'e girmez; GitHub sürümündedir. PR gövdesine bölüm başlığını,
+  süresini ve GitHub'daki dosyanın bağlantısını
+  (`https://github.com/avedurmus/asil-hukuk-web/releases/download/podcast-<YYYY>/<tarih>.mp3`) ekle.
 - Özet e-postasına **"Podcast bölümü"** başlıklı bir bölüm ekle:
   - bölüm başlığı ve süresi;
-  - MP3 bağlantısı `https://asilhukuk.net/podcast/<tarih>.mp3`. Bu bağlantı
-    canlı yayın tamamlandıktan sonra çalışır; e-postayı bu yüzden yayın
+  - MP3 bağlantısı `https://asilhukuk.net/podcast/<tarih>.mp3`. Bağlantı
+    GitHub'daki dosyaya yönlendirir ve dosyayı indirir. E-postayı yine yayın
     `READY` olduktan sonra gönder;
   - Spotify'a yapıştırılacak açıklama metni (olduğu gibi);
   - "Spotify for Creators → Anlatan Avukat → Yeni bölüm → dosyayı yükle → başlık ve açıklamayı yapıştır → Yayımla" hatırlatması.
@@ -182,9 +228,30 @@ npm run podcast:seslendir -- <YYYY-MM-DD>
 
 ## Notlar
 
-- **Depo boyutu:** 64 kbps tek kanallı MP3 ile bölüm başına ~3 MB, yılda ~1 GB
-  eder. Depo büyüdüğünde eski ses dosyaları Vercel Blob'a taşınabilir ya da
-  yalnızca Spotify'da bırakılabilir.
+- **Boyut:** 64 kbps tek kanallı MP3 ile bölüm başına ~3 MB, yılda ~1 GB eder.
+  Bu büyüme artık ne Vercel yayınlarına ne de git deposuna yansır; yalnızca
+  GitHub sürümlerinde birikir.
+- **Neden Vercel Blob değil:** Ücretsiz (Hobby) pakette Blob'a dahil depolama
+  ~1 GB ve aylık trafik ~10 GB'tır. Arşiv bu sınıra yaklaşık bir yılda ulaşır.
+  Sınır aşılınca Blob 30 gün kullanılamaz ve bu süre boyunca tüm bölümler
+  çalışmaz. Blob ayrıca otomatik görev için ayrı bir gizli anahtar
+  (`BLOB_READ_WRITE_TOKEN`) gerektirir.
+- **Oynatıcı ve dosya türü:** GitHub dosyayı `application/octet-stream`
+  türünde ve "indir" olarak sunar. Oynatıcılar bu yüzden `<source type="audio/mpeg">`
+  ile türü açıkça bildirir. Chrome/Chromium yönlendirme zincirinden çalar.
+  iPhone/Safari'de çalmazsa depolama yeri değiştirilmelidir (yukarıdaki
+  "Ses dosyaları neden GitHub'da?" bölümü).
+- **2026 Aralık taşıması:** `public/podcast/` altındaki eski 41 bölüm (8
+  Kasım–18 Aralık 2026) depodan çıkarıldı. GitHub'a bir kez şu komutla yüklenir:
+
+  ```bash
+  npm run podcast:yukle -- --tasi
+  ```
+
+  Dosyalar çalışma dizininde yoksa git geçmişinden okunur. Komut tekrar
+  çalıştırılabilir; zaten yüklenmiş dosyaları atlar. Bu taşıma, `public/podcast/`
+  dosyalarını silen değişiklik birleştirilmeden **önce** yapılmalıdır. Aksi
+  hâlde eski bağlantılar taşıma bitene kadar 404 verir.
 - **Yükleme neden elle:** Spotify for Creators'ın bölüm yüklemek için herkese
   açık bir API'si yok; bu yüzden görev MP3'ü Spotify'a kendisi yükleyemez ve
   günlük yükleme adımı elle yapılır.

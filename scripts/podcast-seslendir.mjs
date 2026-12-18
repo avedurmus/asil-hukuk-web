@@ -1,12 +1,17 @@
 #!/usr/bin/env node
 /**
  * content/podcast/<YYYY-MM-DD>.json bölümünün konuşma metnini ElevenLabs ile
- * Av. Emre Durmuş'un klonlanmış sesiyle seslendirir ve public/podcast/<tarih>.mp3
- * dosyasını üretir. Ardından bölüm dosyasına "audio" ve "durationSec" alanlarını yazar.
+ * Av. Emre Durmuş'un klonlanmış sesiyle seslendirir, sesi GitHub'daki
+ * `podcast-<YYYY>` sürümüne yükler (bkz. scripts/podcast-depo.mjs) ve bölüm
+ * dosyasına "audio" ve "durationSec" alanlarını yazar.
+ *
+ * Ses dosyası depoya (public/) girmez; yerel kopyası git dışındaki
+ * .podcast/<tarih>.mp3 dosyasında tutulur. Yükleme başarısız olursa sesi yeniden
+ * üretmeden `npm run podcast:yukle -- <tarih>` ile yeniden denenebilir.
  *
  * Kullanım: npm run podcast:seslendir                 (bugün, İstanbul saatiyle)
  *           npm run podcast:seslendir -- 2026-11-08    (belirli bir gün)
- *           npm run podcast:seslendir -- 2026-11-08 --force    (var olan sesi yeniden üret)
+ *           npm run podcast:seslendir -- 2026-11-08 --force    (var olan sesi yeniden üret ve GitHub'daki dosyayı değiştir)
  *           npm run podcast:seslendir -- 2026-11-08 --dry-run  (API'yi çağırmadan parçaları göster)
  *
  * Ayarlar: data/podcast.json → elevenlabs (voiceId, modelId, outputFormat, voiceSettings).
@@ -16,6 +21,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { LOCAL_DIR, durationFromBytes, publicPath, uploadAudio, downloadUrl } from "./podcast-depo.mjs";
 
 // Node'un yerleşik fetch'i HTTPS_PROXY'yi ancak NODE_USE_ENV_PROXY=1 ile kullanır.
 if (process.env.HTTPS_PROXY && !process.env.NODE_USE_ENV_PROXY) {
@@ -40,8 +46,8 @@ const date =
     new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date());
 
 const episodeFile = path.join(ROOT, "content", "podcast", `${date}.json`);
-const audioPath = `/podcast/${date}.mp3`;
-const audioFile = path.join(ROOT, "public", audioPath);
+const audioPath = publicPath(date);
+const audioFile = path.join(LOCAL_DIR, `${date}.mp3`);
 
 function fail(message) {
     console.error(`✗ ${message}`);
@@ -50,7 +56,7 @@ function fail(message) {
 
 if (!fs.existsSync(episodeFile)) fail(`bölüm dosyası yok: ${path.relative(ROOT, episodeFile)}`);
 const episode = JSON.parse(fs.readFileSync(episodeFile, "utf8"));
-if (fs.existsSync(audioFile) && !force && !dryRun) fail(`ses dosyası zaten var: public${audioPath} (yeniden üretmek için --force)`);
+if (episode.audio && !force && !dryRun) fail(`bölümün sesi zaten yayımlanmış (${audioPath}); yeniden üretmek için --force`);
 
 /** Metni paragraf (gerekirse cümle) sınırlarından ~CHUNK_CHARS karakterlik parçalara böler. */
 function chunk(text) {
@@ -80,6 +86,30 @@ function stripId3(buf) {
         return buf.subarray(10 + size);
     }
     return buf;
+}
+
+/** Bölüm dosyasına ses alanlarını yazar ve sesi GitHub'a yükler. */
+function publish(audio) {
+    try {
+        const { skipped } = uploadAudio(date, audioFile, { force });
+        console.log(skipped ? `✓ GitHub'da zaten var: ${downloadUrl(date)}` : `✓ GitHub'a yüklendi: ${downloadUrl(date)}`);
+    } catch (error) {
+        fail(`${error.message}\n  Ses ${path.relative(ROOT, audioFile)} dosyasında duruyor; ElevenLabs'ı yeniden çağırmadan denemek için: npm run podcast:yukle -- ${date}`);
+    }
+    const durationSec = durationFromBytes(audio.length);
+    const updated = { ...episode, audio: audioPath, durationSec };
+    fs.writeFileSync(episodeFile, `${JSON.stringify(updated, null, 4)}\n`);
+    const min = Math.floor(durationSec / 60);
+    const sec = String(durationSec % 60).padStart(2, "0");
+    console.log(`✓ ${path.relative(ROOT, episodeFile)} güncellendi: ${min}:${sec} dk, ${(audio.length / 1048576).toFixed(1)} MB → https://asilhukuk.net${audioPath}`);
+    if (durationSec < 270 || durationSec > 540) console.warn(`! Süre 5–8 dakika hedefinin dışında (${min}:${sec}); konuşma metnini kısaltın veya uzatın.`);
+}
+
+// Daha önce üretilmiş ama yüklenememiş ses varsa ElevenLabs kotası harcanmadan o kullanılır.
+if (fs.existsSync(audioFile) && !force && !dryRun) {
+    console.log(`Yerel ses dosyası bulundu (${path.relative(ROOT, audioFile)}); yeniden seslendirilmeden yüklenecek.`);
+    publish(fs.readFileSync(audioFile));
+    process.exit(0);
 }
 
 const chunks = chunk(episode.script);
@@ -145,15 +175,5 @@ for (const [i, text] of chunks.entries()) {
 const audio = Buffer.concat(parts);
 fs.mkdirSync(path.dirname(audioFile), { recursive: true });
 fs.writeFileSync(audioFile, audio);
-
-// Sabit bit hızlı MP3 (ör. mp3_44100_64 → 64 kbps) için süre = bayt × 8 / bit hızı.
-const kbps = Number((EL.outputFormat || "mp3_44100_64").split("_")[2]) || 64;
-const durationSec = Math.round((audio.length * 8) / (kbps * 1000));
-
-const updated = { ...episode, audio: audioPath, durationSec };
-fs.writeFileSync(episodeFile, `${JSON.stringify(updated, null, 4)}\n`);
-
-const min = Math.floor(durationSec / 60);
-const sec = String(durationSec % 60).padStart(2, "0");
-console.log(`✓ public${audioPath} yazıldı: ${min}:${sec} dk, ${(audio.length / 1048576).toFixed(1)} MB`);
-if (durationSec < 270 || durationSec > 540) console.warn(`! Süre 5–8 dakika hedefinin dışında (${min}:${sec}); konuşma metnini kısaltın veya uzatın.`);
+console.log(`✓ ${path.relative(ROOT, audioFile)} yazıldı`);
+publish(audio);

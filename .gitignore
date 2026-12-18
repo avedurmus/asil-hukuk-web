@@ -36,3 +36,7 @@ next-env.d.ts
 
 # yerel kurulum dosyaları (gizli değer içerir)
 /.kurulum/
+
+# podcast seslendirmesinin yerel kopyaları (ses GitHub sürümlerinde; bkz. docs/podcast.md)
+/.podcast/
+/public/podcast/*.mp3

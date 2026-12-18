@@ -73,10 +73,11 @@ export default function PodcastStrip({
                             <audio
                                 controls
                                 preload="none"
-                                src={episode.audio}
                                 aria-label={`${podcastConfig.podcastName}: ${episode.title}`}
                                 className="h-10 w-full"
                             >
+                                {/* Ses GitHub'dadır; bkz. PodcastPlayer. */}
+                                <source src={episode.audio} type="audio/mpeg" />
                                 Tarayıcınız ses oynatmayı desteklemiyor.
                             </audio>
                             {podcastLinks().length > 0 && (

@@ -64,8 +64,48 @@ export function getPost(id: string): BlogPost | undefined {
     return getAllPosts().find((p) => p.id === id);
 }
 
-/** İstemci bileşenlerine gönderilecek, gövdesi çıkarılmış yazı özeti. */
-export type PostSummary = Omit<BlogPost, "content" | "social">;
-export function toSummary({ content: _content, social: _social, ...rest }: BlogPost): PostSummary {
-    return rest;
+/**
+ * İstemci bileşenlerine gönderilecek yazı özeti: yalnızca kartta görünen ve
+ * aramada kullanılan alanlar. Blog listesi her sayfa görüntülemesinde tüm
+ * yazıların özetini taşıdığı için burada karar özetleri, kaynaklar ve SEO
+ * metinleri gibi kartta görünmeyen alanlar bilerek gönderilmez (Vercel ISR
+ * okumaları sayfa boyutuyla birlikte artar).
+ */
+export interface PostSummary {
+    id: string;
+    title: string;
+    excerpt: string;
+    date: string;
+    dateISO: string;
+    readTime: string;
+    category: string;
+    kind?: BlogPost["kind"];
+    imageUrl?: string;
+    /** İncelenen karar sayısı (kartta "N karar incelendi"). */
+    decisionCount: number;
+    /** LinkedIn paylaşımından aktarılan yazı. */
+    fromLinkedIn: boolean;
+    /** Aramada başlık, özet ve kategoriye ek olarak taranan metin: etiketler ve karar künyeleri. */
+    searchText: string;
+}
+
+export function toSummary(post: BlogPost): PostSummary {
+    const searchText = [
+        ...(post.tags ?? []),
+        ...(post.decisions ?? []).map((d) => [d.court, d.esas, d.karar, d.basvuruNo].filter(Boolean).join(" ")),
+    ].join(" ");
+    return {
+        id: post.id,
+        title: post.title,
+        excerpt: post.excerpt,
+        date: post.date,
+        dateISO: post.dateISO,
+        readTime: post.readTime,
+        category: post.category,
+        ...(post.kind && { kind: post.kind }),
+        ...(post.imageUrl && { imageUrl: post.imageUrl }),
+        decisionCount: post.decisions?.length ?? 0,
+        fromLinkedIn: post.source?.platform === "linkedin",
+        searchText,
+    };
 }

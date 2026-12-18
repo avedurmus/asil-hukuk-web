@@ -133,7 +133,7 @@ export default function Home() {
 
                         <p className="mt-10 text-center text-slate-600 dark:text-slate-400">
                             Konunuz listede yok mu? Tüketici ve diğer konular için de{" "}
-                            <Link
+                            <Link prefetch={false}
                                 href="/randevu"
                                 className="font-semibold text-primary-900 underline decoration-gold-500/60 underline-offset-4 hover:text-gold-700 dark:text-slate-100 dark:hover:text-gold-400"
                             >
@@ -171,7 +171,7 @@ export default function Home() {
                                     </summary>
                                     <div className="pb-6 leading-relaxed text-slate-700 dark:text-slate-300">
                                         <p>{faq.shortAnswer ?? faq.answer.split("\n\n")[0]}</p>
-                                        <Link
+                                        <Link prefetch={false}
                                             href={`/sss#${faq.id}`}
                                             className="mt-3 inline-block text-sm font-semibold text-primary-800 hover:underline dark:text-gold-400"
                                         >
@@ -183,14 +183,14 @@ export default function Home() {
                         </div>
 
                         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                            <Link
+                            <Link prefetch={false}
                                 href="/sss"
                                 className="group inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-900 transition-colors duration-300 hover:border-gold-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                             >
                                 Tüm soruları görün
                                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                             </Link>
-                            <Link
+                            <Link prefetch={false}
                                 href="/randevu"
                                 className="inline-flex items-center gap-2 rounded-full bg-primary-900 px-6 py-3 font-semibold text-white transition-colors duration-300 hover:bg-primary-800 dark:bg-gold-500 dark:text-slate-950"
                             >
@@ -251,7 +251,7 @@ export default function Home() {
                             <p className="mt-5 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
                                 {siteContent.about.description}
                             </p>
-                            <Link
+                            <Link prefetch={false}
                                 href="/hakkimizda"
                                 className="group mt-8 inline-flex items-center gap-2 border-b border-gold-500 pb-0.5 font-semibold text-primary-900 transition-colors hover:text-gold-700 dark:text-slate-100 dark:hover:text-gold-400"
                             >
@@ -285,7 +285,7 @@ export default function Home() {
                                         Haklarınızı bilmek, ilk adımdır
                                     </h2>
                                 </Reveal>
-                                <Link
+                                <Link prefetch={false}
                                     href="/blog"
                                     className="group inline-flex items-center gap-2 border-b border-gold-500 pb-0.5 font-semibold text-primary-900 dark:text-slate-100"
                                 >
@@ -297,7 +297,7 @@ export default function Home() {
                             <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
                                 {latestPosts.map((post, i) => (
                                     <Reveal key={post.id} delay={i * 90} className="h-full">
-                                        <Link
+                                        <Link prefetch={false}
                                             href={`/blog/${post.id}`}
                                             className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-ivory-50 p-6 transition-colors duration-300 hover:border-gold-500/60 dark:border-slate-800 dark:bg-slate-950"
                                         >

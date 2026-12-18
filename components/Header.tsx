@@ -87,7 +87,7 @@ export default function Header() {
                 <div className="flex h-20 items-center justify-between gap-6">
                     {/* Logo */}
                     {/* Açık temada renkli logo, koyu temada koyu zemin için açık renkli logo */}
-                    <Link
+                    <Link prefetch={false}
                         href="/"
                         className="flex min-w-0 shrink items-center"
                         aria-label={`${siteContent.brand.name} ana sayfa`}
@@ -113,7 +113,7 @@ export default function Header() {
                     {/* Masaüstü menü */}
                     <div className="hidden items-center gap-7 lg:flex">
                         {mainLinks.map((l) => (
-                            <Link key={l.href} href={l.href} className={linkClass(isActive(l.href))}>
+                            <Link prefetch={false} key={l.href} href={l.href} className={linkClass(isActive(l.href))}>
                                 {l.label}
                             </Link>
                         ))}
@@ -130,7 +130,7 @@ export default function Header() {
                             <div className="invisible absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 pt-4 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                                 <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-2 shadow-elegant dark:border-slate-800 dark:bg-slate-900">
                                     {digitalLinks.map((l) => (
-                                        <Link
+                                        <Link prefetch={false}
                                             key={l.href}
                                             href={l.href}
                                             className="group/item flex items-start justify-between gap-3 rounded-xl px-4 py-3 transition-colors hover:bg-ivory-100 dark:hover:bg-slate-800"
@@ -151,7 +151,7 @@ export default function Header() {
                         </div>
 
                         {endLinks.map((l) => (
-                            <Link key={l.href} href={l.href} className={linkClass(isActive(l.href))}>
+                            <Link prefetch={false} key={l.href} href={l.href} className={linkClass(isActive(l.href))}>
                                 {l.label}
                             </Link>
                         ))}
@@ -177,7 +177,7 @@ export default function Header() {
                             </span>
                         </a>
 
-                        <Link
+                        <Link prefetch={false}
                             href="/randevu"
                             onClick={() => trackEvent("click_appointment_button", "Header Desktop - Randevu Al")}
                             className="inline-flex items-center gap-2 rounded-full bg-primary-900 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-800 hover:shadow-gold-glow dark:bg-gold-500 dark:text-slate-950 dark:hover:bg-gold-400"
@@ -228,7 +228,7 @@ export default function Header() {
                 >
                     <div className="space-y-1 px-4 pb-28 pt-4">
                         {[...mainLinks, ...endLinks].map((l) => (
-                            <Link
+                            <Link prefetch={false}
                                 key={l.href}
                                 href={l.href}
                                 onClick={() => setIsMenuOpen(false)}
@@ -248,7 +248,7 @@ export default function Header() {
                         </p>
                         <div className="grid grid-cols-2 gap-2">
                             {digitalLinks.map((l) => (
-                                <Link
+                                <Link prefetch={false}
                                     key={l.href}
                                     href={l.href}
                                     onClick={() => setIsMenuOpen(false)}
@@ -280,7 +280,7 @@ export default function Header() {
                                     <MessageCircle className="h-4 w-4" /> WhatsApp
                                 </a>
                             </div>
-                            <Link
+                            <Link prefetch={false}
                                 href="/randevu"
                                 onClick={() => {
                                     setIsMenuOpen(false);

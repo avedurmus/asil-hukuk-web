@@ -41,7 +41,7 @@ export default function ManageBookingPage() {
                     </div>
                     <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
                         Henüz randevunuz yok mu?{" "}
-                        <Link href="/randevu" className="inline-flex items-center gap-1 font-semibold text-primary-800 dark:text-gold-400">
+                        <Link prefetch={false} href="/randevu" className="inline-flex items-center gap-1 font-semibold text-primary-800 dark:text-gold-400">
                             Online randevu alın <ArrowRight className="h-4 w-4" />
                         </Link>
                     </p>

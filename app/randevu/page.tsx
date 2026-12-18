@@ -78,7 +78,7 @@ export default function BookingPage() {
                                 </OpenChatButton>
                             </div>
 
-                            <Link
+                            <Link prefetch={false}
                                 href="/randevu/sorgula"
                                 className="group flex items-center gap-4 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-elegant dark:border-slate-800 dark:bg-slate-900"
                             >

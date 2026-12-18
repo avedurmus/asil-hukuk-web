@@ -148,7 +148,7 @@ export default function FAQClient() {
                     <p className="text-slate-600 dark:text-slate-400 mb-6">
                         Farklı bir kelime deneyebilir veya durumunuzu doğrudan bize iletebilirsiniz.
                     </p>
-                    <Link
+                    <Link prefetch={false}
                         href="/iletisim"
                         className="inline-flex items-center justify-center rounded-full bg-primary-900 px-6 py-3 font-semibold text-white transition-colors hover:bg-primary-800 dark:bg-gold-500 dark:text-slate-950 dark:hover:bg-gold-400"
                     >
@@ -206,7 +206,7 @@ export default function FAQClient() {
                                                     </div>
 
                                                     {relatedTitle && faq.relatedPostId && (
-                                                        <Link
+                                                        <Link prefetch={false}
                                                             href={`/blog/${faq.relatedPostId}`}
                                                             className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-primary-800 dark:text-gold-400 hover:underline underline-offset-4"
                                                         >

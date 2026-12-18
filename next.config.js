@@ -48,6 +48,18 @@ const nextConfig = {
         unoptimized: true,
     },
     poweredByHeader: false,
+    /**
+     * lib/podcast.ts, bölüm listesini çıkarırken ses dosyasının varlığını
+     * `public/` altında denetler. Next.js bu yüzden tüm MP3'leri ana sayfa ve
+     * blog sayfalarının sunucu fonksiyonlarına da kopyalıyordu: her dağıtıma
+     * 3 × ~100 MB fazladan yük bindi ve Vercel'in ücretsiz plandaki 10 GB
+     * dağıtım depolama sınırı doldu. Bu sayfalar derleme sırasında statik
+     * üretildiği için sesler fonksiyonlarda gerekmez; CDN'den `/podcast/...`
+     * adresiyle zaten sunulur.
+     */
+    outputFileTracingExcludes: {
+        "*": ["public/podcast/**"],
+    },
     async headers() {
         return [{ source: "/:path*", headers: securityHeaders }];
     },

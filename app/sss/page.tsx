@@ -77,14 +77,14 @@ export default function FAQPage() {
                             sonuç değişebilir. Durumunuz için doğrudan iletişime geçebilirsiniz.
                         </p>
                         <div className="flex flex-col justify-center gap-3 sm:flex-row">
-                            <Link
+                            <Link prefetch={false}
                                 href="/randevu"
                                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary-900 px-6 py-3 font-semibold text-white transition-colors duration-300 hover:bg-primary-800 dark:bg-gold-500 dark:text-slate-950 dark:hover:bg-gold-400"
                             >
                                 Avukata Sorun
                                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                             </Link>
-                            <Link
+                            <Link prefetch={false}
                                 href="/blog"
                                 className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-900 transition-colors duration-300 hover:border-gold-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                             >

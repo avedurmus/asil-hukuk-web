@@ -32,7 +32,7 @@ export default function NotFound() {
                     <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         {suggestions.map((item) => (
                             <li key={item.href}>
-                                <Link
+                                <Link prefetch={false}
                                     href={item.href}
                                     className="block rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-4 font-medium text-slate-800 dark:text-slate-200 hover:border-primary-300 dark:hover:border-primary-700 transition-colors"
                                 >
@@ -41,7 +41,7 @@ export default function NotFound() {
                             </li>
                         ))}
                     </ul>
-                    <Link href="/" className="mt-10 inline-block font-semibold text-primary-700 dark:text-primary-400 hover:underline">
+                    <Link prefetch={false} href="/" className="mt-10 inline-block font-semibold text-primary-700 dark:text-primary-400 hover:underline">
                         Ana sayfaya dön
                     </Link>
                 </div>

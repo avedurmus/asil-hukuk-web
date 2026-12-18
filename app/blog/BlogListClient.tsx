@@ -72,9 +72,17 @@ function FallbackCover({ post }: { post: BlogPost }) {
     );
 }
 
+/**
+ * İlk açılışta gösterilen kart sayısı. Tüm yazıları tek seferde basmak sayfayı
+ * megabaytlarca büyütüyordu; kalanlar "Daha fazla" düğmesiyle açılır. Arama ve
+ * filtre her zaman tüm yazılar üzerinde çalışır.
+ */
+const PAGE_SIZE = 24;
+
 export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
     const [filter, setFilter] = useState<Filter>("all");
     const [query, setQuery] = useState("");
+    const [limit, setLimit] = useState(PAGE_SIZE);
 
     const categories = useMemo(() => {
         const seen = new Map<string, number>();
@@ -105,10 +113,7 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
                     post.title,
                     post.excerpt,
                     post.category,
-                    ...(post.tags ?? []),
-                    ...(post.decisions ?? []).map((d) =>
-                        [d.court, d.esas, d.karar, d.basvuruNo, d.principle].filter(Boolean).join(" ")
-                    ),
+                    post.searchText,
                 ].join(" ")
             );
 
@@ -120,7 +125,10 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
         <button
             key={value}
             type="button"
-            onClick={() => setFilter(value)}
+            onClick={() => {
+                setFilter(value);
+                setLimit(PAGE_SIZE);
+            }}
             aria-pressed={filter === value}
             className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
                 filter === value
@@ -139,7 +147,10 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
                 <input
                     type="search"
                     value={query}
-                    onChange={(event) => setQuery(event.target.value)}
+                    onChange={(event) => {
+                        setQuery(event.target.value);
+                        setLimit(PAGE_SIZE);
+                    }}
                     placeholder="Yazı, konu veya karar künyesi arayın (ör. tahliye taahhüdü, TMK 229)"
                     aria-label="Blog yazıları içinde ara"
                     className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-3.5 pl-12 pr-12 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-gold-500/60 focus:border-transparent transition-colors"
@@ -181,8 +192,8 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
                 </div>
             ) : (
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-                    {visible.map((post) => (
-                        <Link
+                    {visible.slice(0, limit).map((post) => (
+                        <Link prefetch={false}
                             key={post.id}
                             href={`/blog/${post.id}`}
                             className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-card-hover dark:border-slate-800 dark:bg-slate-900 dark:hover:border-gold-500/40"
@@ -232,14 +243,14 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
                                     {post.excerpt}
                                 </p>
 
-                                {post.decisions && post.decisions.length > 0 && (
+                                {post.decisionCount > 0 && (
                                     <p className="mb-3 inline-flex items-center gap-1.5 text-xs text-slate-500">
                                         <Scale className="h-3 w-3 text-gold-600 dark:text-gold-400" />
-                                        {post.decisions.length} karar incelendi
+                                        {post.decisionCount} karar incelendi
                                     </p>
                                 )}
 
-                                {post.source?.platform === "linkedin" && (
+                                {post.fromLinkedIn && (
                                     <p className="text-xs text-slate-500 dark:text-slate-500 mb-3 inline-flex items-center gap-1">
                                         <Linkedin className="w-3 h-3" /> LinkedIn paylaşımından
                                     </p>
@@ -252,6 +263,18 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
                             </div>
                         </Link>
                     ))}
+                </div>
+            )}
+
+            {visible.length > limit && (
+                <div className="mt-12 text-center">
+                    <button
+                        type="button"
+                        onClick={() => setLimit((n) => n + PAGE_SIZE)}
+                        className="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-primary-900 transition-colors hover:border-gold-500 dark:border-slate-700 dark:bg-slate-900 dark:text-gold-400 dark:hover:border-gold-500"
+                    >
+                        Daha fazla yazı göster ({visible.length - limit} yazı daha)
+                    </button>
                 </div>
             )}
         </div>

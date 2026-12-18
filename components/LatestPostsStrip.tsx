@@ -18,7 +18,7 @@ export default function LatestPostsStrip({ posts }: { posts: PostSummary[] }) {
                     <h2 id="son-eklenenler" className="eyebrow">
                         Hukuk Blogu&apos;nda son eklenenler
                     </h2>
-                    <Link
+                    <Link prefetch={false}
                         href="/blog"
                         className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary-900 hover:text-gold-700 dark:text-slate-100 dark:hover:text-gold-400"
                     >
@@ -31,7 +31,7 @@ export default function LatestPostsStrip({ posts }: { posts: PostSummary[] }) {
                     {posts.map((post, i) => (
                         // Mobilde yalnızca en yeni iki yazı; diğerleri "Tüm yazılar" bağlantısında.
                         <li key={post.id} className={i >= 2 ? "hidden sm:block" : undefined}>
-                            <Link
+                            <Link prefetch={false}
                                 href={`/blog/${post.id}`}
                                 className="group flex h-full flex-col rounded-xl border border-slate-200/80 bg-white p-4 transition-colors duration-300 hover:border-gold-500/60 dark:border-slate-800 dark:bg-slate-900"
                             >

@@ -26,7 +26,7 @@ export default function MobileBottomNav() {
                     <MessageCircle className="h-5 w-5" />
                     <span className="text-[11px] font-bold">WhatsApp</span>
                 </a>
-                <Link
+                <Link prefetch={false}
                     href="/randevu"
                     onClick={() => trackEvent("click_appointment_button", "Mobile Bottom Nav - Randevu")}
                     className="flex flex-col items-center justify-center gap-1 rounded-xl bg-gold-500 py-2.5 text-slate-950 transition-colors active:bg-gold-400"

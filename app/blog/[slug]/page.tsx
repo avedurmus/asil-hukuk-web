@@ -180,7 +180,7 @@ export default async function BlogPostPage({ params }: Props) {
                         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-noise opacity-[0.08]" />
                         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-hero-glow" />
                         <div className="max-w-3xl mx-auto">
-                            <Link
+                            <Link prefetch={false}
                                 href="/blog"
                                 className="group inline-flex items-center text-slate-300 hover:text-gold-300 mb-8 transition-colors font-medium text-sm"
                             >
@@ -372,7 +372,7 @@ export default async function BlogPostPage({ params }: Props) {
                                     <ul className="space-y-2">
                                         {relatedFaqs.map((faq) => (
                                             <li key={faq.id}>
-                                                <Link
+                                                <Link prefetch={false}
                                                     href={`/sss#${faq.id}`}
                                                     className="text-primary-800 dark:text-gold-400 hover:underline text-sm inline-flex items-center gap-1.5"
                                                 >
@@ -408,7 +408,7 @@ export default async function BlogPostPage({ params }: Props) {
                                             ve Gayrimenkul hukuku alanlarında müvekkillerine hizmet
                                             vermektedir.
                                         </p>
-                                        <Link
+                                        <Link prefetch={false}
                                             href="/hakkimizda"
                                             className="text-primary-800 dark:text-gold-400 font-medium text-sm hover:underline"
                                         >
@@ -422,7 +422,7 @@ export default async function BlogPostPage({ params }: Props) {
                                         <Share2 className="w-4 h-4 mr-2" /> Paylaş
                                     </h2>
                                     <ShareButtons url={shareUrl} title={post.title} />
-                                    <Link
+                                    <Link prefetch={false}
                                         href="/randevu"
                                         className="block w-full rounded-full bg-primary-900 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-800 dark:bg-gold-500 dark:text-slate-950 dark:hover:bg-gold-400"
                                     >
@@ -443,7 +443,7 @@ export default async function BlogPostPage({ params }: Props) {
                                 </h2>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                                     {related.map((item) => (
-                                        <Link
+                                        <Link prefetch={false}
                                             key={item.id}
                                             href={`/blog/${item.id}`}
                                             className="group flex flex-col bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-card-hover"

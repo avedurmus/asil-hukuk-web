@@ -51,7 +51,7 @@ export default function Hero() {
 
                     {/* Eylem düğmeleri */}
                     <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:justify-start">
-                        <Link
+                        <Link prefetch={false}
                             href="/randevu"
                             className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary-900 px-8 py-4 text-base font-semibold text-white transition-colors duration-300 hover:bg-primary-800 dark:bg-gold-500 dark:text-slate-950 dark:hover:bg-gold-400"
                         >
@@ -88,7 +88,7 @@ export default function Hero() {
                         <ul className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start">
                             {quickTopics.map((t) => (
                                 <li key={t.href}>
-                                    <Link
+                                    <Link prefetch={false}
                                         href={t.href}
                                         className="inline-flex items-center rounded-full border border-slate-300/80 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors duration-300 hover:border-gold-500 hover:text-primary-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white"
                                     >

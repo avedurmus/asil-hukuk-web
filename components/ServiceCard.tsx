@@ -10,7 +10,7 @@ interface ServiceCardProps {
 
 export default function ServiceCard({ title, description, icon: Icon, id }: ServiceCardProps) {
     return (
-        <Link
+        <Link prefetch={false}
             href={`/calisma-alanlarimiz/${id}`}
             className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500/70 hover:shadow-card-hover dark:border-slate-800 dark:bg-slate-900 dark:hover:border-gold-500/50"
         >

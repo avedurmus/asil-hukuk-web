@@ -513,7 +513,7 @@ export default function KentselDonusumClient() {
                   </p>
                 </div>
                 <div className="flex-shrink-0 w-full md:w-auto">
-                  <Link
+                  <Link prefetch={false}
                     href="/iletisim"
                     className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary-900 hover:bg-primary-950 dark:bg-gold-500 dark:hover:bg-gold-600 text-white dark:text-slate-950 font-bold text-sm shadow-md hover:shadow-lg transition-all"
                   >
@@ -627,7 +627,7 @@ export default function KentselDonusumClient() {
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                    <Link
+                    <Link prefetch={false}
                       href="/iletisim"
                       className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-slate-950 font-bold text-base shadow-lg transition-all"
                     >

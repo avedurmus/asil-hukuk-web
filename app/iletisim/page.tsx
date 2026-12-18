@@ -86,7 +86,7 @@ export default function ContactPage() {
                             dinleyip size en kısa sürede dönüş yapalım.
                         </p>
                         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                            <Link
+                            <Link prefetch={false}
                                 href="/randevu"
                                 className="group inline-flex items-center gap-2 rounded-full bg-gold-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-gold-glow transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-400"
                             >
@@ -115,7 +115,7 @@ export default function ContactPage() {
                             <h2 className="font-serif text-3xl text-slate-900 dark:text-slate-100">Bize Yazın</h2>
                             <p className="mb-8 mt-2 text-slate-600 dark:text-slate-400">
                                 Sorunuzu iletin, size dönüş yapalım. Gününü ve saatini kendiniz seçmek isterseniz{" "}
-                                <Link href="/randevu" className="font-semibold text-primary-800 underline underline-offset-2 dark:text-gold-400">
+                                <Link prefetch={false} href="/randevu" className="font-semibold text-primary-800 underline underline-offset-2 dark:text-gold-400">
                                     online randevu
                                 </Link>{" "}
                                 alabilirsiniz.

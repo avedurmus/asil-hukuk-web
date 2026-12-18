@@ -91,7 +91,7 @@ export default function ContactForm() {
                 <h3 className="mt-6 font-serif text-3xl text-slate-900 dark:text-slate-100">Teşekkür ederiz</h3>
                 <p className="mt-3 max-w-sm text-slate-600 dark:text-slate-400">{message}</p>
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
-                    <Link
+                    <Link prefetch={false}
                         href="/blog"
                         className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-gold-500 dark:border-slate-700 dark:text-slate-200"
                     >

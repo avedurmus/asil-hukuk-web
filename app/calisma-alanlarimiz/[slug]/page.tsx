@@ -107,9 +107,9 @@ export default async function ServiceDetailPage({ params }: Props) {
                     />
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <nav aria-label="Sayfa konumu" className="flex items-center gap-2 text-sm text-slate-400">
-                            <Link href="/" className="transition-colors hover:text-white">Ana Sayfa</Link>
+                            <Link prefetch={false} href="/" className="transition-colors hover:text-white">Ana Sayfa</Link>
                             <span>/</span>
-                            <Link href="/calisma-alanlarimiz" className="transition-colors hover:text-white">
+                            <Link prefetch={false} href="/calisma-alanlarimiz" className="transition-colors hover:text-white">
                                 Çalışma Alanları
                             </Link>
                         </nav>
@@ -123,7 +123,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                             {service.shortDescription}
                         </p>
                         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                            <Link
+                            <Link prefetch={false}
                                 href={formHref}
                                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 font-semibold text-slate-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-400"
                             >
@@ -183,7 +183,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                                     </section>
                                 ))}
                                 {service.id === "gayrimenkul-hukuku" && (
-                                    <Link
+                                    <Link prefetch={false}
                                         href="/kentsel-donusum-rehberi"
                                         className="inline-flex items-center gap-2 border-b border-gold-500 pb-0.5 font-semibold text-primary-900 dark:text-slate-100"
                                     >
@@ -252,7 +252,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                                                 {(faq.shortAnswer ? [faq.shortAnswer] : faq.answer.split("\n\n")).map((paragraph, index) => (
                                                     <p key={index}>{paragraph}</p>
                                                 ))}
-                                                <Link
+                                                <Link prefetch={false}
                                                     href={`/sss#${faq.id}`}
                                                     className="block text-sm font-semibold text-primary-800 hover:underline dark:text-gold-400"
                                                 >
@@ -271,7 +271,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                                 <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
                                     {relatedPosts.map((post) => (
                                         <li key={post.id}>
-                                            <Link
+                                            <Link prefetch={false}
                                                 href={`/blog/${post.id}`}
                                                 className="group flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-elegant dark:border-slate-800 dark:bg-slate-900"
                                             >
@@ -315,7 +315,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                                     <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                                         {service.title} alanındaki sorunuzu paylaşın; durumunuzu değerlendirip size yol gösterelim.
                                     </p>
-                                    <Link
+                                    <Link prefetch={false}
                                         href={formHref}
                                         className="flex items-center justify-center gap-2 rounded-full bg-primary-900 py-3.5 font-semibold text-white transition-colors hover:bg-primary-800 dark:bg-gold-500 dark:text-slate-950 dark:hover:bg-gold-400"
                                     >
@@ -350,7 +350,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                                 <ul className="mt-4 space-y-1">
                                     {otherServices.map((s) => (
                                         <li key={s.id}>
-                                            <Link
+                                            <Link prefetch={false}
                                                 href={`/calisma-alanlarimiz/${s.id}`}
                                                 className="group flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] text-slate-700 transition-colors hover:bg-ivory-100 hover:text-primary-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                                             >
@@ -362,7 +362,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                                 </ul>
                             </div>
 
-                            <Link
+                            <Link prefetch={false}
                                 href="/calisma-alanlarimiz"
                                 className="inline-flex items-center gap-2 px-2 text-sm font-medium text-slate-500 hover:text-primary-900 dark:hover:text-white"
                             >

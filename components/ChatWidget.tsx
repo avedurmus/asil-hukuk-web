@@ -76,7 +76,7 @@ function renderInline(text: string, onNavigate: () => void) {
             parts.push(<strong key={index} className="font-semibold">{token.slice(2, -2)}</strong>);
         } else if (token.startsWith("/")) {
             parts.push(
-                <Link key={index} href={token} onClick={onNavigate} className="font-medium text-gold-700 underline underline-offset-2 dark:text-gold-400">
+                <Link prefetch={false} key={index} href={token} onClick={onNavigate} className="font-medium text-gold-700 underline underline-offset-2 dark:text-gold-400">
                     {token}
                 </Link>,
             );
@@ -139,7 +139,7 @@ function SlotChips({ days, disabled, onPick, onNavigate }: { days: DaySlots[]; d
                     </div>
                 ))}
             </div>
-            <Link
+            <Link prefetch={false}
                 href="/randevu"
                 onClick={onNavigate}
                 className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-gold-700 underline underline-offset-2 dark:text-gold-400"
@@ -156,7 +156,7 @@ function BookingCard({ booking, onNavigate }: { booking: Booking; onNavigate: ()
         <div className="max-w-[94%]">
             <BookingDetails booking={booking} compact />
             {booking.status !== "cancelled" && (
-                <Link
+                <Link prefetch={false}
                     href={`/randevu/sorgula?ref=${booking.reference}`}
                     onClick={onNavigate}
                     className="mt-2 inline-flex items-center gap-1 px-1 text-xs font-semibold text-gold-700 underline underline-offset-2 dark:text-gold-400"
@@ -391,7 +391,7 @@ export default function ChatWidget() {
                                         {q}
                                     </button>
                                 ))}
-                                <Link
+                                <Link prefetch={false}
                                     href="/randevu"
                                     onClick={() => setOpen(false)}
                                     className="inline-flex items-center gap-1.5 rounded-full bg-primary-900 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-primary-800 dark:bg-gold-500 dark:text-slate-950"

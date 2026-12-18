@@ -291,7 +291,7 @@ export default function ManageBooking() {
 
             <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-100 pt-5 text-sm dark:border-slate-800">
                 {cancelled && (
-                    <Link href="/randevu" className="inline-flex items-center gap-1.5 font-semibold text-primary-800 dark:text-gold-400">
+                    <Link prefetch={false} href="/randevu" className="inline-flex items-center gap-1.5 font-semibold text-primary-800 dark:text-gold-400">
                         Yeni randevu oluştur <ArrowRight className="h-4 w-4" />
                     </Link>
                 )}

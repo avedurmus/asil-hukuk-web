@@ -39,7 +39,7 @@ export default function ContactCTA({
                     <p className="mt-5 max-w-xl text-lg font-light leading-relaxed text-slate-300">{description}</p>
 
                     <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                        <Link
+                        <Link prefetch={false}
                             href={formHref}
                             className="group inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-8 py-4 font-semibold text-slate-950 shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-gold-400"
                         >

@@ -107,7 +107,7 @@ export default function PodcastStrip({
                             <ul className="mt-2 flex flex-wrap gap-2">
                                 {posts.map((post) => (
                                     <li key={post.id} className="min-w-0 max-w-full">
-                                        <Link
+                                        <Link prefetch={false}
                                             href={`/blog/${post.id}`}
                                             className="group inline-flex max-w-full items-center gap-2 rounded-full border border-slate-200 bg-ivory-50 px-3.5 py-1.5 text-sm text-slate-800 transition-colors duration-300 hover:border-gold-500 hover:text-primary-800 dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-200 dark:hover:text-gold-300"
                                         >

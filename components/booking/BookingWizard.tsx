@@ -187,13 +187,13 @@ export default function BookingWizard() {
                 </div>
 
                 <div className="mt-6 flex flex-wrap gap-3">
-                    <Link
+                    <Link prefetch={false}
                         href={`/randevu/sorgula?ref=${booking.reference}`}
                         className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-gold-500 dark:border-slate-700 dark:text-slate-200"
                     >
                         <CalendarClock className="h-4 w-4" /> Randevumu yönet
                     </Link>
-                    <Link href="/blog" className="rounded-full px-5 py-2.5 text-sm font-semibold text-primary-800 underline underline-offset-4 dark:text-gold-400">
+                    <Link prefetch={false} href="/blog" className="rounded-full px-5 py-2.5 text-sm font-semibold text-primary-800 underline underline-offset-4 dark:text-gold-400">
                         Bu arada blogumuza göz atın
                     </Link>
                 </div>
@@ -422,7 +422,7 @@ export default function BookingWizard() {
                         <input type="checkbox" name="kvkk" required className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 accent-[#13233e]" />
                         <span>
                             Paylaştığım bilgilerin randevumun planlanması ve bana dönüş yapılması amacıyla{" "}
-                            <Link href="/kvkk" target="_blank" className="font-semibold text-primary-800 underline underline-offset-2 dark:text-gold-400">
+                            <Link prefetch={false} href="/kvkk" target="_blank" className="font-semibold text-primary-800 underline underline-offset-2 dark:text-gold-400">
                                 KVKK Aydınlatma Metni
                             </Link>{" "}
                             kapsamında işlenmesini onaylıyorum.

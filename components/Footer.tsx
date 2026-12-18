@@ -33,7 +33,7 @@ export default function Footer() {
                 <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
                     {/* Marka */}
                     <div className="space-y-6 lg:col-span-4">
-                        <Link href="/" className="inline-flex" aria-label={`${siteContent.brand.name} ana sayfa`}>
+                        <Link prefetch={false} href="/" className="inline-flex" aria-label={`${siteContent.brand.name} ana sayfa`}>
                             <Image
                                 src="/brand/asil-hukuk-logo-acik.svg"
                                 alt=""
@@ -68,7 +68,7 @@ export default function Footer() {
                         <ul className="space-y-3 text-[15px]">
                             {siteContent.services.map((s) => (
                                 <li key={s.id}>
-                                    <Link href={`/calisma-alanlarimiz/${s.id}`} className="transition-colors hover:text-gold-300">
+                                    <Link prefetch={false} href={`/calisma-alanlarimiz/${s.id}`} className="transition-colors hover:text-gold-300">
                                         {s.title}
                                     </Link>
                                 </li>
@@ -82,7 +82,7 @@ export default function Footer() {
                         <ul className="space-y-3 text-[15px]">
                             {corporateLinks.map((l) => (
                                 <li key={l.href}>
-                                    <Link href={l.href} className="transition-colors hover:text-gold-300">
+                                    <Link prefetch={false} href={l.href} className="transition-colors hover:text-gold-300">
                                         {l.label}
                                     </Link>
                                 </li>

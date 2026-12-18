@@ -210,8 +210,7 @@ Her makale `content/makaleler/<YYYY-MM-DD>-<id>.json` dosyasıdır:
 3. `npm run build` başarılı olmalı.
 4. Commit mesajı: `feat(blog): günlük makaleler (<YYYY-MM-DD>)`, gövdede iki
    başlık. Podcast bölüm dosyası (`content/podcast/`) aynı commit'e girer.
-   Ses dosyası commit'e girmez; GitHub'daki `podcast-<YYYY>` sürümüne yüklenir
-   (bkz. `docs/podcast.md`). Dalı push et, `main`'e PR aç (başlık aynı; gövdede başlıklar,
+   Ses dosyası commit'e girmez; Vercel Blob'a yüklenir (bkz. `docs/podcast.md`). Dalı push et, `main`'e PR aç (başlık aynı; gövdede başlıklar,
    kategoriler ve dayanılan karar künyeleri) ve Vercel önizlemesi başarılı
    olunca **squash** ile birleştir. Birleştirme canlı yayını başlatır.
 5. Birleştirmeden sonra Vercel'de (`asil-hukuk-web` projesi) üretim yayınının

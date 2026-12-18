@@ -76,7 +76,7 @@ export default function PodcastStrip({
                                 aria-label={`${podcastConfig.podcastName}: ${episode.title}`}
                                 className="h-10 w-full"
                             >
-                                {/* Ses GitHub'dadır; bkz. PodcastPlayer. */}
+                                {/* Ses Vercel Blob'dadır; bkz. PodcastPlayer. */}
                                 <source src={episode.audio} type="audio/mpeg" />
                                 Tarayıcınız ses oynatmayı desteklemiyor.
                             </audio>

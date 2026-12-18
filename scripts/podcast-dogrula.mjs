@@ -3,13 +3,13 @@
  * content/podcast/<YYYY-MM-DD>.json bölüm dosyalarını seslendirme ve yayın öncesi denetler.
  * Kullanım: npm run podcast:dogrula                     (tüm bölümler)
  *           npm run podcast:dogrula -- <dosya>           (yalnızca verilen dosyalar)
- *           npm run podcast:dogrula -- <dosya> --uzak    (sesin GitHub'da olduğunu da denetler)
+ *           npm run podcast:dogrula -- <dosya> --uzak    (sesin Vercel Blob'da olduğunu da denetler)
  *
  * Kurallar docs/podcast.md ile uyumludur; hata varsa çıkış kodu 1'dir.
  */
 import fs from "node:fs";
 import path from "node:path";
-import { downloadUrl, findAsset, publicPath } from "./podcast-depo.mjs";
+import { BASE_URL, blobUrl, ensureProxy, findAudio, publicPath } from "./podcast-depo.mjs";
 
 const ROOT = process.cwd();
 const DIR = path.join(ROOT, "content", "podcast");
@@ -33,6 +33,7 @@ const FORBIDDEN_PHRASES = [
 const EPISODE_FILE = /^\d{4}-\d{2}-\d{2}\.json$/;
 const argv = process.argv.slice(2);
 const remote = argv.includes("--uzak");
+if (remote) ensureProxy();
 const args = argv.filter((a) => !a.startsWith("--"));
 const files = (
     args.length
@@ -42,7 +43,7 @@ const files = (
           : []
 ).sort();
 
-function check(file) {
+async function check(file) {
     const errors = [];
     const warnings = [];
     const name = path.basename(file);
@@ -106,16 +107,17 @@ function check(file) {
     }
 
     if (ep.audio !== undefined) {
-        // Ses GitHub'dadır (bkz. docs/podcast.md); audio alanı sitedeki kalıcı adrestir.
+        // Ses Vercel Blob'dadır (bkz. docs/podcast.md); audio alanı sitedeki kalıcı adrestir.
         if (ep.audio !== publicPath(ep.dateISO)) errors.push(`audio "${publicPath(ep.dateISO)}" olmalı`);
         if (typeof ep.durationSec !== "number" || ep.durationSec <= 0) errors.push("audio varken durationSec sayı olmalı");
         if (remote && !errors.length) {
             try {
-                const asset = findAsset(ep.dateISO);
-                if (!asset) errors.push(`ses dosyası GitHub'da yok: ${downloadUrl(ep.dateISO)} (npm run podcast:yukle -- ${ep.dateISO})`);
-                else if (asset.size < 100_000) errors.push(`GitHub'daki ses dosyası şüpheli derecede küçük (${asset.size} bayt)`);
+                const blob = await findAudio(ep.dateISO);
+                if (!blob) errors.push(`ses dosyası Blob'da yok: ${blobUrl(ep.dateISO)} (npm run podcast:yukle -- ${ep.dateISO})`);
+                else if (blob.size < 100_000) errors.push(`Blob'daki ses dosyası şüpheli derecede küçük (${blob.size} bayt)`);
+                else if (blob.contentType !== "audio/mpeg") errors.push(`Blob'daki ses dosyasının türü audio/mpeg değil (${blob.contentType})`);
             } catch (error) {
-                errors.push(`GitHub denetlenemedi: ${error.message}`);
+                errors.push(`Blob denetlenemedi: ${error.message}`);
             }
         }
     }
@@ -131,10 +133,16 @@ const legacy = fs.existsSync(legacyDir) ? fs.readdirSync(legacyDir).filter((f) =
 if (legacy.length) {
     errorCount += 1;
     console.error(`✗ public/podcast altında ${legacy.length} ses dosyası var (${legacy.slice(0, 3).join(", ")}…).`);
-    console.error("   - Ses dosyaları GitHub'a yüklenir, depoya eklenmez: npm run podcast:yukle -- <tarih> (bkz. docs/podcast.md)");
+    console.error("   - Ses dosyaları Vercel Blob'a yüklenir, depoya eklenmez: npm run podcast:yukle -- <tarih> (bkz. docs/podcast.md)");
+}
+
+// Sesi olan bölüm varken Blob adresi tanımsızsa /podcast/<tarih>.mp3 adresleri 404 verir.
+if (!BASE_URL) {
+    errorCount += 1;
+    console.error("✗ data/podcast.json → audioStorage.baseUrl boş; /podcast/<tarih>.mp3 yönlendirmesi çalışmaz (bkz. docs/podcast.md).");
 }
 for (const file of files) {
-    const { errors, warnings, words } = check(file);
+    const { errors, warnings, words } = await check(file);
     const rel = path.relative(ROOT, file);
     for (const w of warnings) console.warn(`! ${rel}: ${w}`);
     if (errors.length) {

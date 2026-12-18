@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 /**
- * Podcast ses dosyalarını GitHub'daki `podcast-<YYYY>` sürümlerine yükler
- * (bkz. scripts/podcast-depo.mjs, docs/podcast.md).
+ * Podcast ses dosyalarını Vercel Blob'a yükler (bkz. scripts/podcast-depo.mjs, docs/podcast.md).
  *
  * Kullanım:
  *   npm run podcast:yukle -- 2026-12-18
@@ -10,14 +9,16 @@
  *       verdiyse sesi yeniden üretmeden bu komutla tekrar denenir.
  *   npm run podcast:yukle -- --tasi
  *       Bir kerelik taşıma: eskiden depoda duran public/podcast/*.mp3 dosyalarının
- *       hepsini yükler ve GitHub'daki kopyanın boyutunu doğrular. Dosyalar
+ *       hepsini yükler ve Blob'daki kopyanın boyutunu doğrular. Dosyalar
  *       çalışma dizininde yoksa git geçmişinden (onları ekleyen son commit'ten) okunur.
- *   --force  GitHub'da farklı boyutta aynı adlı dosya varsa değiştirir.
+ *   --force  Blob'da farklı boyutta aynı adlı dosya varsa değiştirir.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { LOCAL_DIR, durationFromBytes, downloadUrl, publicPath, uploadAudio } from "./podcast-depo.mjs";
+import { LOCAL_DIR, blobUrl, durationFromBytes, ensureProxy, publicPath, uploadAudio } from "./podcast-depo.mjs";
+
+ensureProxy();
 
 const ROOT = process.cwd();
 const args = process.argv.slice(2);
@@ -62,8 +63,8 @@ for (const { date, file } of jobs) {
         continue;
     }
     try {
-        const { skipped } = uploadAudio(date, file, { force });
-        console.log(`✓ ${date}: ${skipped ? "GitHub'da zaten var" : "yüklendi"} → ${downloadUrl(date)}`);
+        const { skipped } = await uploadAudio(date, file, { force });
+        console.log(`✓ ${date}: ${skipped ? "Blob'da zaten var" : "yüklendi"} → ${blobUrl(date)}`);
     } catch (error) {
         console.error(`✗ ${date}: ${error.message}`);
         failed++;
@@ -86,4 +87,4 @@ if (failed) {
     console.error(`\n${failed} dosya yüklenemedi.`);
     process.exit(1);
 }
-console.log(`\n${jobs.length} dosya GitHub'da.`);
+console.log(`\n${jobs.length} dosya Blob'da.`);

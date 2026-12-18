@@ -6,11 +6,10 @@ import config from "@/data/podcast.json";
  * Günlük podcast bölümleri `content/podcast/<YYYY-MM-DD>.json` dosyalarındadır
  * (bkz. docs/podcast.md). Her bölüm o günün makalelerini anlatır.
  *
- * Ses dosyaları Vercel yayınına girmez; GitHub'da bu deponun `podcast-<YYYY>`
- * sürümündedir. Bölümün `audio` alanı sitedeki kalıcı adrestir
- * (`/podcast/<YYYY-MM-DD>.mp3`); next.config.js bu adresi GitHub'daki dosyaya
- * yönlendirir. Seslendirme betiği `audio` alanını yalnızca ses GitHub'a
- * yüklendikten sonra yazar. Yalnızca sunucu bileşenlerinden çağrılmalıdır.
+ * Ses dosyaları Vercel yayınına girmez; Vercel Blob deposundadır. Bölümün
+ * `audio` alanı sitedeki kalıcı adrestir (`/podcast/<YYYY-MM-DD>.mp3`);
+ * next.config.js bu adresi Blob'daki dosyaya yönlendirir. Seslendirme betiği
+ * `audio` alanını yalnızca ses Blob'a yüklendikten sonra yazar. Yalnızca sunucu bileşenlerinden çağrılmalıdır.
  */
 export interface PodcastEpisode {
     dateISO: string;

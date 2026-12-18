@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * content/podcast/<YYYY-MM-DD>.json bölümünün konuşma metnini ElevenLabs ile
- * Av. Emre Durmuş'un klonlanmış sesiyle seslendirir, sesi GitHub'daki
- * `podcast-<YYYY>` sürümüne yükler (bkz. scripts/podcast-depo.mjs) ve bölüm
+ * Av. Emre Durmuş'un klonlanmış sesiyle seslendirir, sesi Vercel Blob'daki
+ * `podcast/<tarih>.mp3` dosyasına yükler (bkz. scripts/podcast-depo.mjs) ve bölüm
  * dosyasına "audio" ve "durationSec" alanlarını yazar.
  *
  * Ses dosyası depoya (public/) girmez; yerel kopyası git dışındaki
@@ -11,17 +11,18 @@
  *
  * Kullanım: npm run podcast:seslendir                 (bugün, İstanbul saatiyle)
  *           npm run podcast:seslendir -- 2026-11-08    (belirli bir gün)
- *           npm run podcast:seslendir -- 2026-11-08 --force    (var olan sesi yeniden üret ve GitHub'daki dosyayı değiştir)
+ *           npm run podcast:seslendir -- 2026-11-08 --force    (var olan sesi yeniden üret ve Blob'daki dosyayı değiştir)
  *           npm run podcast:seslendir -- 2026-11-08 --dry-run  (API'yi çağırmadan parçaları göster)
  *
  * Ayarlar: data/podcast.json → elevenlabs (voiceId, modelId, outputFormat, voiceSettings).
  * API anahtarı: ELEVENLABS_API_KEY ortam değişkeni. Bulut oturumlarında anahtar ağ
  * vekili tarafından isteğe eklenir (xi-api-key başlığı); bu durumda değişken gerekmez.
+ * Blob anahtarı için bkz. scripts/podcast-depo.mjs.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { LOCAL_DIR, durationFromBytes, publicPath, uploadAudio, downloadUrl } from "./podcast-depo.mjs";
+import { LOCAL_DIR, blobUrl, durationFromBytes, publicPath, uploadAudio } from "./podcast-depo.mjs";
 
 // Node'un yerleşik fetch'i HTTPS_PROXY'yi ancak NODE_USE_ENV_PROXY=1 ile kullanır.
 if (process.env.HTTPS_PROXY && !process.env.NODE_USE_ENV_PROXY) {
@@ -88,11 +89,11 @@ function stripId3(buf) {
     return buf;
 }
 
-/** Bölüm dosyasına ses alanlarını yazar ve sesi GitHub'a yükler. */
-function publish(audio) {
+/** Sesi Blob'a yükler ve ancak yükleme başarılıysa bölüm dosyasına ses alanlarını yazar. */
+async function publish(audio) {
     try {
-        const { skipped } = uploadAudio(date, audioFile, { force });
-        console.log(skipped ? `✓ GitHub'da zaten var: ${downloadUrl(date)}` : `✓ GitHub'a yüklendi: ${downloadUrl(date)}`);
+        const { skipped } = await uploadAudio(date, audioFile, { force });
+        console.log(skipped ? `✓ Blob'da zaten var: ${blobUrl(date)}` : `✓ Blob'a yüklendi: ${blobUrl(date)}`);
     } catch (error) {
         fail(`${error.message}\n  Ses ${path.relative(ROOT, audioFile)} dosyasında duruyor; ElevenLabs'ı yeniden çağırmadan denemek için: npm run podcast:yukle -- ${date}`);
     }
@@ -108,7 +109,7 @@ function publish(audio) {
 // Daha önce üretilmiş ama yüklenememiş ses varsa ElevenLabs kotası harcanmadan o kullanılır.
 if (fs.existsSync(audioFile) && !force && !dryRun) {
     console.log(`Yerel ses dosyası bulundu (${path.relative(ROOT, audioFile)}); yeniden seslendirilmeden yüklenecek.`);
-    publish(fs.readFileSync(audioFile));
+    await publish(fs.readFileSync(audioFile));
     process.exit(0);
 }
 
@@ -176,4 +177,4 @@ const audio = Buffer.concat(parts);
 fs.mkdirSync(path.dirname(audioFile), { recursive: true });
 fs.writeFileSync(audioFile, audio);
 console.log(`✓ ${path.relative(ROOT, audioFile)} yazıldı`);
-publish(audio);
+await publish(audio);

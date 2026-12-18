@@ -27,21 +27,25 @@ const legacyWixRedirects = [
 ];
 
 /**
- * Podcast ses dosyaları Vercel yayınına girmez; GitHub'da bu deponun
- * `podcast-<YYYY>` sürümündedir (bkz. docs/podcast.md, scripts/podcast-depo.mjs).
- * E-postalarla gönderilmiş ve oynatıcıların kullandığı
- * `https://asilhukuk.net/podcast/<YYYY-MM-DD>.mp3` adresleri aynı kalır ve
- * oradaki dosyaya yönlendirilir. Yönlendirme geçicidir (307); depolama yeri
- * ileride değişirse yalnızca bu hedef değiştirilir.
+ * Podcast ses dosyaları Vercel yayınına girmez; Vercel Blob deposundadır
+ * (bkz. docs/podcast.md, scripts/podcast-depo.mjs). E-postalarla gönderilmiş ve
+ * oynatıcıların kullandığı `https://asilhukuk.net/podcast/<YYYY-MM-DD>.mp3`
+ * adresleri aynı kalır ve Blob'daki dosyaya yönlendirilir. Yönlendirme
+ * geçicidir (307); depolama yeri ileride değişirse yalnızca hedef değiştirilir.
+ * Blob adresi (data/podcast.json → audioStorage.baseUrl) boşsa yönlendirme
+ * eklenmez; `npm run podcast:dogrula` bu durumda hata verir.
  */
 const podcastStorage = require("./data/podcast.json").audioStorage ?? {};
-const podcastAudioRedirect = {
-    source: "/podcast/:year(\\d{4})-:monthDay(\\d{2}-\\d{2}).mp3",
-    destination: `https://github.com/${podcastStorage.repo || "avedurmus/asil-hukuk-web"}/releases/download/${
-        podcastStorage.tagPrefix || "podcast-"
-    }:year/:year-:monthDay.mp3`,
-    permanent: false,
-};
+const podcastBlobBase = (podcastStorage.baseUrl || "").replace(/\/+$/, "");
+const podcastAudioRedirects = podcastBlobBase
+    ? [
+          {
+              source: "/podcast/:date(\\d{4}-\\d{2}-\\d{2}).mp3",
+              destination: `${podcastBlobBase}/${podcastStorage.pathPrefix ?? "podcast/"}:date.mp3`,
+              permanent: false,
+          },
+      ]
+    : [];
 
 /**
  * Tüm sayfalara eklenen güvenlik başlıkları:
@@ -71,7 +75,7 @@ const nextConfig = {
     async redirects() {
         return [
             ...legacyWixRedirects.map((r) => ({ ...r, permanent: true })),
-            podcastAudioRedirect,
+            ...podcastAudioRedirects,
             // Vercel'in varsayılan alan adı asıl sitenin kopyası gibi
             // taranmasın; tüm trafik asıl alan adına toplanır.
             {

@@ -7,6 +7,7 @@ import ContactCTA from "@/components/ContactCTA";
 import Reveal from "@/components/Reveal";
 import LatestPostsStrip from "@/components/LatestPostsStrip";
 import PodcastStrip from "@/components/PodcastStrip";
+import NewYearVideo from "@/components/NewYearVideo";
 import { siteContent } from "@/data/siteContent";
 import { faqs } from "@/data/faq";
 import { getAllPosts, toSummary } from "@/lib/posts";
@@ -67,6 +68,10 @@ const latestPosts = allPosts.slice(4, 7);
 // Son eklenenler şeridinin altında en son podcast bölümü
 const latestEpisode = getEpisodes()[0];
 
+// Yeni yıl videosu 15 Ocak 2027 gününün sonuna kadar gösterilir.
+const NEW_YEAR_VIDEO_UNTIL = "2027-01-16T00:00:00+03:00";
+const showNewYearVideo = Date.now() < Date.parse(NEW_YEAR_VIDEO_UNTIL);
+
 function SectionHeading({
     eyebrow,
     title,
@@ -105,6 +110,7 @@ export default function Home() {
 
             <main className="flex-grow">
                 <Hero />
+                {showNewYearVideo && <NewYearVideo until={NEW_YEAR_VIDEO_UNTIL} />}
                 <LatestPostsStrip posts={newestPosts} />
                 <PodcastStrip episode={latestEpisode} />
 

@@ -55,10 +55,10 @@ const nextConfig = {
      * 3 × ~100 MB fazladan yük bindi ve Vercel'in ücretsiz plandaki 10 GB
      * dağıtım depolama sınırı doldu. Bu sayfalar derleme sırasında statik
      * üretildiği için sesler fonksiyonlarda gerekmez; CDN'den `/podcast/...`
-     * adresiyle zaten sunulur.
+     * adresiyle zaten sunulur. Aynı durum `public/video/` için de geçerlidir.
      */
     outputFileTracingExcludes: {
-        "*": ["public/podcast/**"],
+        "*": ["public/podcast/**", "public/video/**"],
     },
     async headers() {
         return [{ source: "/:path*", headers: securityHeaders }];

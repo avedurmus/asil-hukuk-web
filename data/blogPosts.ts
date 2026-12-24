@@ -34,6 +34,18 @@ export interface ExternalSource {
     postedAt?: string;
 }
 
+/** Yazının YouTube'daki video anlatımı (components/ArticleVideo.tsx). */
+export interface PostVideo {
+    /** YouTube video kimliği (youtu.be/ sonrasındaki 11 karakter). */
+    youtubeId: string;
+    title: string;
+    /** `public/` altındaki 16:9 kapak görseli; YouTube'dan görsel çekilmez. */
+    poster: string;
+    durationSec: number;
+    /** Videonun yayımlandığı tarih (ISO). */
+    uploadedISO: string;
+}
+
 export interface BlogPost {
     id: string;
     title: string;
@@ -63,6 +75,8 @@ export interface BlogPost {
     daily?: boolean;
     /** Sosyal medya paylaşım metinleri (bkz. docs/sosyal-medya.md). */
     social?: SocialPosts;
+    /** Yazının video anlatımı varsa yazının başında gösterilir. */
+    video?: PostVideo;
 }
 
 /** Her platform için yazının bağlantısını da içeren, olduğu gibi paylaşılacak düz metin. */

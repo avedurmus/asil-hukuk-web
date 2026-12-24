@@ -2,6 +2,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactCTA from "@/components/ContactCTA";
+import ArticleVideo from "@/components/ArticleVideo";
 import PodcastPlayer from "@/components/PodcastPlayer";
 import ShareButtons from "@/components/ShareButtons";
 import type { BlogPost } from "@/data/blogPosts";
@@ -144,6 +145,21 @@ export default async function BlogPostPage({ params }: Props) {
                   },
               }
             : {}),
+        ...(post.video
+            ? {
+                  video: {
+                      "@type": "VideoObject",
+                      name: post.video.title,
+                      description: post.excerpt,
+                      thumbnailUrl: [`${SITE_URL}${post.video.poster}`],
+                      uploadDate: post.video.uploadedISO,
+                      duration: `PT${post.video.durationSec}S`,
+                      embedUrl: `https://www.youtube-nocookie.com/embed/${post.video.youtubeId}`,
+                      url: `https://www.youtube.com/watch?v=${post.video.youtubeId}`,
+                      inLanguage: "tr-TR",
+                  },
+              }
+            : {}),
         ...(post.decisions && post.decisions.length > 0
             ? {
                   citation: post.decisions.map((decision) =>
@@ -254,6 +270,8 @@ export default async function BlogPostPage({ params }: Props) {
                                     )}
                                 </p>
                             )}
+
+                            {post.video && <ArticleVideo video={post.video} />}
 
                             {episode && <PodcastPlayer episode={episode} />}
 

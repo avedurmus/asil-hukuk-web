@@ -65,7 +65,7 @@ export default function ArticleVideo({ video }: { video: PostVideo }) {
                     YouTube&apos;da izleyin
                     <ExternalLink className="w-3 h-3" />
                 </a>
-                <span>Video, oynatınca YouTube&apos;dan yüklenir. Seslendirme, Av. Emre Durmuş&apos;un kendi sesi kullanılarak yapay zekâ ile oluşturulmuştur.</span>
+                <span>Video, oynatınca YouTube&apos;dan yüklenir.</span>
             </p>
         </section>
     );

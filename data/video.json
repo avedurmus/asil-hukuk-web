@@ -1,0 +1,20 @@
+{
+    "kanal": "Anlatan Avukat",
+    "kanalId": "UCulElkY8utcicosHvaa0ueQ",
+    "gizlilik": "public",
+    "elevenlabs": {
+        "voiceId": "vl5ht88Ar42t3MMT0oee",
+        "modelId": "eleven_v4",
+        "languageCode": "tr",
+        "outputFormat": "mp3_44100_128"
+    },
+    "butce": {
+        "donguGunu": 8,
+        "aylikKarakter": 85000,
+        "videoKarakterEnAz": 1500,
+        "videoKarakterEnCok": 2600,
+        "gunlukDeneme": 2,
+        "videoEnCokBayt": 4900000,
+        "sitedeTutulanVideo": 3
+    }
+}

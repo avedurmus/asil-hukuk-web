@@ -80,11 +80,9 @@ const nextConfig = {
         "*": ["public/podcast/**", "public/video/**"],
     },
     async headers() {
-        return [
-            { source: "/:path*", headers: securityHeaders },
-            // Kopyalar kendi adresleriyle arama sonuçlarına girmesin; asıl sayfa adresleri etkilenmez.
-            { source: "/_statik/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
-        ];
+        // `/_statik/` kopyalarına noindex başlığı bilerek verilmez: yanlışlıkla asıl
+        // sayfalara yansırsa site aramadan düşer. Kopyalardaki canonical etiketi yeterlidir.
+        return [{ source: "/:path*", headers: securityHeaders }];
     },
     async rewrites() {
         return {

@@ -40,3 +40,6 @@ next-env.d.ts
 # derlemede üretilen dosyalar (scripts/og-uret.mjs, scripts/statik-html.mjs)
 /public/og/
 /public/_statik/
+
+# günlük video sesi (scripts/video-uret.mjs)
+/.video-cache/

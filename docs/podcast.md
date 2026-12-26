@@ -1,5 +1,9 @@
 # Günlük Podcast Bölümü
 
+> **Durduruldu (26 Aralık 2026).** Günlük görev artık podcast üretmez; yerine YouTube
+> videosu hazırlanır (`docs/video.md`). Yayımlanmış bölümler sitede ve Spotify'da kalır.
+> Aşağıdaki talimat yalnızca yeniden başlatılması istenirse geçerlidir.
+
 Her sabah yayımlanan iki makale, aynı gün **tek bir podcast bölümünde** (5–8
 dakika) özetlenir ve Av. Emre Durmuş'un ElevenLabs'ta klonlanmış sesiyle
 seslendirilir. Bölüm:

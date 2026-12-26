@@ -5,14 +5,14 @@ hazırlanır ve makale dosyasındaki `social` alanına yazılır.
 
 | Platform | Nasıl paylaşılır? |
 |---|---|
-| LinkedIn (kişisel profil) | **Şimdilik elle.** Metin sabah e-postasında hazır gelir. Otomatik paylaşım kurulursa Make `https://asilhukuk.net/sosyal/linkedin.xml` akışını izler. |
-| X | **Şimdilik elle.** Metin sabah e-postasında hazır gelir. Otomatik paylaşım kurulursa Make `https://asilhukuk.net/sosyal/x.xml` akışını izler. |
-| Facebook (kişisel profil) | **Elle.** Facebook kişisel profile otomatik paylaşıma hiçbir araçla izin vermiyor. Metin sabah e-postasında hazır gelir; kopyalayıp yapıştırmanız yeterlidir. |
+| LinkedIn (kişisel profil) | Make, her gün 10.00: `social.linkedin` metni |
+| X | Make, her gün 10.00: yazının başlığı ve bağlantısı |
+| Facebook Sayfası | Make, her gün 10.00: yazının başlığı ve bağlantısı |
 
-> **Durum (8 Kasım 2026):** Make kurulumu X geliştirici anahtarı adımında
-> tamamlanamadı. Otomatik paylaşım kurulana kadar üç metin de sabah e-postasıyla
-> gönderilir. Otomasyon kurulduğunda bu tablo ve aşağıdaki "E-posta" bölümü
-> güncellenmelidir; aksi hâlde aynı yazı iki kez paylaşılabilir.
+> **Durum (26 Aralık 2026):** Üç paylaşımı da Make'teki "Integration RSS, LinkedIn"
+> senaryosu yapar; aynı senaryo günün videosunu YouTube'a yükler (`docs/video.md`).
+> Elle paylaşım gerekmez, yapılırsa yazı iki kez görünür. Aşağıdaki "Make kurulumu"
+> bölümü ilk kuruluma aittir.
 
 Akışlarda yalnızca `social` alanı olan yazılar yer alır. Her öğenin açıklaması
 (`description`), bağlantı dahil olduğu gibi paylaşılacak metindir.
@@ -131,8 +131,5 @@ bulunmalıdır. Metinler düz metindir: HTML ve Markdown kullanma, satır sonlar
 
 ### E-posta
 
-Sabah özet e-postasına **"Paylaşım metinleri"** başlıklı bir bölüm ekle. Bu bölümde
-her makale için sırasıyla **LinkedIn**, **X** ve **Facebook** alt başlıklarıyla
-`social.linkedin`, `social.x` ve `social.facebook` metinlerini **olduğu gibi**
-koy. Metinleri değiştirme, kısaltma ve biçimlendirme; okur kopyalayıp doğrudan
-yapıştıracak. Her metnin arasında boş satır bırak, satır sonlarını koru.
+Paylaşımları Make yaptığı için metinler sabah e-postasına **konmaz**; makale dosyasındaki
+`social` alanında bulunurlar.

@@ -1,7 +1,8 @@
 # Günlük Hukuk Makaleleri
 
-Her sabah büronun çalışma alanlarında **iki** kapsamlı makale yayımlanır.
-Makaleler YargıMCP (Yargı PRO) araçlarıyla bulunan güncel içtihat ve mevzuata
+Her sabah **tek** bir kapsamlı makale yayımlanır. Konu, Türkiye'nin o günlerdeki
+gündeminde yer alan bir hukuki sorundur. Aynı gün makalenin YouTube videosu da
+hazırlanır (`docs/video.md`). Makaleler YargıMCP (Yargı PRO) araçlarıyla bulunan güncel içtihat ve mevzuata
 dayanır; ana sayfada, giriş bölümünün hemen altındaki "son eklenenler" şeridinde ve
 `/blog` sayfasında görünür.
 
@@ -17,7 +18,7 @@ dosyayı düzenlemek yeterlidir.
 | Makaleleri blogla birleştiren yükleyici | `lib/posts.ts` |
 | Ana sayfadaki son eklenenler şeridi | `components/LatestPostsStrip.tsx` |
 | Yayın öncesi denetim | `scripts/makale-dogrula.mjs` (`npm run makale:dogrula`) |
-| Günün makalelerini anlatan podcast bölümü | `docs/podcast.md` |
+| Makalenin YouTube videosu | `docs/video.md` |
 | LinkedIn, X ve Facebook paylaşım metinleri | `docs/sosyal-medya.md` |
 
 Elle yazılan yazılar `data/blogPosts.ts` içinde kalır. Bir günlük makaleyi
@@ -36,22 +37,39 @@ nedenini 8. adımdaki e-postayla bildir.
    (`add_repo`, push erişimiyle) ekleyip klonla.
 2. `origin/main`'den `makale/<YYYY-MM-DD>` dalını aç ve `npm ci` çalıştır.
 3. Bugünün tarihini İstanbul saatine göre belirle (`TZ=Europe/Istanbul date +%F`).
-   Bu tarih için `content/makaleler/` altında zaten iki makale varsa dur:
+   Bu tarih için `content/makaleler/` altında zaten bir makale varsa dur:
    görev o gün tamamlanmış demektir.
 
 ### 2. Konu seçimi
 
-Haftanın gününe göre iki farklı alandan birer konu seç:
+Günde **bir** konu seç. Konu, Türkiye'de **şu anda gündemde olan** bir hukuki sorun
+olmalıdır. Önce gündemi tara:
 
-| Gün | 1. makale | 2. makale |
-|---|---|---|
-| Pazartesi | Aile Hukuku | İş Hukuku |
-| Salı | Ceza Hukuku | Gayrimenkul Hukuku |
-| Çarşamba | Ticaret Hukuku | Aile Hukuku |
-| Perşembe | İş Hukuku | Ceza Hukuku |
-| Cuma | Gayrimenkul Hukuku | Arabuluculuk |
-| Cumartesi | Ticaret Hukuku | Miras Hukuku |
-| Pazar | Aile Hukuku | İcra Hukuku |
+1. **Resmî Gazete:** YargıMCP `resmi_gazete_fihrist` ile son 3–7 günün sayılarına bak
+   (kanun, yönetmelik, tebliğ, Anayasa Mahkemesi kararları).
+2. **Haber gündemi:** `WebSearch` ile son 7 günün hukuk gündemini ara (ör. "yargı paketi",
+   "kira", "asgari ücret", "Anayasa Mahkemesi iptal", "Yargıtay emsal karar", "yeni
+   düzenleme yürürlüğe girdi"). En çok 8 arama yap.
+3. **Takvim etkisi:** Yılbaşı oran ve tavanları, yürürlüğe giren hükümler, yaklaşan son günler.
+
+Adaylardan şu üç koşulu birlikte sağlayan birini seç: çok sayıda kişiyi ilgilendirir;
+okurun kendi durumuna uygulayabileceği somut bir soruya cevap verir; mevzuat ve en az 3
+kararla güvenilir biçimde açıklanabilir. Makalenin girişinde gündemdeki gelişmeyi bir-iki
+cümleyle, tarihiyle an; ardından hukuki soruna geç.
+
+- **Haber, kaynağı değil konusudur:** Hukuki bilgi yalnızca mevzuat ve tam metni okunmuş
+  kararlardan gelir. Haberdeki bir hukuki iddiayı asıl kaynaktan doğrulamadan yazma.
+  Henüz yasalaşmamış teklif ve taslakları açıkça öyle nitelendir.
+- **Güncel olaylar:** Devam eden soruşturma ve davalardaki kişileri adıyla anma, suçlu ya
+  da haklı ilan etme; olayı yalnızca genel hukuki sorunu açıklamak için kullan. Siyasi
+  tartışmada taraf tutma, parti veya siyasetçi değerlendirmesi yapma. Mağduru
+  tanınabilir kılacak ayrıntı verme.
+- **Alan dengesi:** Son 7 günün makalelerine bak; gündem elverdiği ölçüde aynı kategoriyi
+  haftada ikiden fazla kullanma.
+- **Tür:** Gündemdeki gelişme yeni bir yüksek mahkeme kararıysa karar incelemesi yaz
+  (`kind: "ictihat"`); değilse `"makale"`.
+- **Uygun gündem konusu yoksa** aşağıdaki arama talebi yüksek kalıplardan, mevsime uygun
+  bir soru seç ve bunu e-postada belirt.
 
 Alanların kapsamı `data/services.ts` içindeki hizmet açıklamalarıdır (ör.
 Gayrimenkul: kira, tahliye, tapu iptal-tescil, kat mülkiyeti, kentsel
@@ -99,7 +117,7 @@ ihtiyati haciz, ihalenin feshi).
    tamamlanmamış görünüyorsa **dur**; makale yazma.
 2. `hukuk_skill` ile listeyi al; içtihat araştırması veya makale yazımına uyan
    bir skill varsa tam metnini al ve talimatlarına uy.
-3. Her makale için:
+3. Makale için:
    - `semantik_ictihat_ara` ve `ictihat_ara` ile Yargıtay, bölge adliye ve
      gerekirse Danıştay kararlarını ara; mümkünse son 3 yılın kararlarını seç.
      Anayasa Mahkemesi için `aym_ictihat_ara` kullan.
@@ -204,14 +222,13 @@ Her makale `content/makaleler/<YYYY-MM-DD>-<id>.json` dosyasıdır:
 ### 6. Denetim ve yayın
 
 1. `npm run makale:dogrula` hatasız geçmeli; hata varsa düzelt.
-2. **Podcast:** `docs/podcast.md` dosyasındaki "Otomatik görev için talimat"
-   bölümünü (P1–P4) uygula. Günün makalelerinin hepsi tek bir bölümde
-   özetlenir. Podcast adımındaki bir hata makalelerin yayımlanmasını engellemez.
+2. **Video:** `docs/video.md` dosyasındaki "Otomatik görev için talimat" bölümünü (V1–V4)
+   uygula. Video adımındaki bir hata makalenin yayımlanmasını engellemez.
 3. `npm run build` başarılı olmalı.
-4. Commit mesajı: `feat(blog): günlük makaleler (<YYYY-MM-DD>)`, gövdede iki
-   başlık. Podcast dosyaları (`content/podcast/`, `public/podcast/`) aynı
-   commit'e girer. Dalı push et, `main`'e PR aç (başlık aynı; gövdede başlıklar,
-   kategoriler ve dayanılan karar künyeleri) ve Vercel önizlemesi başarılı
+4. Commit mesajı: `feat(blog): günlük makale (<YYYY-MM-DD>)`, gövdede makale
+   başlığı. Video dosyaları (`content/video/`, `public/video/`) aynı
+   commit'e girer. Dalı push et, `main`'e PR aç (başlık aynı; gövdede başlık,
+   kategori ve dayanılan karar künyeleri) ve Vercel önizlemesi başarılı
    olunca **squash** ile birleştir. Birleştirme canlı yayını başlatır.
 5. Birleştirmeden sonra Vercel'de (`asil-hukuk-web` projesi) üretim yayınının
    `READY` olduğunu doğrula.
@@ -222,16 +239,16 @@ Her makale `content/makaleler/<YYYY-MM-DD>-<id>.json` dosyasıdır:
   birleştirme; PR'ı açık bırak ve e-postada nedenini yaz.
 - YargıMCP'ye ulaşılamıyor, profil kurulmamış ya da yeterli karar bulunamıyorsa
   kaynaksız makale **yazma**; yalnızca e-postayla bildir.
-- Yalnızca bir makale hazırlanabildiyse onu yayımla ve e-postada belirt.
+- Video üretilemediyse makaleyi videosuz yayımla ve nedenini e-postada belirt.
 
 ### 8. E-posta özeti
 
 Gmail ile **av.edurmus@gmail.com** adresine, kendi hesabından şu konuyla gönder:
-`Günün makaleleri yayında – <5 Ekim 2026>` (hata varsa `… – yayımlanamadı`).
-Gövdede her makale için başlık, kategori, `https://asilhukuk.net/blog/<id>`
-bağlantısı ve dayanılan karar künyeleri yer alsın. Ardından `docs/podcast.md`
-P4'te tarif edilen "Podcast bölümü" kısmını ekle: MP3 bağlantısı, başlık ve
-Spotify'a yapıştırılacak açıklama. Ardından her makalenin LinkedIn, X ve
-Facebook metinlerini "Paylaşım metinleri" başlığıyla ekle (bkz. `docs/sosyal-medya.md`). En alta şu notu ekle:
+`Günün makalesi yayında – <5 Ekim 2026>` (hata varsa `… – yayımlanamadı`).
+Gövdede makalenin başlığı, kategorisi, seçilme nedeni (gündemdeki gelişme, tek cümle),
+`https://asilhukuk.net/blog/<id>` bağlantısı ve dayanılan karar künyeleri yer alsın.
+Ardından `docs/video.md` V4'te tarif edilen "Video" bölümünü ekle. Paylaşımı Make yaptığı
+için sosyal medya metinlerini e-postaya koyma; "10.00'da LinkedIn, X ve Facebook'ta
+otomatik paylaşılır" notu yeterlidir. En alta şu notu ekle:
 "Uygun bulmadığınız bir makaleyi kaldırmak için Claude'a 'şu makaleyi
 kaldır' demeniz yeterlidir."

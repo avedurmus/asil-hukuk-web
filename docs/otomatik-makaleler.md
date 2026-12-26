@@ -222,7 +222,7 @@ Her makale `content/makaleler/<YYYY-MM-DD>-<id>.json` dosyasıdır:
 ### 6. Denetim ve yayın
 
 1. `npm run makale:dogrula` hatasız geçmeli; hata varsa düzelt.
-2. **Video:** `docs/video.md` dosyasındaki "Otomatik görev için talimat" bölümünü (V1–V4)
+2. **Video:** `docs/video.md` dosyasındaki "Otomatik görev için talimat" bölümünü (V0–V4)
    uygula. Video adımındaki bir hata makalenin yayımlanmasını engellemez.
 3. `npm run build` başarılı olmalı.
 4. Commit mesajı: `feat(blog): günlük makale (<YYYY-MM-DD>)`, gövdede makale

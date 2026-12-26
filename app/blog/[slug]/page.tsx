@@ -3,10 +3,12 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactCTA from "@/components/ContactCTA";
 import ArticleVideo from "@/components/ArticleVideo";
+import PendingArticleVideo from "@/components/PendingArticleVideo";
 import PodcastPlayer from "@/components/PodcastPlayer";
 import ShareButtons from "@/components/ShareButtons";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import { getAllPosts, getPost, type BlogPost } from "@/lib/posts";
+import { pendingVideo } from "@/lib/pendingVideo";
 import { getEpisodeForPost } from "@/lib/podcast";
 import { faqs } from "@/data/faq";
 import {
@@ -99,6 +101,7 @@ export default async function BlogPostPage({ params }: Props) {
         .slice(0, 3);
 
     const episode = getEpisodeForPost(post.id);
+    const awaitedVideo = pendingVideo(post);
     const relatedFaqs = faqs.filter((faq) => faq.relatedPostId === post.id).slice(0, 4);
 
     const jsonLd = {
@@ -255,6 +258,7 @@ export default async function BlogPostPage({ params }: Props) {
                             )}
 
                             {post.video && <ArticleVideo video={post.video} />}
+                            {awaitedVideo && <PendingArticleVideo postId={post.id} video={awaitedVideo} />}
 
                             {episode && <PodcastPlayer episode={episode} />}
 

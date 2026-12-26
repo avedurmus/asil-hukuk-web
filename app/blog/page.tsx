@@ -49,6 +49,7 @@ export default function BlogIndexPage() {
 
                 <PageHero
                     eyebrow="Yayınlar"
+                    cover="genel-1"
                     title="Hukuk Blogu"
                     description={
                         <>

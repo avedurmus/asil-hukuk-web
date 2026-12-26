@@ -198,8 +198,8 @@ Her makale `content/makaleler/<YYYY-MM-DD>-<id>.json` dosyasıdır:
   `docs/sosyal-medya.md` dosyasındaki "Otomatik görev için talimat" bölümündedir.
   Metinler doğrudan sosyal medyada yayımlanacağı için meslek kurallarına makale
   metni kadar dikkat et.
-- `date`, `readTime`, `daily` yazma; otomatik hesaplanır. `imageUrl` koyma;
-  tipografik kapak kullanılır.
+- `date`, `readTime`, `daily` yazma; otomatik hesaplanır. Görsel alanı
+  koyma; kapak ve paylaşım kartı kategoriye göre otomatik atanır (`lib/covers.ts`).
 
 ### 6. Denetim ve yayın
 

@@ -10,17 +10,8 @@ import {
     Linkedin,
     Search,
     X,
-    Users,
-    Shield,
-    Building,
-    Globe,
-    FileText,
-    Landmark,
-    ScrollText,
-    Gavel,
-    BookOpen,
-    type LucideIcon,
 } from "lucide-react";
+import { coverSrc } from "@/lib/covers";
 import type { PostSummary as BlogPost } from "@/lib/posts";
 
 type Filter = "all" | "ictihat" | "makale" | string;
@@ -37,39 +28,6 @@ function normalize(value: string): string {
         .replace(/[^a-z0-9\s]/g, " ")
         .replace(/\s+/g, " ")
         .trim();
-}
-
-// Kapaklarda kategoriyi simgeleyen ikonlar; çalışma alanı kartlarıyla aynı set.
-const categoryIcons: Record<string, LucideIcon> = {
-    "Aile Hukuku": Users,
-    "Ceza Hukuku": Shield,
-    "Ticaret Hukuku": Building,
-    "Gayrimenkul Hukuku": Globe,
-    "Miras Hukuku": ScrollText,
-    "İcra Hukuku": Gavel,
-    "İş Hukuku": FileText,
-    Arabuluculuk: Scale,
-    "Anayasa Hukuku": Landmark,
-};
-
-/**
- * Kapak görseli olmayan yazılar için sade kapak. Başlık ve kategori kartın
- * kendisinde yazdığı için burada tekrar edilmez; yalnızca konu ikonu görünür.
- */
-function FallbackCover({ post }: { post: BlogPost }) {
-    const Icon = categoryIcons[post.category] ?? BookOpen;
-    return (
-        <div className="relative isolate h-full w-full overflow-hidden bg-primary-950">
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-noise opacity-[0.08]" />
-            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-hero-glow" />
-            <Icon
-                aria-hidden="true"
-                strokeWidth={1}
-                className="absolute -bottom-6 -right-4 h-36 w-36 text-gold-400/20 transition-transform duration-700 group-hover:-rotate-6 group-hover:scale-105"
-            />
-            <div aria-hidden="true" className="absolute inset-x-6 bottom-0 h-px rule-gold opacity-40" />
-        </div>
-    );
 }
 
 /**
@@ -198,19 +156,17 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
                             href={`/blog/${post.id}`}
                             className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-500/60 hover:shadow-card-hover dark:border-slate-800 dark:bg-slate-900 dark:hover:border-gold-500/40"
                         >
-                            <div className="relative h-32 overflow-hidden bg-slate-200 dark:bg-slate-800 sm:h-40">
-                                {post.imageUrl ? (
-                                    /* eslint-disable-next-line @next/next/no-img-element */
-                                    <img
-                                        src={post.imageUrl}
-                                        alt=""
-                                        aria-hidden="true"
-                                        loading="lazy"
-                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                    />
-                                ) : (
-                                    <FallbackCover post={post} />
-                                )}
+                            <div className="relative h-44 overflow-hidden bg-primary-950 sm:h-48">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img
+                                    src={coverSrc(post.cover)}
+                                    alt=""
+                                    width={640}
+                                    height={360}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                />
                                 <div className="absolute left-5 top-5 flex flex-wrap gap-2">
                                     <span className="rounded-full bg-primary-950/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-white ring-1 ring-white/10 backdrop-blur-sm">
                                         {post.category}

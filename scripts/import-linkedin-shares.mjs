@@ -486,7 +486,7 @@ function main() {
             "Sonraki adımlar:",
             "  1. Üretilen dosyayı okuyun; başlık, özet ve kategori tahminlerini düzeltin.",
             "  2. Karar künyelerini ve tarihlerini doğrulayın, decisions[].url alanlarını doldurun.",
-            "  3. Gerekirse imageUrl atayın (boş bırakılırsa tipografik kapak üretilir).",
+            "  3. Kapak görseli kategoriye göre otomatik atanır (lib/covers.ts); ayrıca bir şey yapmanız gerekmez.",
             "  4. Yazıları data/blogPosts.ts içindeki blogPosts dizisine taşıyın.",
         ].join("\n")
     );

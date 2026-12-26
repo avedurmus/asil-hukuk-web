@@ -1,0 +1,106 @@
+{
+    "dateISO": "2026-12-26",
+    "articleId": "maasin-bir-kismi-elden-odeniyor-bordroda-asgari-ucret-gercek-ucret-nasil-ispatlanir",
+    "title": "Maaşın Elden Ödenen Kısmı Nasıl İspatlanır? Bordroda Asgari Ücret | 2027",
+    "intro": "Bordronuzda asgari ücret yazıyor, kalanını elden alıyorsunuz. Tazminatınız hangi maaş üzerinden hesaplanır?\n\nBu videoda gerçek ücretin nasıl ispatlandığını, tanıkların ve emsal ücret araştırmasının değerini Yargıtay'ın 2025 ve 2026 tarihli kararlarıyla anlatıyorum.",
+    "mevzuat": "4857 sayılı İş Kanunu m. 24, 32, 37, 39, 102 ve ek m. 3; 1475 sayılı Kanun m. 14; Hukuk Muhakemeleri Kanunu m. 200 ve 202; 7036 sayılı Kanun m. 3",
+    "tags": ["elden maaş", "gerçek ücret", "asgari ücret 2027", "ücret bordrosu", "kıdem tazminatı", "emsal ücret", "iş hukuku"],
+    "cover": {
+        "title": "Maaşınızın bir kısmı elden mi?",
+        "tag": "Bordro ve tazminat",
+        "line1": "Gerçek ücret nasıl ispatlanır?",
+        "line2": "Yargıtay kararları 2025–2026"
+    },
+    "scenes": [
+        {
+            "type": "simge",
+            "tag": "Soru",
+            "chapter": "Soru: Tazminat hangi maaştan hesaplanır?",
+            "text": "Bordronuzda asgari ücret yazıyor. Maaşınızın kalanını ise elden alıyorsunuz. İşten ayrıldığınızda, tazminatınız hangi maaş üzerinden hesaplanır?",
+            "items": [
+                { "title": "Bordroda asgari ücret", "icon": "file-text", "cue": "Bordronuzda" },
+                { "title": "Kalanı elden", "icon": "banknote", "cue": "Maaşınızın" },
+                { "title": "Hangi maaş esas?", "icon": "calculator", "cue": "tazminatınız" }
+            ]
+        },
+        {
+            "type": "tanitim",
+            "text": "Merhaba, ben Avukat Emre Durmuş. İki bin yirmi yedi asgari ücreti Resmî Gazete'de yayımlandı. Bu videoda, gerçek ücretin nasıl ispatlandığını anlatacağım."
+        },
+        {
+            "type": "vurgu",
+            "tag": "Kısa cevap",
+            "chapter": "Kısa cevap: gerçek ücret",
+            "heading": "Hesap hangi ücretten yapılır?",
+            "source": "Yargıtay Hukuk Genel Kurulu, 09.04.2025, 2023/374 E., 2025/219 K.",
+            "text": "Kısa cevap şu: Hesap, gerçek ücret üzerinden yapılır. Gerçek ücret, fiilen aldığınız ücrettir. Bordroyu imzalamış olmanız, bu tartışmayı tek başına bitirmez. Ama ücretinizin daha yüksek olduğunu ortaya koymanız gerekir.",
+            "items": [
+                { "title": "Gerçek ücret", "note": "İşçinin fiilen aldığı ücret", "cue": "gerçek ücret" }
+            ]
+        },
+        {
+            "type": "liste",
+            "tag": "Deliller",
+            "chapter": "Hangi deliller işe yarar?",
+            "heading": "Gerçek ücreti gösteren deliller",
+            "text": "Peki hangi deliller işe yarar? Bordroyu aşan ödemeleri gösteren banka kayıtları. Elden ödemeye ilişkin makbuzlar ve imzalı listeler. Ücretinizi gerçekten bilen tanıklar. Bir de, yaptığınız işe uygun emsal ücret araştırması.",
+            "items": [
+                { "title": "Banka kayıtları", "cue": "banka kayıtları" },
+                { "title": "Makbuzlar ve imzalı listeler", "cue": "makbuzlar" },
+                { "title": "Ücreti gerçekten bilen tanıklar", "cue": "tanıklar" },
+                { "title": "Emsal ücret araştırması", "note": "Fiilen yapılan işe uygun olmalı", "cue": "emsal ücret" }
+            ]
+        },
+        {
+            "type": "karsilastirma",
+            "tag": "Tanıklar",
+            "chapter": "Tanık neden belirleyici?",
+            "heading": "Tanığın ne bildiği sonucu değiştirir",
+            "source": "Yargıtay 9. Hukuk Dairesi, 2026/1590 E., 2026/3810 K.; 2026/10194 E., 2026/8107 K.",
+            "text": "Yargıtay Dokuzuncu Hukuk Dairesi'nin iki bin yirmi altı tarihli iki kararı, farkı gösteriyor. Birinde, tanıklar ücreti bilmiyordu. Yalnızca emsal ücret araştırması yeterli görülmedi, işçinin asgari ücretle çalıştığı kabul edildi. Diğerinde, tanıklar iddiayı destekledi. Yargıtay, daha yüksek bir ücretin esas alınması gerektiğine karar verdi.",
+            "items": [
+                { "title": "Tanık bilmiyorsa", "note": "Emsal ücret araştırması tek başına yetmedi", "cue": "tanıklar ücreti" },
+                { "title": "Tanık destekliyorsa", "note": "Daha yüksek ücret esas alındı", "cue": "tanıklar iddiayı" }
+            ]
+        },
+        {
+            "type": "simge",
+            "tag": "Dikkat",
+            "chapter": "Elden ödeme neyin karşılığı?",
+            "source": "Yargıtay 9. Hukuk Dairesi, 08.12.2025, 2025/8425 E., 2025/9653 K.",
+            "text": "Bir ayrıntı daha var. Elden ödeme yapıldığını göstermek yetmez. Bir dosyada tanıklar, bu paranın fazla çalışma karşılığı olduğunu söyledi. Ücret iddiası ispatlanmış sayılmadı.",
+            "items": [
+                { "title": "Elden ödeme", "icon": "hand-coins", "cue": "Elden ödeme" },
+                { "title": "Fazla çalışma karşılığı mı?", "icon": "clock", "cue": "fazla çalışma" }
+            ]
+        },
+        {
+            "type": "vurgu",
+            "tag": "Sigorta primi",
+            "chapter": "Sigorta priminde kural daha sıkı",
+            "heading": "Prim kaydının düzeltilmesi ayrı davadır",
+            "source": "Yargıtay 10. Hukuk Dairesi, 22.05.2025, 2025/1348 E., 2025/8594 K.; HMK m. 200, 202",
+            "text": "Sigorta priminizin düşük yatması ise ayrı bir davanın konusudur. Burada kural daha sıkıdır. Kanundaki parasal sınırın üzerinde, kural olarak yazılı belge aranır. Bu yüzden küçük bir makbuz bile önemli olabilir. Primi düşük yatırıldığı için ayrılan bir işçinin feshi, Yargıtay'ın onadığı bir kararda haklı bulundu. Ancak bunun için gerçek ücretin ortaya konması gerekir.",
+            "items": [
+                { "title": "Yazılı belge", "note": "Parasal sınırın üzerinde kural olarak aranır", "cue": "yazılı belge" }
+            ]
+        },
+        {
+            "type": "ozet",
+            "tag": "Özet",
+            "chapter": "Özet: ne yapmalı?",
+            "heading": "Aklınızda kalsın",
+            "text": "Özetleyelim. Makbuzları ve yazışmaları saklayın. Bordroyu okumadan imzalamayın. Hizmet dökümünüzü kontrol edin. Ücret ve tazminat alacaklarında, beş yıllık zamanaşımını unutmayın. Davadan önce arabulucuya başvurmak da zorunludur.",
+            "items": [
+                { "title": "Makbuz ve yazışmaları saklayın", "cue": "Makbuzları" },
+                { "title": "Bordroyu okumadan imzalamayın", "cue": "Bordroyu" },
+                { "title": "Hizmet dökümünüzü kontrol edin", "cue": "Hizmet" },
+                { "title": "Beş yıllık zamanaşımı", "note": "Davadan önce arabuluculuk zorunlu", "cue": "beş yıllık" }
+            ]
+        },
+        {
+            "type": "kapanis",
+            "text": "Yazının tamamını ve kararların künyelerini, asilhukuk.net adresinde bulabilirsiniz. Bu video bilgilendirme amaçlıdır. Her dosya, kendi koşullarına göre ayrıca değerlendirilir. İzlediğiniz için teşekkür ederim."
+        }
+    ]
+}

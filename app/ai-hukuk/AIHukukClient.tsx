@@ -5,103 +5,77 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { OFFICE_HOURS } from "@/lib/contact";
 import { coverSrc } from "@/lib/covers";
-import { ArrowRight, Clock, ShieldCheck, Zap, Globe, MessageSquare, Briefcase, FileText } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Search, Globe, MessageSquare, Briefcase, FileText } from 'lucide-react';
 
+/**
+ * Metinler TBB Reklam Yasağı Yönetmeliği'ne göre yazılmıştır (özellikle m. 7/d ve
+ * m. 11): uzmanlık iddiası, başka bürolarla kıyaslama, süre/ücret vaadi ve
+ * üstünlük bildiren ifade eklemeyin.
+ */
 const content = {
   tr: {
-    badge: "GELECEĞİN HUKUK BÜROSU",
-    title: "Hızlı Büyüyen Şirketler İçin Yapay Zeka Destekli Hukuk Çözümleri",
-    subtitle: "Yapay zeka hızıyla çalışır, Av. Emre Durmuş güvencesiyle karara varırız. Start-up ve scale-up'lar için teknoloji odaklı, şeffaf ve çevik hukuk hizmeti.",
-    ctaPrimary: "Randevu Al (1 Saat İçinde Dönüş)",
+    badge: "HUKUK VE TEKNOLOJİ",
+    subtitle: "Şirketlerin ve girişimlerin sözleşme, ortaklık, iş hukuku ve kişisel veri konularında hukuki danışmanlık veriyoruz. Yapay zekâdan araştırma ve taslak aşamasında yardımcı araç olarak yararlanıyoruz.",
+    ctaPrimary: "Randevu Al",
     ctaSecondary: "Nasıl Çalışıyoruz?",
-    whyTitle: "Neden Bizi Seçmelisiniz?",
-    whyDesc: "Geleneksel hukuk büroları hantal ve öngörülemez maliyetlere sahiptir. Biz, yapay zekayı iş süreçlerimizin merkezine koyarak size zaman kazandırıyoruz.",
+    whyTitle: "Nasıl Çalışıyoruz?",
+    whyDesc: "Yapay zekâ hazırlık aşamasında kullanılan bir araçtır. Hukuki değerlendirmeyi avukat yapar, son kararı avukat verir.",
     features: [
-      {
-        icon: <Clock className="w-6 h-6 text-gold-700 dark:text-gold-400" />,
-        title: "1 Saat İçinde Yanıt",
-        desc: "İş dünyası hızlı hareket eder. Sizin hukuk ekibiniz de öyle olmalı. Her talebe 1 saat içinde dönüş yapıyoruz."
-      },
-      {
-        icon: <ShieldCheck className="w-6 h-6 text-gold-700 dark:text-gold-400" />,
-        title: "Öngörülebilir Fiyatlandırma",
-        desc: "Abonelik ve sabit ücretli çalışma modelleriyle, hukuki maliyetlerinizi açık uçlu bir masraf değil, planlanabilir büyüme gideri haline getirin."
-      },
-      {
-        icon: <MessageSquare className="w-6 h-6 text-gold-700 dark:text-gold-400" />,
-        title: "Sürekli İletişim",
-        desc: "Şirketinizin iletişim araçlarına entegre oluyoruz. Bilet sistemi veya portal yok, sadece doğrudan ve şeffaf diyalog."
-      },
-      {
-        icon: <Zap className="w-6 h-6 text-gold-700 dark:text-gold-400" />,
-        title: "YZ Destekli, Avukat Onaylı",
-        desc: "Araştırma ve taslaklarda yapay zeka hızını, son karar ve stratejide Av. Emre Durmuş'un tecrübesini alırsınız."
-      }
+      { icon: <Search className="w-6 h-6 text-gold-700 dark:text-gold-400" />, title: "Araştırma", desc: "Mevzuat ve içtihat taramasında yapay zekâdan yararlanıyoruz. Sonuçları Av. Emre Durmuş değerlendirir." },
+      { icon: <FileText className="w-6 h-6 text-gold-700 dark:text-gold-400" />, title: "Taslak ve inceleme", desc: "Sözleşme taslaklarının hazırlığında yapay zekâ kullanılabilir. Metne son hâlini avukat verir." },
+      { icon: <ShieldCheck className="w-6 h-6 text-gold-700 dark:text-gold-400" />, title: "Önleyici danışmanlık", desc: "Sözleşmeler ve şirket işlemleri imzalanmadan önce incelenir; olası riskler ve seçenekler size açıklanır." },
+      { icon: <MessageSquare className="w-6 h-6 text-gold-700 dark:text-gold-400" />, title: "Görüşme ve iletişim", desc: `Görüşmeler randevuyla yapılır (${OFFICE_HOURS}). Randevuyu bu siteden, telefonla veya WhatsApp üzerinden alabilirsiniz.` },
     ],
-    expertiseTitle: "Uzmanlık Alanlarımız",
+    expertiseTitle: "Şirketlere Yönelik Çalışma Alanları",
     expertise: [
-      { icon: <FileText className="w-5 h-5" />, title: "Ticari Sözleşmeler", desc: "Gizlilik Sözleşmeleri (NDA), Tedarikçi Sözleşmeleri, Bayilik Anlaşmaları." },
-      { icon: <Briefcase className="w-5 h-5" />, title: "Şirketler Hukuku", desc: "Şirket kuruluşları, genel kurul işlemleri, hisse devirleri ve ortaklık zafiyetleri." },
-      { icon: <Globe className="w-5 h-5" />, title: "KVKK & Uyumluluk", desc: "Kişisel Verilerin Korunması ve Yapay Zeka uyumluluk süreçleri yönetimi." },
-      { icon: <ShieldCheck className="w-5 h-5" />, title: "İş Hukuku", desc: "İşçi-işveren uyuşmazlıkları, sözleşmeler ve fesih süreçlerinin güvenli yönetimi." }
+      { icon: <FileText className="w-5 h-5" />, title: "Ticari Sözleşmeler", desc: "Gizlilik sözleşmeleri (NDA), tedarik ve bayilik sözleşmeleri." },
+      { icon: <Briefcase className="w-5 h-5" />, title: "Şirketler Hukuku", desc: "Şirket kuruluşu, genel kurul işlemleri, pay devri ve ortaklar arasındaki uyuşmazlıklar." },
+      { icon: <Globe className="w-5 h-5" />, title: "KVKK ve Uyum", desc: "Kişisel verilerin korunması ve yapay zekâ kullanımına ilişkin uyum süreçleri." },
+      { icon: <ShieldCheck className="w-5 h-5" />, title: "İş Hukuku", desc: "İş sözleşmeleri, fesih süreçleri ve işçi-işveren uyuşmazlıkları." },
     ],
     faqTitle: "Sıkça Sorulan Sorular",
     faq: [
-      { q: "Neden yapay zeka destekli çalışıyorsunuz?", a: "Rutini ve içtihat taramalarını hızlandırmak, böylece size daha kısa sürede, daha uygun maliyetle ama en az bir o kadar da kusursuz hizmet sunabilmek için YZ sistemlerini araç olarak kullanıyoruz." },
-      { q: "Hangi dillerde sözleşme hazırlıyorsunuz?", a: "Sözleşmelerinizi başta Türkçe ve İngilizce olmak üzere uluslararası standartlarda hazırlıyor, inceliyor ve revize ediyoruz." },
-      { q: "Gizlilik ve verilerimizin güvenliği nasıl sağlanıyor?", a: "Yapay zeka araçlarımızı kapalı devre şirket ağlarında ve anonimleştirilmiş verilerle kullanıyoruz. Müşteri gizliliği bizim için en üst düzey kırmızı çizgidir." }
+      { q: "Yapay zekâyı hangi işlerde kullanıyorsunuz?", a: "Mevzuat ve içtihat taraması ile taslak hazırlığı gibi işlerde yardımcı araç olarak kullanıyoruz. Yapay zekânın ürettiği metin hukuki görüş yerine geçmez; değerlendirmeyi avukat yapar." },
+      { q: "Hangi dillerde sözleşme hazırlıyorsunuz?", a: "Türkçe ve İngilizce sözleşmeler hazırlıyor, inceliyor ve revize ediyoruz." },
+      { q: "Bilgilerimin gizliliği nasıl korunuyor?", a: "Avukatın sır saklama yükümlülüğü, yapay zekâdan yararlanılan işlerde de geçerlidir. Sitedeki sohbet asistanına yazdıklarınız yanıt üretilmesi için yapay zekâ hizmet sağlayıcısına iletilir; kişisel verilerin kimlere aktarıldığını KVKK ve Gizlilik sayfasında açıklıyoruz." },
     ],
-    bottomTitle: "İşletmenizi güvenceye alın",
-    bottomSubtitle: "Modern, hızlı ve güvenilir hukuk danışmanlığı ile tanışın.",
-    langBtn: "English"
+    bottomTitle: "Görüşme Randevusu",
+    bottomSubtitle: "Şirketinizin hukuki sorularını görüşmek için randevu alabilirsiniz.",
+    breakTitle: "Araç yapay zekâ, karar avukatın",
+    langBtn: "English",
   },
   en: {
-    badge: "THE LAW FIRM OF THE FUTURE",
-    title: "AI-Powered Legal Solutions for Fast-Moving Companies",
-    subtitle: "We operate with the speed of AI and conclude with the certainty of Att. Emre Durmuş. Technology-focused, transparent, and agile legal services for start-ups and scale-ups.",
-    ctaPrimary: "Book a Call (1 Hour Response)",
-    ctaSecondary: "How we work",
-    whyTitle: "Why Choose Us?",
-    whyDesc: "Traditional law firms are slow and have unpredictable costs. By putting AI at the core of our operations, we save you time and money.",
+    badge: "LAW AND TECHNOLOGY",
+    subtitle: "We advise companies and start-ups on contracts, corporate matters, employment law and data protection. We use AI as a supporting tool for research and drafting.",
+    ctaPrimary: "Book an Appointment",
+    ctaSecondary: "How We Work",
+    whyTitle: "How We Work",
+    whyDesc: "AI is a tool we use at the preparation stage. The legal assessment and the final decision are made by a lawyer.",
     features: [
-      {
-        icon: <Clock className="w-6 h-6 text-gold-700 dark:text-gold-400" />,
-        title: "1 Hour Response Time",
-        desc: "Business moves fast. Your legal team should too. We respond to every request within exactly one hour."
-      },
-      {
-        icon: <ShieldCheck className="w-6 h-6 text-gold-700 dark:text-gold-400" />,
-        title: "Predictable Pricing",
-        desc: "Turn your legal costs into predictable growth expenses through our subscription and fixed-fee billing models."
-      },
-      {
-        icon: <MessageSquare className="w-6 h-6 text-gold-700 dark:text-gold-400" />,
-        title: "Seamless Communication",
-        desc: "We integrate directly with your company's communication tools. No ticket systems or portals, just direct dialogue."
-      },
-      {
-        icon: <Zap className="w-6 h-6 text-gold-700 dark:text-gold-400" />,
-        title: "AI-Powered, Lawyer Validated",
-        desc: "You get the speed of AI in research, and the vast experience of Att. Emre Durmuş in strategy and final execution."
-      }
+      { icon: <Search className="w-6 h-6 text-gold-700 dark:text-gold-400" />, title: "Research", desc: "We use AI when searching legislation and case law. Attorney Emre Durmuş evaluates the results." },
+      { icon: <FileText className="w-6 h-6 text-gold-700 dark:text-gold-400" />, title: "Drafting and review", desc: "AI may be used when preparing contract drafts. A lawyer gives the text its final form." },
+      { icon: <ShieldCheck className="w-6 h-6 text-gold-700 dark:text-gold-400" />, title: "Preventive advice", desc: "Contracts and corporate transactions are reviewed before signing, and possible risks and options are explained to you." },
+      { icon: <MessageSquare className="w-6 h-6 text-gold-700 dark:text-gold-400" />, title: "Meetings and contact", desc: "Meetings are held by appointment on weekdays, 09:00–18:00. You can book through this website, by phone or via WhatsApp." },
     ],
-    expertiseTitle: "Our Expertise",
+    expertiseTitle: "Practice Areas for Companies",
     expertise: [
-      { icon: <FileText className="w-5 h-5" />, title: "Commercial Contracts", desc: "Non-Disclosure Agreements (NDA), Supplier Agreements, Franchise Agreements." },
-      { icon: <Briefcase className="w-5 h-5" />, title: "Corporate Law", desc: "Company formations, general assembly procedures, share transfers, and partnership agreements." },
-      { icon: <Globe className="w-5 h-5" />, title: "Data Privacy & Compliance", desc: "GDPR, KVKK compliance, and managing AI regulatory processes within your organization." },
-      { icon: <ShieldCheck className="w-5 h-5" />, title: "Employment Law", desc: "Safe management of employee-employer disputes, employment contracts, and termination processes." }
+      { icon: <FileText className="w-5 h-5" />, title: "Commercial Contracts", desc: "Non-disclosure agreements (NDA), supply and dealership agreements." },
+      { icon: <Briefcase className="w-5 h-5" />, title: "Corporate Law", desc: "Company formation, general assembly procedures, share transfers and shareholder disputes." },
+      { icon: <Globe className="w-5 h-5" />, title: "Data Protection and Compliance", desc: "Personal data protection (KVKK) and compliance matters related to the use of AI." },
+      { icon: <ShieldCheck className="w-5 h-5" />, title: "Employment Law", desc: "Employment contracts, termination procedures and employer-employee disputes." },
     ],
     faqTitle: "Frequently Asked Questions",
     faq: [
-      { q: "Why use AI for legal services?", a: "We use AI to accelerate routine work and case law screening. This allows us to provide faster, more cost-effective, and flawless service." },
-      { q: "What languages do you draft contracts in?", a: "We draft, review, and revise your contracts at international standards, primarily in Turkish and English." },
-      { q: "How do you ensure data security and privacy?", a: "We use AI tools within closed-loop corporate networks and with completely anonymized data. Client confidentiality is our red line." }
+      { q: "What do you use AI for?", a: "We use it as a supporting tool for searching legislation and case law and for preparing drafts. AI-generated text does not replace legal advice; the assessment is made by a lawyer." },
+      { q: "In which languages do you draft contracts?", a: "We draft, review and revise contracts in Turkish and English." },
+      { q: "How is my information kept confidential?", a: "A lawyer's duty of confidentiality also applies to work in which AI is used. What you write to the chat assistant on this website is sent to an AI service provider to generate a reply; our KVKK and Privacy page (in Turkish) explains with whom personal data is shared." },
     ],
-    bottomTitle: "Secure your business operations",
-    bottomSubtitle: "Meet modern, fast, and reliable legal consulting.",
-    langBtn: "Türkçe"
+    bottomTitle: "Book a Meeting",
+    bottomSubtitle: "You can make an appointment to discuss your company's legal questions.",
+    breakTitle: "AI is the tool, the lawyer decides",
+    langBtn: "Türkçe",
   }
 };
 
@@ -138,9 +112,9 @@ export default function AIHukukClient() {
             </div>
             <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-medium mb-8 leading-tight text-slate-900 dark:text-white">
               {lang === 'tr' ? (
-                <>Hızlı Büyüyen Şirketler İçin <br/><span className="italic text-gold-700 dark:text-gold-400">Yapay Zeka Destekli</span> Hukuk</>
+                <>Girişimler İçin <br/><span className="italic text-gold-700 dark:text-gold-400">Hukuk ve Yapay Zekâ</span></>
               ) : (
-                <><span className="italic text-gold-700 dark:text-gold-400">AI-Powered</span> Legal Solutions <br/>for Fast-Moving Companies</>
+                <><span className="italic text-gold-700 dark:text-gold-400">Law and AI</span> <br/>for Start-ups</>
               )}
             </h1>
             <p className="text-slate-600 dark:text-slate-300 text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed">
@@ -206,7 +180,7 @@ export default function AIHukukClient() {
               />
               <div className="absolute inset-0 flex items-center justify-center bg-primary-950/60">
                 <h2 className="font-serif text-3xl md:text-5xl font-medium text-center px-4 leading-tight text-white">
-                  {lang === 'tr' ? 'Hukuku Teknolojinin Hızıyla Buluşturuyoruz' : 'Uniting Law with the Speed of Technology'}
+                  {t.breakTitle}
                 </h2>
               </div>
             </div>

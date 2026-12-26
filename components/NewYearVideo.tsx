@@ -79,9 +79,6 @@ export default function NewYearVideo({ until }: { until: string }) {
                         <p className="mt-3 text-lg leading-relaxed text-slate-300">
                             Sağlığın, huzurun ve adaletin eksik olmadığı bir yıl dileriz.
                         </p>
-                        <p className="mt-5 text-xs leading-relaxed text-slate-400">
-                            Seslendirme, Av. Emre Durmuş&apos;un kendi sesi kullanılarak yapay zekâ ile oluşturulmuştur.
-                        </p>
                     </div>
                 </div>
             </div>

@@ -22,7 +22,7 @@ Bu belge hem büro için açıklama hem de otomatik görevin podcast adımı iç
 
 | Parça | Dosya |
 |---|---|
-| Ayarlar (podcast adı, ses kimliği, yapay zekâ beyanı) | `data/podcast.json` |
+| Ayarlar (podcast adı, ses kimliği) | `data/podcast.json` |
 | Bölüm dosyaları (konuşma metni, başlık, açıklama) | `content/podcast/YYYY-MM-DD.json` |
 | Ses dosyaları | `public/podcast/YYYY-MM-DD.mp3` → `https://asilhukuk.net/podcast/YYYY-MM-DD.mp3` |
 | Seslendirme (ElevenLabs) | `scripts/podcast-seslendir.mjs` (`npm run podcast:seslendir`) |
@@ -106,7 +106,8 @@ Bugünün tüm makalelerini (`content/makaleler/<tarih>-*.json`) baştan sona ok
 - Bir cümlelik giriş.
 - Her makale için iki-üç cümlelik özet ve `Yazının tamamı: https://asilhukuk.net/blog/<id>` satırı.
 - "Bu bölüm bilgilendirme amaçlıdır ve somut durumunuzu değerlendirmez." cümlesi.
-- En sonda `data/podcast.json` → `aiDisclosure` metni, **birebir**.
+- En sonda "Bu bölüm, asilhukuk.net'te yayımlanan makalelerin özetidir." cümlesi.
+  Seslendirmenin nasıl yapıldığına ilişkin ibare ekleme.
 
 **`script`**, konuşma metnidir:
 

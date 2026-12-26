@@ -6,12 +6,13 @@ import ServiceCard from "@/components/ServiceCard";
 import ContactCTA from "@/components/ContactCTA";
 import Reveal from "@/components/Reveal";
 import LatestPostsStrip from "@/components/LatestPostsStrip";
-import PodcastStrip from "@/components/PodcastStrip";
+import VideoStrip from "@/components/VideoStrip";
 import NewYearVideo from "@/components/NewYearVideo";
 import { siteContent } from "@/data/siteContent";
 import { faqs } from "@/data/faq";
+import videoConfig from "@/data/video.json";
 import { getAllPosts, toSummary } from "@/lib/posts";
-import { getEpisodes } from "@/lib/podcast";
+import { getHomeVideos } from "@/lib/videos";
 import { RSS_FEED } from "@/lib/seo";
 import { ArrowRight, ArrowUpRight, UserCheck, Eye, Lock, PhoneCall, Plus } from "lucide-react";
 import type { Metadata } from "next";
@@ -65,8 +66,10 @@ const featuredFaqs = featuredFaqIds
 const allPosts = getAllPosts();
 const newestPosts = allPosts.slice(0, 4).map(toSummary);
 const latestPosts = allPosts.slice(4, 7);
-// Son eklenenler şeridinin altında en son podcast bölümü
-const latestEpisode = getEpisodes()[0];
+// Son eklenenler şeridinin altında yayınlanan son videolar
+const VIDEO_COUNT = 5;
+const homeVideos = getHomeVideos(VIDEO_COUNT);
+const CHANNEL_URL = `https://www.youtube.com/channel/${videoConfig.kanalId}/videos`;
 
 // Yeni yıl videosu 15 Ocak 2027 gününün sonuna kadar gösterilir.
 const NEW_YEAR_VIDEO_UNTIL = "2027-01-16T00:00:00+03:00";
@@ -112,7 +115,7 @@ export default function Home() {
                 <Hero />
                 {showNewYearVideo && <NewYearVideo until={NEW_YEAR_VIDEO_UNTIL} />}
                 <LatestPostsStrip posts={newestPosts} />
-                <PodcastStrip episode={latestEpisode} />
+                <VideoStrip videos={homeVideos} count={VIDEO_COUNT} channelUrl={CHANNEL_URL} />
 
                 {/* --- ÇALIŞMA ALANLARI --- */}
                 <section id="uzmanliklar" className="border-t border-slate-200/70 bg-white py-20 dark:border-slate-800 dark:bg-slate-900 lg:py-24">

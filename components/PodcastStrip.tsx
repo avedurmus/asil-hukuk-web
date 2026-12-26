@@ -7,8 +7,8 @@ import { formatTrDate, getPost } from "@/lib/posts";
 const waveBars = [40, 75, 55, 100, 65, 85, 45];
 
 /**
- * Ana sayfada (son eklenen yazılar şeridinin altında) ve blog sayfasının başında
- * en son podcast bölümünü öne çıkaran sade, kompakt kutu: solda küçük program
+ * Blog sayfasının başında en son podcast bölümünü öne çıkaran sade, kompakt
+ * kutu (ana sayfada yerini components/VideoStrip.tsx aldı): solda küçük program
  * rozeti, ortada bölüm bilgisi ve anlatılan yazılar, sağda oynatıcı. Bölüm yoksa
  * ya da sitede gösterim kapalıysa hiçbir şey göstermez.
  */

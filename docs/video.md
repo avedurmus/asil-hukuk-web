@@ -30,6 +30,12 @@ yalnızca yükleme atlanır; makale paylaşımı etkilenmez.
 | Ses, görüntü ve yükleme dosyaları | `npm run video:uret -- <tarih>` |
 | YouTube videosunu yazının başına ekleme | `npm run video:ekle -- <tarih> <youtube-id>` |
 
+**Yazı sayfasındaki oynatıcı:** Yazı sabah videosuz yayımlanır. Video 10.00'da kanala
+yüklenince site onu `/api/videolar` üzerinden bulur (kanalın herkese açık akışı, 15 dakika
+önbellek) ve oynatıcı yazının başında kendiliğinden görünür. Eşleme, video açıklamasındaki
+yazı bağlantısıyla yapılır; bu bağlantıyı YouTube'da silmeyin. Akış yalnızca son 15 videoyu
+verdiği için günlük görev ertesi sabah kimliği yazıya kalıcı olarak işler (V0).
+
 Videoların kanala **gizli** yüklenmesi için `data/video.json` içinde `"gizlilik": "private"` yazın.
 
 ## Aylık kullanım planı
@@ -58,6 +64,17 @@ Videoların kanala **gizli** yüklenmesi için `data/video.json` içinde `"gizli
 
 Bu adım, makale denetlendikten **sonra**, commit'ten **önce** uygulanır. Videodaki bir
 hata makalenin yayımlanmasını **engellemez**; nedeni e-postada bildirilir.
+
+### V0. Önceki videoları yazılarına işle
+
+1. `content/video/*.json` içinde olup makale dosyasında `video` alanı **bulunmayan** önceki
+   günleri belirle. Yoksa bu adımı atla.
+2. `https://asilhukuk.net/api/videolar` adresini oku (`curl -s`; ağ izin vermezse Vercel
+   aracı `web_fetch_vercel_url`). Yanıt: `{ "<yazı-id>": "<youtube-id>" }`.
+3. Listede bulunan her gün için `npm run video:ekle -- <tarih> <youtube-id>` çalıştır.
+   Değişen makale dosyaları günün commit'ine girer.
+4. Listede olmayan video için kimlik uydurma. Yayımlandığı günün ertesinde hâlâ yoksa
+   e-postada "YouTube'da görünmüyor" diye bildir. Adres okunamıyorsa adımı atla.
 
 ### V1. Senaryoyu yaz
 

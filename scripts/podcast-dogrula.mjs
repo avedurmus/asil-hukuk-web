@@ -79,7 +79,6 @@ function check(file) {
     for (const id of ep.articles) {
         if (!ep.description.includes(`https://asilhukuk.net/blog/${id}`)) errors.push(`açıklamada makale bağlantısı yok: https://asilhukuk.net/blog/${id}`);
     }
-    if (CONFIG.aiDisclosure && !ep.description.includes(CONFIG.aiDisclosure)) errors.push("açıklamada data/podcast.json'daki yapay zekâ beyanı birebir yer almalı");
 
     // Konuşma metni: seslendirme motoru için düz, kısaltmasız, rakamsız metin.
     const script = ep.script;

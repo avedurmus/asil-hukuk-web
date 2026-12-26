@@ -7,6 +7,8 @@ import { faqs } from "@/data/faq";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Clock, ExternalLink, MessageCircle, Phone, CalendarCheck, Plus, Scale } from "lucide-react";
 import Image from "next/image";
 import ContactCTA from "@/components/ContactCTA";
+import HeroBackdrop from "@/components/HeroBackdrop";
+import { serviceCover } from "@/lib/covers";
 import { OFFICE_HOURS, PHONE_HREF, whatsappHref } from "@/lib/contact";
 import { siteContent } from "@/data/siteContent";
 import { notFound } from "next/navigation";
@@ -18,6 +20,12 @@ interface Props {
         slug: string;
     }>;
 }
+
+/**
+ * Listede olmayan adresler doğrudan 404 döner. Aksi hâlde botların denediği her
+ * uydurma adres bir fonksiyon çalıştırıp ISR önbelleğine yeni kayıt yazar.
+ */
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
     return services.map((service) => ({
@@ -95,16 +103,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
                 {/* Başlık alanı */}
                 <section className="relative isolate overflow-hidden bg-primary-950 pb-20 pt-36 text-white lg:pb-24 lg:pt-44">
-                    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-noise opacity-[0.08]" />
-                    <div
-                        aria-hidden="true"
-                        className="absolute inset-0 -z-10 bg-hero-glow"
-                    />
-                    <Icon
-                        aria-hidden="true"
-                        className="absolute -right-10 top-24 -z-10 h-80 w-80 text-white/[0.03]"
-                        strokeWidth={0.75}
-                    />
+                    <HeroBackdrop cover={serviceCover(service.id)} />
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <nav aria-label="Sayfa konumu" className="flex items-center gap-2 text-sm text-slate-400">
                             <Link prefetch={false} href="/" className="transition-colors hover:text-white">Ana Sayfa</Link>

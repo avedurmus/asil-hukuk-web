@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ServiceCard from "@/components/ServiceCard";
 import Reveal from "@/components/Reveal";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import ContactCTA from "@/components/ContactCTA";
 import { services } from "@/data/services";
 import { Metadata } from "next";
@@ -28,11 +29,7 @@ export default function ServicesPage() {
                 />
                 {/* Sayfa başlığı */}
                 <section className="relative isolate overflow-hidden bg-primary-950 pb-24 pt-36 text-white lg:pt-44">
-                    <div aria-hidden="true" className="absolute inset-0 -z-10 bg-noise opacity-[0.08]" />
-                    <div
-                        aria-hidden="true"
-                        className="absolute inset-0 -z-10 bg-hero-glow"
-                    />
+                    <HeroBackdrop cover="anayasa-1" centered />
                     <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
                         <span className="eyebrow justify-center !text-gold-400">Faaliyet Alanlarımız</span>
                         <h1 className="mt-6 font-serif text-4xl font-medium md:text-6xl">Çalışma Alanlarımız</h1>

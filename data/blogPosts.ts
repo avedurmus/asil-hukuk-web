@@ -62,8 +62,6 @@ export interface BlogPost {
     updatedISO?: string;
     readTime: string;
     category: string;
-    /** Kapak görseli. Belirtilmezse listede tipografik bir kapak üretilir. */
-    imageUrl?: string;
     content: string; // HTML string or Markdown
     /** Belirtilmezse "makale" kabul edilir. */
     kind?: BlogPostKind;
@@ -509,7 +507,6 @@ export const blogPosts: BlogPost[] = [
         updatedISO: "2026-09-26",
         readTime: "4 dk okuma",
         category: "Aile Hukuku",
-        imageUrl: "/images/anlasmali-bosanma-header.png",
         content: `
             <p>Anlaşmalı boşanma, evlilik birliğinin temelden sarsılması nedeniyle eşlerin boşanma ve boşanmanın mali sonuçları (nafaka, tazminat) ile çocukların durumu (velayet) konusunda anlaşarak mahkemeye başvurmalarıdır. 4721 sayılı Türk Medeni Kanunu'nun 166. maddesinde düzenlenmiştir.</p>
 
@@ -540,7 +537,6 @@ export const blogPosts: BlogPost[] = [
         dateISO: "2024-12-20",
         readTime: "5 dk okuma",
         category: "İş Hukuku",
-        imageUrl: "/images/ise-iade-header.png",
         content: `
             <p>İş güvencesi kapsamında olan işçiler, geçerli bir neden olmaksızın işten çıkarıldıklarında işe iade davası açabilirler. İş Kanunu, işverenin fesih (işten çıkarma) yetkisini sınırlandırmıştır.</p>
 
@@ -569,7 +565,6 @@ export const blogPosts: BlogPost[] = [
         dateISO: "2026-01-07",
         readTime: "6 dk okuma",
         category: "Aile Hukuku",
-        imageUrl: "/images/bosanma-mal-kacirma.png",
         content: `
             <p>Boşanma sürecinde mal kaçırma (eşlerden birinin mal varlığını diğerinin haklarını kısıtlamak amacıyla elden çıkarması), <strong>"Edinilmiş Mallara Katılma Rejimi"</strong> kapsamında en sık karşılaşılan sorunlardan biridir. Türk Medeni Kanunu (TMK), bu tür kötü niyetli devirlere karşı diğer eşin "Katılma Alacağını" koruyan güçlü mekanizmalar öngörmüştür.</p>
 
@@ -679,7 +674,6 @@ export const blogPosts: BlogPost[] = [
         dateISO: "2026-06-13",
         readTime: "7 dk okuma",
         category: "Gayrimenkul Hukuku",
-        imageUrl: "/images/justice-symbol.png",
         content: `
             <p>Son yıllarda yaşanan ekonomik gelişmeler ve kira fiyatlarındaki artışlar, ev sahibi ile kiracı arasındaki uyuşmazlıkları zirveye taşımıştır. Bu kapsamda en çok merak edilen konulardan biri de <strong>"Kiracı Tahliye Davası"</strong> süreçleridir. Türk Borçlar Kanunu (TBK), kiracının korunması ilkesini benimsemiş olsa da belirli şartların varlığı halinde ev sahibine kiracıyı tahliye etme hakkı tanımıştır.</p>
 
@@ -762,7 +756,6 @@ export const blogPosts: BlogPost[] = [
         dateISO: "2026-06-13",
         readTime: "8 dk okuma",
         category: "Ticaret Hukuku",
-        imageUrl: "/images/justice-symbol.png",
         content: `
             <p>Ticari hayatta nakit akışının düzenli sağlanması, şirketlerin sürdürülebilirliği açısından hayati öneme sahiptir. Ancak mal teslimi veya hizmet ifasına rağmen zamanında ödenmeyen faturalar, cari hesap alacakları ve karşılıksız çek/senetler şirketleri ciddi finansal dar boğazlara sürükleyebilir. Bu gibi durumlarda, yasal süreçlerin hızlı ve doğru işletilmesi alacağın tahsil kabiliyetini doğrudan belirler.</p>
 
@@ -864,7 +857,6 @@ export const blogPosts: BlogPost[] = [
         readTime: "7 dk okuma",
         category: "Ceza Hukuku",
         kind: "ictihat",
-        imageUrl: "/images/ictihat/hagb-cmk-231.svg",
         tags: ["HAGB", "CMK 231", "denetim süresi", "istinaf", "7589 sayılı Kanun"],
         sources: [
             {
@@ -967,7 +959,6 @@ export const blogPosts: BlogPost[] = [
         readTime: "6 dk okuma",
         category: "Gayrimenkul Hukuku",
         kind: "ictihat",
-        imageUrl: "/images/ictihat/tahliye-taahhudu.svg",
         tags: ["tahliye taahhüdü", "TBK 352", "kira", "icra"],
         decisions: [
             {
@@ -1078,7 +1069,6 @@ export const blogPosts: BlogPost[] = [
         readTime: "7 dk okuma",
         category: "Aile Hukuku",
         kind: "ictihat",
-        imageUrl: "/images/ictihat/katilma-alacagi.svg",
         tags: ["mal rejimi", "TMK 229", "katılma alacağı", "muvazaa"],
         decisions: [
             {
@@ -1186,7 +1176,6 @@ export const blogPosts: BlogPost[] = [
         readTime: "6 dk okuma",
         category: "İş Hukuku",
         kind: "ictihat",
-        imageUrl: "/images/ictihat/fazla-mesai.svg",
         tags: ["fazla mesai", "ispat", "hakkaniyet indirimi", "tanık"],
         decisions: [
             {
@@ -1307,7 +1296,6 @@ export const blogPosts: BlogPost[] = [
         readTime: "6 dk okuma",
         category: "İş Hukuku",
         kind: "ictihat",
-        imageUrl: "/images/ictihat/alti-isgunu.svg",
         tags: ["haklı fesih", "4857 m.26", "hak düşürücü süre", "devamsızlık"],
         decisions: [
             {
@@ -1420,7 +1408,6 @@ export const blogPosts: BlogPost[] = [
         readTime: "6 dk okuma",
         category: "Gayrimenkul Hukuku",
         kind: "ictihat",
-        imageUrl: "/images/ictihat/kira-tespiti.svg",
         tags: ["kira tespiti", "TBK 344", "hak ve nesafet", "emsal kira"],
         decisions: [
             {
@@ -1537,7 +1524,6 @@ export const blogPosts: BlogPost[] = [
         readTime: "5 dk okuma",
         category: "Anayasa Hukuku",
         kind: "ictihat",
-        imageUrl: "/images/ictihat/makul-sure.svg",
         tags: ["makul süre", "bireysel başvuru", "etkili başvuru hakkı", "pilot karar"],
         decisions: [
             {

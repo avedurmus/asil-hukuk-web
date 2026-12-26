@@ -42,6 +42,25 @@ const securityHeaders = [
     { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
 ];
 
+const { STATIC_PAGES } = require("./lib/static-pages.js");
+
+/**
+ * Sayfa HTML'lerini ISR önbelleği yerine `public/_statik/` kopyalarından sunar
+ * (bkz. scripts/statik-html.mjs). Kopyalar `npm run build` ile oluştuğu için
+ * geliştirme sunucusunda kapalıdır. Bir sorun çıkarsa Vercel'de STATIK_HTML=0
+ * ortam değişkeniyle, koda dokunmadan eski davranışa dönülür.
+ *
+ * `rsc` başlığı taşıyan istekler (site içi sayfa geçişleri) yönlendirilmez.
+ */
+const staticHtmlRewrites =
+    process.env.NODE_ENV === "production" && process.env.STATIK_HTML !== "0"
+        ? STATIC_PAGES.map((source) => ({
+              source,
+              missing: [{ type: "header", key: "rsc" }],
+              destination: `/_statik${source === "/" ? "/index" : source.replace(/\([^)]*\)/g, "")}.html`,
+          }))
+        : [];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
@@ -61,7 +80,18 @@ const nextConfig = {
         "*": ["public/podcast/**", "public/video/**"],
     },
     async headers() {
+        // `/_statik/` kopyalarına noindex başlığı bilerek verilmez: yanlışlıkla asıl
+        // sayfalara yansırsa site aramadan düşer. Kopyalardaki canonical etiketi yeterlidir.
         return [{ source: "/:path*", headers: securityHeaders }];
+    },
+    async rewrites() {
+        return {
+            beforeFiles: [
+                ...staticHtmlRewrites,
+                // Daha önce sosyal medyada paylaşılan, uzantısız kart adresleri çalışmaya devam etsin.
+                { source: "/og/blog/:slug([^.]+)", destination: "/og/blog/:slug.jpg" },
+            ],
+        };
     },
     async redirects() {
         return [

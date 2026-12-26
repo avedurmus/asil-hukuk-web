@@ -4,7 +4,8 @@
     "private": true,
     "scripts": {
         "dev": "next dev",
-        "build": "next build",
+        "build": "node scripts/og-uret.mjs && next build && node scripts/statik-html.mjs",
+        "og:uret": "node scripts/og-uret.mjs",
         "start": "next start",
         "lint": "next lint",
         "makale:dogrula": "node scripts/makale-dogrula.mjs",
@@ -28,6 +29,7 @@
         "@types/react-dom": "^19.3.0",
         "autoprefixer": "^10.0.1",
         "postcss": "^8",
+        "sharp": "^0.35.6",
         "tailwindcss": "^3.3.0",
         "typescript": "^5"
     }

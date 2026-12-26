@@ -5,8 +5,8 @@ import ContactCTA from "@/components/ContactCTA";
 import ArticleVideo from "@/components/ArticleVideo";
 import PodcastPlayer from "@/components/PodcastPlayer";
 import ShareButtons from "@/components/ShareButtons";
-import type { BlogPost } from "@/data/blogPosts";
-import { getAllPosts, getPost } from "@/lib/posts";
+import HeroBackdrop from "@/components/HeroBackdrop";
+import { getAllPosts, getPost, type BlogPost } from "@/lib/posts";
 import { getEpisodeForPost } from "@/lib/podcast";
 import { faqs } from "@/data/faq";
 import {
@@ -41,15 +41,11 @@ export async function generateStaticParams() {
 }
 
 /**
- * Paylaşım kartı görseli. Kendi (SVG olmayan) kapağı olan yazılar onu kullanır;
- * diğerleri için yazının başlığıyla derlemede üretilen 1200×630 kart kullanılır
- * (bkz. app/og/blog/[slug]/route.tsx). Facebook, LinkedIn ve X SVG göstermez.
+ * Paylaşım kartı: yazının başlığı ve konu görseliyle derlemeden önce üretilen
+ * 1200×630 JPEG (bkz. scripts/og-uret.mjs).
  */
 function socialImage(post: BlogPost) {
-    if (!post.imageUrl || post.imageUrl.endsWith(".svg")) {
-        return { ...DEFAULT_OG_IMAGE, url: `/og/blog/${post.id}`, alt: post.title };
-    }
-    return { url: post.imageUrl, alt: post.title };
+    return { ...DEFAULT_OG_IMAGE, url: `/og/blog/${post.id}.jpg`, alt: post.title };
 }
 
 /** Şema (JSON-LD) alanında kullanılacak mutlak görsel adresi. */
@@ -193,8 +189,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <article>
                     {/* Başlık alanı */}
                     <div className="relative isolate overflow-hidden bg-primary-950 px-4 pb-28 pt-32 text-white lg:pt-40">
-                        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-noise opacity-[0.08]" />
-                        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-hero-glow" />
+                        <HeroBackdrop cover={post.cover} />
                         <div className="max-w-3xl mx-auto">
                             <Link prefetch={false}
                                 href="/blog"
@@ -241,18 +236,6 @@ export default async function BlogPostPage({ params }: Props) {
                     {/* Gövde */}
                     <div className="max-w-3xl mx-auto px-4 pb-16 -mt-16 relative z-10">
                         <div className="bg-white dark:bg-slate-900 rounded-3xl shadow-elegant border border-slate-200/70 dark:border-slate-800 p-6 sm:p-8 md:p-12 transition-colors duration-300">
-                            {post.imageUrl && (
-                                <div className="mb-10 rounded-xl overflow-hidden shadow-sm bg-slate-100 dark:bg-slate-800">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
-                                        src={post.imageUrl}
-                                        alt=""
-                                        aria-hidden="true"
-                                        className="w-full h-auto object-cover"
-                                    />
-                                </div>
-                            )}
-
                             {post.source?.platform === "linkedin" && (
                                 <p className="mb-8 text-sm text-slate-500 dark:text-slate-400 inline-flex items-center gap-2">
                                     <Linkedin className="w-4 h-4" />

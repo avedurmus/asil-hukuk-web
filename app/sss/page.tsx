@@ -54,6 +54,7 @@ export default function FAQPage() {
                 />
 
                 <PageHero
+                    cover="arabuluculuk-2"
                     eyebrow="Merak Edilenler"
                     title="Sıkça Sorulan Sorular"
                     description={

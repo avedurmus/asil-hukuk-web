@@ -1,3 +1,7 @@
+"use client";
+
+// İstemci bileşeni: sunucu bileşeni olsaydı içeriği her sayfanın gezinme verisine
+// iki kez yazılır, her sayfayı gereksiz büyütürdü.
 import Link from "next/link";
 import Image from "next/image";
 import { siteContent } from "@/data/siteContent";
@@ -137,7 +141,7 @@ export default function Footer() {
                 </div>
 
                 <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 text-center text-sm text-slate-400 md:flex-row">
-                    <p>
+                    <p suppressHydrationWarning>
                         &copy; {currentYear} {siteContent.brand.name}. Tüm hakları saklıdır.
                     </p>
                     <p className="font-serif italic text-slate-400">Av. Emre Durmuş · İstanbul Barosu</p>

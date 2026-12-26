@@ -36,3 +36,7 @@ next-env.d.ts
 
 # yerel kurulum dosyaları (gizli değer içerir)
 /.kurulum/
+
+# derlemede üretilen dosyalar (scripts/og-uret.mjs, scripts/statik-html.mjs)
+/public/og/
+/public/_statik/

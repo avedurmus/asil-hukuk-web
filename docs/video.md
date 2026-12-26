@@ -36,6 +36,11 @@ yüklenince site onu `/api/videolar` üzerinden bulur (kanalın herkese açık a
 yazı bağlantısıyla yapılır; bu bağlantıyı YouTube'da silmeyin. Akış yalnızca son 15 videoyu
 verdiği için günlük görev ertesi sabah kimliği yazıya kalıcı olarak işler (V0).
 
+**Ana sayfadaki video bölümü:** "Son eklenenler" şeridinin altında son 5 video gösterilir
+(`components/VideoStrip.tsx`, `lib/videos.ts`). Liste yazılardaki `video` alanından oluşur;
+günün videosu kanala yüklenince aynı yolla kendiliğinden başa gelir. Sayı `app/page.tsx`
+içindeki `VIDEO_COUNT` ile değişir.
+
 Videoların kanala **gizli** yüklenmesi için `data/video.json` içinde `"gizlilik": "private"` yazın.
 
 ## Aylık kullanım planı

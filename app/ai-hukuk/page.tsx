@@ -3,12 +3,12 @@ import AIHukukClient from "./AIHukukClient";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-    title: "Start-up'lar için Yapay Zeka Destekli Hukuk",
-    description: "Hızlı büyüyen teknoloji şirketleri için yapay zeka hızıyla hazırlanan, Av. Emre Durmuş güvencesiyle denetlenen önleyici hukuk çözümleri ve sözleşme yönetimi.",
+    title: "Girişimler İçin Hukuk ve Yapay Zekâ",
+    description: "Şirketler ve girişimler için sözleşme, şirketler hukuku, iş hukuku ve KVKK danışmanlığı. Yapay zekâyı hangi işlerde yardımcı araç olarak kullandığımızı açıklıyoruz.",
     path: "/ai-hukuk",
 });
 
-const breadcrumbLd = breadcrumbJsonLd([{ name: "Yapay Zeka Destekli Hukuk", path: "/ai-hukuk" }]);
+const breadcrumbLd = breadcrumbJsonLd([{ name: "Hukuk ve Yapay Zekâ", path: "/ai-hukuk" }]);
 
 export default function AIHukukPage() {
     return (

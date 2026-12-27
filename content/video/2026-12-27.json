@@ -1,0 +1,195 @@
+{
+    "dateISO": "2026-12-27",
+    "articleId": "tuketici-hakem-heyeti-kararina-itiraz-iki-haftalik-sure-ve-2027-siniri-237-bin-tl",
+    "title": "Tüketici Hakem Heyeti Kararına İtiraz Nasıl Yapılır? | 2027 Sınırı 237.000 TL",
+    "intro": "Tüketici hakem heyeti aleyhinize karar verdi. İtiraz edebilir misiniz, süreniz ne kadar, nereye başvuracaksınız?\n\nBu videoda 2027 hakem heyeti sınırını, iki haftalık itiraz süresini, itirazın icraya etkisini ve itiraz edilmeyen kararın kesin hüküm etkisini Yargıtay kararlarıyla anlatıyorum.",
+    "mevzuat": "6502 sayılı Tüketicinin Korunması Hakkında Kanun m. 68, 70 ve 73/A; Ticaret Bakanlığı parasal sınır tebliği (Resmî Gazete 25.12.2026, sayı 33471)",
+    "tags": [
+        "tüketici hakem heyeti",
+        "hakem heyeti kararına itiraz",
+        "tüketici mahkemesi",
+        "2027 parasal sınır",
+        "kesin hüküm",
+        "tüketici hukuku"
+    ],
+    "cover": {
+        "title": "Hakem heyeti kararına itiraz",
+        "tag": "Tüketici hukuku",
+        "line1": "Süre: tebliğden itibaren iki hafta",
+        "line2": "2027 sınırı: 237.000 TL"
+    },
+    "scenes": [
+        {
+            "type": "simge",
+            "tag": "Soru",
+            "chapter": "Soru: Karar aleyhime çıktı, ne yapabilirim?",
+            "text": "Ayıplı bir telefon, iade edilmeyen bir bedel. Tüketici hakem heyetine başvurdunuz ve karar aleyhinize çıktı. Bu karara itiraz edebilir misiniz?",
+            "items": [
+                {
+                    "title": "Ayıplı ürün",
+                    "icon": "smartphone",
+                    "cue": "Ayıplı"
+                },
+                {
+                    "title": "Hakem heyeti kararı",
+                    "icon": "scale",
+                    "cue": "Tüketici hakem heyetine"
+                },
+                {
+                    "title": "İtiraz mümkün mü?",
+                    "icon": "gavel",
+                    "cue": "itiraz edebilir"
+                }
+            ]
+        },
+        {
+            "type": "tanitim",
+            "text": "Merhaba, ben Avukat Emre Durmuş. İki bin yirmi yedi için hakem heyeti sınırı Resmî Gazete'de yayımlandı. Bu videoda, hakem heyeti kararına itirazı anlatacağım."
+        },
+        {
+            "type": "vurgu",
+            "tag": "Kısa cevap",
+            "chapter": "Kısa cevap: iki hafta içinde itiraz",
+            "heading": "İtiraz süresi",
+            "source": "6502 sayılı Kanun m. 70/3",
+            "text": "Kısa cevap şu: Evet, itiraz edebilirsiniz. Süreniz, kararın size tebliğinden itibaren iki haftadır. Eskiden kanunda on beş gün yazıyordu, artık iki hafta yazıyor. Bu yüzden son güne bırakmayın.",
+            "items": [
+                {
+                    "title": "İki hafta",
+                    "note": "Kararın tebliğinden itibaren",
+                    "cue": "iki haftadır"
+                }
+            ]
+        },
+        {
+            "type": "vurgu",
+            "tag": "2027 sınırı",
+            "chapter": "2027'de hakem heyeti sınırı",
+            "heading": "Hakem heyetine başvuru zorunlu",
+            "source": "Ticaret Bakanlığı tebliği, Resmî Gazete 25.12.2026; 6502 sayılı Kanun m. 68",
+            "text": "Önce sınıra bakalım. Bir ocak iki bin yirmi yediden itibaren, değeri iki yüz otuz yedi bin liranın altındaki tüketici uyuşmazlıklarında, hakem heyetine başvurmak zorunludur. Yargıtay'a göre burada tercih hakkınız yoktur ve başvuru tarihindeki değere bakılır.",
+            "items": [
+                {
+                    "title": "237.000 TL",
+                    "note": "Altındaki uyuşmazlıklarda hakem heyeti zorunlu",
+                    "cue": "iki yüz otuz yedi bin"
+                }
+            ]
+        },
+        {
+            "type": "liste",
+            "tag": "Nereye?",
+            "chapter": "İtiraz hangi mahkemeye yapılır?",
+            "heading": "İtiraz hangi tüketici mahkemesine?",
+            "source": "6502 sayılı Kanun m. 70/3 ve 73/A; Yargıtay 5. Hukuk Dairesi, 2025/11509 E., 2026/1893 K.",
+            "text": "İtiraz, tüketici mahkemesine yapılır. Kararı veren hakem heyetinin bulunduğu yer ya da tüketicinin oturduğu yer seçilebilir. Önce arabulucuya gitmeniz gerekmez. Yargıtay Beşinci Hukuk Dairesi, iki bin yirmi altı tarihli kararında, bu davada yetkinin kesin olmadığını belirtti.",
+            "items": [
+                {
+                    "title": "Hakem heyetinin bulunduğu yer",
+                    "cue": "Kararı veren"
+                },
+                {
+                    "title": "Tüketicinin oturduğu yer",
+                    "cue": "tüketicinin oturduğu"
+                },
+                {
+                    "title": "Arabuluculuk şartı yok",
+                    "note": "6502 s. K. m. 73/A",
+                    "cue": "arabulucuya"
+                },
+                {
+                    "title": "Yetki kesin değil",
+                    "note": "Yargıtay 5. Hukuk Dairesi, 2026",
+                    "cue": "yetkinin kesin"
+                }
+            ]
+        },
+        {
+            "type": "karsilastirma",
+            "tag": "İcra",
+            "chapter": "İtiraz icrayı durdurur mu?",
+            "heading": "İtiraz icrayı durdurur mu?",
+            "source": "6502 sayılı Kanun m. 70/2 ve 70/3",
+            "text": "Hakem heyeti kararı, bir mahkeme ilamı gibi icraya konulabilir. İtiraz etmeniz, icrayı kendiliğinden durdurmaz. Durmasını istiyorsanız, itiraz dilekçesinde mahkemeden tedbir istemelisiniz.",
+            "items": [
+                {
+                    "title": "Kendiliğinden durmaz",
+                    "note": "İtiraz tek başına yetmez",
+                    "cue": "kendiliğinden durdurmaz"
+                },
+                {
+                    "title": "Tedbir istenirse",
+                    "note": "Hâkim icrayı durdurabilir",
+                    "cue": "tedbir istemelisiniz"
+                }
+            ]
+        },
+        {
+            "type": "simge",
+            "tag": "Dikkat",
+            "chapter": "İtiraz edilmezse karar kesinleşir",
+            "source": "Yargıtay 3. Hukuk Dairesi, 13.04.2026, 2026/1736 E., 2026/2139 K.",
+            "text": "En önemli uyarı şu. Süresinde itiraz edilmeyen karar kesinleşir. Yargıtay Üçüncü Hukuk Dairesi'nin iki bin yirmi altı tarihli kararında, tüketici itiraz etmedi, sonra aynı araç için dava açtı. Yargıtay, kesin hüküm nedeniyle bu davanın dinlenemeyeceğini söyledi.",
+            "items": [
+                {
+                    "title": "Süre kaçtı",
+                    "icon": "clock-alert",
+                    "cue": "Süresinde"
+                },
+                {
+                    "title": "Kesin hüküm",
+                    "icon": "lock",
+                    "cue": "kesin hüküm"
+                }
+            ]
+        },
+        {
+            "type": "liste",
+            "tag": "Son aşama",
+            "chapter": "İtiraz üzerine verilen karar kesin",
+            "heading": "İtiraz davasında bilinmesi gerekenler",
+            "source": "6502 sayılı Kanun m. 70/5; Yargıtay 11. Hukuk Dairesi, 2024/2529 E., 2024/5754 K.",
+            "text": "İtiraz davasında iki şeyi bilin. Süre, usulüne uygun tebliğden başlar. Tebliğ tarihi belirsizse mahkeme bunu araştırmalıdır. Mahkemenin vereceği karar ise kesindir, istinaf ve temyiz yolu yoktur.",
+            "items": [
+                {
+                    "title": "Süre usulüne uygun tebliğden başlar",
+                    "cue": "usulüne uygun tebliğden"
+                },
+                {
+                    "title": "Mahkeme kararı kesindir",
+                    "note": "İstinaf ve temyiz yok",
+                    "cue": "kesindir"
+                }
+            ]
+        },
+        {
+            "type": "ozet",
+            "tag": "Özet",
+            "chapter": "Özet: ne yapmalı?",
+            "heading": "Aklınızda kalsın",
+            "text": "Özetleyelim. Başvuruda talebinizi ve gerçek değeri açıkça yazın. Tebliğ günü iki haftalık süreyi hesaplayın. İcranın durmasını istiyorsanız tedbir isteyin. Tüm belgelerinizi itiraz aşamasında eksiksiz sunun.",
+            "items": [
+                {
+                    "title": "Talebi ve değeri açık yazın",
+                    "cue": "Başvuruda"
+                },
+                {
+                    "title": "İki haftalık süreyi hesaplayın",
+                    "cue": "Tebliğ günü"
+                },
+                {
+                    "title": "Gerekirse tedbir isteyin",
+                    "cue": "İcranın"
+                },
+                {
+                    "title": "Belgeleri eksiksiz sunun",
+                    "cue": "Tüm belgelerinizi"
+                }
+            ]
+        },
+        {
+            "type": "kapanis",
+            "text": "Yazının tamamını ve kararların künyelerini, asilhukuk.net adresinde bulabilirsiniz. Bu video bilgilendirme amaçlıdır. Her dosya, kendi koşullarına göre ayrıca değerlendirilir. İzlediğiniz için teşekkür ederim."
+        }
+    ]
+}

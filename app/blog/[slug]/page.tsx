@@ -151,7 +151,7 @@ export default async function BlogPostPage({ params }: Props) {
                       name: post.video.title,
                       description: post.excerpt,
                       thumbnailUrl: [`${SITE_URL}${post.video.poster}`],
-                      uploadDate: post.video.uploadedISO,
+                      uploadDate: `${post.video.uploadedISO}T08:00:00+03:00`,
                       duration: `PT${post.video.durationSec}S`,
                       embedUrl: `https://www.youtube-nocookie.com/embed/${post.video.youtubeId}`,
                       url: `https://www.youtube.com/watch?v=${post.video.youtubeId}`,

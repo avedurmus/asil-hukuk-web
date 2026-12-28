@@ -1,0 +1,117 @@
+{
+    "dateISO": "2026-12-28",
+    "articleId": "sifir-arac-surekli-arizalaniyor-yenisiyle-degisim-mi-bedel-iadesi-mi-tkhk-11",
+    "title": "Sıfır Araç Sürekli Arızalanıyor: Yenisiyle Değişim mi? | TKHK m. 11",
+    "intro": "Sıfır aldığınız araç servisten çıkıp tekrar servise giriyor. Yenisiyle değiştirilmesini ya da paranızın iadesini isteyebilir misiniz?\n\nBu videoda ayıplı araçta dört seçimlik hakkı, onarımdan sonra değişim hakkını, kullanım bedeli ve zamanaşımı tartışmasını Yargıtay kararlarıyla anlatıyorum.",
+    "mevzuat": "6502 sayılı Tüketicinin Korunması Hakkında Kanun m. 8, 10, 11 ve 12; Garanti Belgesi Yönetmeliği m. 9",
+    "tags": [
+        "ayıplı araç",
+        "sıfır araç arızası",
+        "misliyle değişim",
+        "bedel iadesi",
+        "tüketici hakları",
+        "tüketici hukuku"
+    ],
+    "cover": {
+        "title": "Sıfır araç sürekli arızalanıyor mu?",
+        "tag": "Tüketici hukuku",
+        "line1": "Yenisiyle değişim mümkün",
+        "line2": "6502 sayılı Kanun m. 11"
+    },
+    "scenes": [
+        {
+            "type": "simge",
+            "tag": "Soru",
+            "chapter": "Soru: Araç yenisiyle değişir mi?",
+            "text": "Sıfır bir araba aldınız. Birkaç ay içinde arıza ışığı yandı, servise gitti, döndü, yine yandı. Bu aracı yenisiyle değiştirmelerini isteyebilir misiniz?",
+            "items": [
+                { "title": "Sıfır araç", "icon": "car-front", "cue": "Sıfır bir araba" },
+                { "title": "Tekrarlayan arıza", "icon": "triangle-alert", "cue": "arıza ışığı" },
+                { "title": "Yine serviste", "icon": "wrench", "cue": "servise gitti" }
+            ]
+        },
+        {
+            "type": "tanitim",
+            "text": "Merhaba, ben Avukat Emre Durmuş. Sıfır araçta fren arızasıyla ilgili bir Yargıtay kararı yirmi bir Aralık'ta basına yansıdı. Bu videoda, ayıplı araçta haklarınızı anlatacağım."
+        },
+        {
+            "type": "liste",
+            "tag": "Kısa cevap",
+            "chapter": "Kısa cevap: dört seçimlik hak",
+            "heading": "Seçim sizin: dört hak",
+            "source": "6502 sayılı Kanun m. 11/1",
+            "text": "Kısa cevap şu: Evet, isteyebilirsiniz. Kanun size dört hak tanır. Sözleşmeden dönüp paranızı geri istemek. Bedelden indirim istemek. Ücretsiz onarım istemek. Ya da aracın ayıpsız bir benzeriyle değiştirilmesini istemek. Seçim sizindir, satıcı seçtiğiniz talebi yerine getirmek zorundadır.",
+            "items": [
+                { "title": "Sözleşmeden dönme", "note": "Bedel iadesi", "cue": "Sözleşmeden dönüp" },
+                { "title": "Bedelden indirim", "cue": "Bedelden indirim" },
+                { "title": "Ücretsiz onarım", "cue": "Ücretsiz onarım" },
+                { "title": "Ayıpsız misliyle değişim", "cue": "ayıpsız bir benzeriyle" }
+            ]
+        },
+        {
+            "type": "akis",
+            "tag": "Kime karşı?",
+            "chapter": "Satıcı, üretici ve ithalatçı",
+            "heading": "Kimden istenir, ne kadar sürede?",
+            "source": "6502 sayılı Kanun m. 11/2 ve 11/4",
+            "text": "Onarım ve değişim talebini yalnızca satıcıya değil, üreticiye ve ithalatçıya da yöneltebilirsiniz. Üçü birlikte sorumludur. Talebiniz en geç otuz iş günü içinde yerine getirilmelidir. Getirilmezse diğer haklarınızı kullanabilirsiniz.",
+            "items": [
+                { "title": "Satıcı, üretici, ithalatçı", "icon": "users", "cue": "yalnızca satıcıya" },
+                { "title": "Otuz iş günü", "icon": "hourglass", "cue": "otuz iş günü" },
+                { "title": "Diğer haklar", "icon": "scale", "cue": "diğer haklarınızı" }
+            ]
+        },
+        {
+            "type": "vurgu",
+            "tag": "Onarımdan sonra",
+            "chapter": "Bir kez onarım yaptırdım, ne olur?",
+            "heading": "Garanti içinde tekrar arıza",
+            "source": "Garanti Belgesi Yönetmeliği m. 9; Yargıtay 3. Hukuk Dairesi, 2023/2107 E., 2024/131 K.",
+            "text": "Peki bir kez onarım yaptırdıysanız ne olur? Araç garanti süresi içinde tekrar arızalanırsa, değişim ya da iade isteyebilirsiniz ve satıcı bunu reddedemez. Yargıtay, aynı arızanın sekiz kez tekrarladığı bir dosyada, arıza sonunda giderilmiş olsa bile, güven sarsıldığı için değişime hükmetti. Bu karar oy çokluğuyla verildi.",
+            "items": [
+                { "title": "Reddedemez", "note": "Garanti içinde tekrar arızada", "cue": "reddedemez" }
+            ]
+        },
+        {
+            "type": "karsilastirma",
+            "tag": "Yargıtay",
+            "chapter": "Onarım teklifini reddetmek",
+            "heading": "Onarım teklifini reddettim",
+            "source": "Yargıtay 3. Hukuk Dairesi, 2025/3115 E., 2026/126 K. ve 2025/4677 E., 2026/1740 K.",
+            "text": "Servis onarmayı teklif etti, siz kabul etmediniz. Hakkınızı kaybeder misiniz? Yargıtay iki bin yirmi altı tarihli iki kararında, tekrarlayan ve sürücüyü tedirgin eden arızada değişimi uygun buldu. Ama ilk ve tek arızada, iz bırakmayan küçük bir onarımda sonuç farklı olabilir.",
+            "items": [
+                { "title": "Tekrarlayan arıza", "note": "Değişim uygun bulundu", "cue": "tekrarlayan" },
+                { "title": "Tek, küçük arıza", "note": "Sonuç farklı olabilir", "cue": "ilk ve tek arızada" }
+            ]
+        },
+        {
+            "type": "liste",
+            "tag": "Sık itirazlar",
+            "chapter": "Kullanım bedeli ve zamanaşımı",
+            "heading": "Satıcının iki sık itirazı",
+            "source": "6502 sayılı Kanun m. 12; Yargıtay 3. Hukuk Dairesi, 2024/1763 E., 2025/314 K.",
+            "text": "Satıcılar sık sık iki itiraz ileri sürer. Birincisi kullanım bedeli. Yargıtay, Kanun'da buna ilişkin düzenleme olmadığını söyledi. İkincisi zamanaşımı. Süre teslimden itibaren iki yıldır. Ancak ayıp ağır kusurla gizlenmişse bu süre uygulanmaz.",
+            "items": [
+                { "title": "Kullanım bedeli kesilmez", "note": "Kanun'da düzenleme yok", "cue": "kullanım bedeli" },
+                { "title": "Zamanaşımı iki yıl", "note": "Ağır kusurda uygulanmaz", "cue": "zamanaşımı" }
+            ]
+        },
+        {
+            "type": "ozet",
+            "tag": "Özet",
+            "chapter": "Özet: ne yapmalı?",
+            "heading": "Aklınızda kalsın",
+            "text": "Özetleyelim. Her servis girişinde iş emrini ve arıza kaydını alın. Talebinizi yazılı bildirin. Araç onarılmadan önce delil tespiti isteyin. İki yıllık süreyi kaçırmayın.",
+            "items": [
+                { "title": "Servis belgelerini alın", "cue": "Her servis" },
+                { "title": "Talebi yazılı bildirin", "cue": "Talebinizi" },
+                { "title": "Delil tespiti isteyin", "cue": "delil tespiti" },
+                { "title": "Süreyi kaçırmayın", "cue": "İki yıllık" }
+            ]
+        },
+        {
+            "type": "kapanis",
+            "text": "Yazının tamamını ve kararların künyelerini, asilhukuk.net adresinde bulabilirsiniz. Bu video bilgilendirme amaçlıdır. Her dosya, kendi koşullarına göre ayrıca değerlendirilir. İzlediğiniz için teşekkür ederim."
+        }
+    ]
+}

@@ -36,6 +36,19 @@ yüklenince site onu `/api/videolar` üzerinden bulur (kanalın herkese açık a
 yazı bağlantısıyla yapılır; bu bağlantıyı YouTube'da silmeyin. Akış yalnızca son 15 videoyu
 verdiği için günlük görev ertesi sabah kimliği yazıya kalıcı olarak işler (V0).
 
+**Yedek yol:** YouTube akışı yanıt vermezse site videoları resmî YouTube Data API'den bulur.
+Bunun için bir kez anahtar tanımlanır; anahtar yoksa yalnızca akış kullanılır:
+
+1. [Google Cloud Console](https://console.cloud.google.com/) içinde bir proje seçin veya oluşturun.
+2. "APIs & Services → Library" altında **YouTube Data API v3**'ü etkinleştirin.
+3. "Credentials → Create credentials → API key" ile anahtar oluşturun. "API restrictions"
+   altında yalnızca YouTube Data API v3'ü seçin; "Application restrictions" **None** kalsın
+   (istek siteden değil sunucudan gider).
+4. Vercel → Proje → Settings → Environment Variables altında `YOUTUBE_API_KEY` adıyla,
+   Production ortamına ekleyin ve siteyi yeniden dağıtın. Anahtarı sohbete yazmayın.
+
+Ücretsiz sınır günde 10.000 birimdir; her sorgu 1 birim harcar.
+
 **Ana sayfadaki video bölümü:** "Son eklenenler" şeridinin altında son 5 video gösterilir
 (`components/VideoStrip.tsx`, `lib/videos.ts`). Liste yazılardaki `video` alanından oluşur;
 günün videosu kanala yüklenince aynı yolla kendiliğinden başa gelir. Sayı `app/page.tsx`

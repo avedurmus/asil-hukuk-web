@@ -111,7 +111,7 @@ export default function BlogListClient({ posts }: { posts: BlogPost[] }) {
                     }}
                     placeholder="Yazı, konu veya karar künyesi arayın (ör. tahliye taahhüdü, TMK 229)"
                     aria-label="Blog yazıları içinde ara"
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-3.5 pl-12 pr-12 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-gold-500/60 focus:border-transparent transition-colors"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-3.5 pl-12 pr-12 text-slate-900 dark:text-slate-100 placeholder:text-slate-500 dark:placeholder:text-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-gold-500/60 focus:border-transparent transition-colors"
                 />
                 {query.length > 0 && (
                     <button

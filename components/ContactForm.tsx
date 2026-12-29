@@ -15,7 +15,7 @@ const topics = [...siteContent.services.map((s) => s.title), OTHER_TOPIC];
 const contactMethods = ["Telefon", "WhatsApp", "E-posta"] as const;
 
 const inputClass =
-    "w-full rounded-xl border border-slate-200 bg-ivory-50 px-4 py-3.5 text-slate-900 outline-none transition-all placeholder:text-slate-400 focus:border-gold-500 focus:bg-white focus:ring-4 focus:ring-gold-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:bg-slate-900";
+    "w-full rounded-xl border border-slate-200 bg-ivory-50 px-4 py-3.5 text-slate-900 outline-none transition-all placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:border-gold-500 focus:bg-white focus:ring-4 focus:ring-gold-500/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:bg-slate-900";
 const labelClass = "mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300";
 
 export default function ContactForm() {

@@ -444,7 +444,7 @@ export default function ChatWidget() {
                                 rows={1}
                                 maxLength={2000}
                                 placeholder="Sorunuzu yazın…"
-                                className="max-h-32 min-h-[2.25rem] flex-grow resize-none bg-transparent py-2 text-base text-slate-900 outline-none placeholder:text-slate-400 dark:text-slate-100 md:text-sm"
+                                className="max-h-32 min-h-[2.25rem] flex-grow resize-none bg-transparent py-2 text-base text-slate-900 outline-none placeholder:text-slate-500 dark:placeholder:text-slate-400 dark:text-slate-100 md:text-sm"
                             />
                             <button
                                 type="submit"
@@ -455,8 +455,8 @@ export default function ChatWidget() {
                                 <ArrowUp className="h-4 w-4" />
                             </button>
                         </div>
-                        <p className="mt-2 text-center text-[10px] text-slate-400">
-                            Acil durumlarda: <a href={PHONE_HREF} className="font-semibold text-slate-500 underline dark:text-slate-300">0530 432 20 25</a>
+                        <p className="mt-2 text-center text-[11px] text-slate-500 dark:text-slate-400">
+                            Acil durumlarda: <a href={PHONE_HREF} className="font-semibold text-slate-600 underline dark:text-slate-300">0530 432 20 25</a>
                         </p>
                     </form>
                 </section>

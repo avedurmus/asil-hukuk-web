@@ -428,19 +428,19 @@ export default function KentselDonusumClient() {
                           <div className="w-12 h-12 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-center justify-center text-amber-500 shadow-inner">
                             <Scale className="w-6 h-6" />
                           </div>
-                          <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 mt-1.5 text-center">E-Devlet</span>
+                          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 mt-1.5 text-center">E-Devlet</span>
                         </div>
                         <div className="flex flex-col items-center">
                           <div className="w-12 h-12 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-center justify-center text-amber-500 shadow-inner">
                             <Home className="w-6 h-6" />
                           </div>
-                          <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 mt-1.5 text-center">Kapıya Asma</span>
+                          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 mt-1.5 text-center">Kapıya Asma</span>
                         </div>
                         <div className="flex flex-col items-center">
                           <div className="w-12 h-12 bg-amber-500/10 border border-amber-500/30 rounded-2xl flex items-center justify-center text-amber-500 shadow-inner">
                             <Landmark className="w-6 h-6" />
                           </div>
-                          <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 mt-1.5 text-center">Muhtar İlanı</span>
+                          <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 mt-1.5 text-center">Muhtar İlanı</span>
                         </div>
                       </div>
                       <div className="mt-4 px-3 py-1 bg-amber-500/15 text-amber-800 dark:text-amber-305 rounded-lg text-[11px] font-bold text-center">
@@ -454,14 +454,14 @@ export default function KentselDonusumClient() {
                       <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest mb-3">
                         Karar Alma Eşiği Değişimi
                       </div>
-                      <div className="flex items-center justify-between w-full max-w-[260px] gap-4">
-                        <div className="flex-1 p-3 bg-red-500/5 rounded-xl border border-red-500/10 text-center">
+                      <div className="flex items-center justify-between w-full max-w-[290px] gap-2 sm:gap-4">
+                        <div className="flex-1 px-1.5 py-3 sm:px-3 bg-red-500/5 rounded-xl border border-red-500/10 text-center">
                           <div className="text-xs text-red-500 font-bold line-through">ESKİ YASA</div>
                           <div className="text-xl font-extrabold text-red-650 mt-1">2/3</div>
-                          <div className="text-[9px] text-slate-400 dark:text-slate-500 font-semibold">%66.6 Çoğunluk</div>
+                          <div className="whitespace-nowrap text-[11px] tracking-tight sm:tracking-normal text-slate-500 dark:text-slate-400 font-semibold">%66.6 Çoğunluk</div>
                         </div>
                         <div className="flex-none text-slate-400 font-bold text-xl">→</div>
-                        <div className="flex-1 p-3 bg-emerald-500/10 rounded-xl border border-emerald-500/20 text-center relative overflow-hidden">
+                        <div className="flex-1 px-1.5 py-3 sm:px-3 bg-emerald-500/10 rounded-xl border border-emerald-500/20 text-center relative overflow-hidden">
                           <motion.div
                             animate={{ opacity: [0.1, 0.3, 0.1] }}
                             transition={{ repeat: Infinity, duration: 2 }}
@@ -469,7 +469,7 @@ export default function KentselDonusumClient() {
                           />
                           <div className="text-xs text-emerald-500 font-bold">YENİ YASA</div>
                           <div className="text-xl font-extrabold text-emerald-505 mt-1">%50+1</div>
-                          <div className="text-[9px] text-emerald-600 dark:text-emerald-400 font-bold">Salt Çoğunluk</div>
+                          <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold">Salt Çoğunluk</div>
                         </div>
                       </div>
                     </div>
@@ -490,7 +490,7 @@ export default function KentselDonusumClient() {
                       <span className="text-xs font-bold text-slate-900 dark:text-slate-100 text-center px-4">
                         Açık Artırma ile Pay Satışı
                       </span>
-                      <p className="text-[10px] text-slate-500 dark:text-slate-400 text-center mt-2 px-6">
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 text-center mt-2 px-6">
                         Anlaşmayan ortakların hisseleri, rayiç bedelle öncelikle diğer kat maliklerine ihale edilir.
                       </p>
                     </div>

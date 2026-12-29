@@ -168,7 +168,7 @@ export default function Header() {
                                 <Phone className="h-4 w-4" />
                             </span>
                             <span className="leading-tight">
-                                <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
+                                <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
                                     Hemen Arayın
                                 </span>
                                 <span className="block text-sm font-semibold text-primary-900 dark:text-white">

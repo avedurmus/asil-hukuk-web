@@ -7,9 +7,11 @@ interface ServiceCardProps {
     description: string;
     icon: LucideIcon;
     id: string;
+    /** Kartın üstünde bir h2 yoksa "h2" verilir; başlık sırası atlanmaz. */
+    headingAs?: "h2" | "h3";
 }
 
-export default function ServiceCard({ title, description, icon: Icon, id }: ServiceCardProps) {
+export default function ServiceCard({ title, description, icon: Icon, id, headingAs: Heading = "h3" }: ServiceCardProps) {
     return (
         <Link prefetch={false}
             href={`/calisma-alanlarimiz/${id}`}
@@ -32,7 +34,7 @@ export default function ServiceCard({ title, description, icon: Icon, id }: Serv
                 <span className="relative -mt-6 mb-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-900 ring-1 ring-gold-500/30 transition-colors duration-300 group-hover:bg-gold-500 dark:bg-slate-950 dark:group-hover:bg-gold-500">
                     <Icon className="h-5 w-5 text-gold-300 transition-colors duration-300 group-hover:text-primary-950 dark:text-gold-400 dark:group-hover:text-slate-950" strokeWidth={1.5} />
                 </span>
-                <h3 className="font-serif text-xl font-medium leading-snug text-slate-900 dark:text-slate-100">{title}</h3>
+                <Heading className="font-serif text-xl font-medium leading-snug text-slate-900 dark:text-slate-100">{title}</Heading>
 
                 <p className="mt-3 flex-grow leading-relaxed text-slate-600 dark:text-slate-400">{description}</p>
 

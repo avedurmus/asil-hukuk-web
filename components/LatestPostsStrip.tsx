@@ -51,7 +51,7 @@ export default function LatestPostsStrip({ posts }: { posts: PostSummary[] }) {
                                 <span className="flex flex-grow flex-col p-4">
                                     <span className="flex items-center gap-2 text-xs">
                                         {post.dateISO === newestDate && (
-                                            <span className="rounded-full bg-gold-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white dark:text-slate-950">
+                                            <span className="rounded-full bg-gold-500 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary-950 dark:text-slate-950">
                                                 Yeni
                                             </span>
                                         )}

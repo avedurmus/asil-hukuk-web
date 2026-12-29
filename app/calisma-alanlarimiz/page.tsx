@@ -54,6 +54,7 @@ export default function ServicesPage() {
                                     title={service.title}
                                     description={service.shortDescription}
                                     icon={service.icon}
+                                    headingAs="h2"
                                 />
                             </Reveal>
                         ))}

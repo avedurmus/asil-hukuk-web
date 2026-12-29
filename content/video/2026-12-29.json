@@ -1,0 +1,130 @@
+{
+    "dateISO": "2026-12-29",
+    "articleId": "icradan-ev-aldim-parayi-yatiramazsam-ne-olur-teminat-yuzde-5-ceza-yeni-e-satis-kurallari",
+    "title": "İcradan Ev Aldım, Parayı Yatıramazsam Ne Olur? | İİK m. 114 ve 115",
+    "intro": "İcra ihalesinde en yüksek teklifi verdiniz ama parayı denkleştiremediniz. Teminatınız ne olur, ceza var mı?\n\nBu videoda yedi günlük ödeme süresini, teminatın kaybını, yeni yüzde beşlik idari para cezasını ve miras kalan taşınmazlarda mirasçılara tanınan ilk artırma hakkını Yargıtay kararlarıyla anlatıyorum.",
+    "mevzuat": "2004 sayılı İcra ve İflas Kanunu m. 114, 115 ve 134; Elektronik Ortamda Yapılacak Satışların Usulü Hakkında Yönetmelik m. 11/A ve 15",
+    "tags": [
+        "icra ihalesi",
+        "e-satış",
+        "ihale bedeli",
+        "teminat",
+        "idari para cezası",
+        "icra hukuku"
+    ],
+    "cover": {
+        "title": "İcradan aldınız, ödeyemiyor musunuz?",
+        "tag": "İcra hukuku",
+        "line1": "Teminat yanar, yüzde 5 ceza",
+        "line2": "İcra ve İflas Kanunu m. 114"
+    },
+    "scenes": [
+        {
+            "type": "simge",
+            "tag": "Soru",
+            "chapter": "Soru: Parayı yatıramazsam?",
+            "text": "İcradan bir ev için en yüksek teklifi verdiniz. İhale size kaldı. Ama parayı denkleştiremediniz. Şimdi ne olacak?",
+            "items": [
+                { "title": "İcradan ev", "icon": "house", "cue": "İcradan bir ev" },
+                { "title": "İhale size kaldı", "icon": "gavel", "cue": "İhale size" },
+                { "title": "Para yok", "icon": "wallet", "cue": "denkleştiremediniz" }
+            ]
+        },
+        {
+            "type": "tanitim",
+            "text": "Merhaba, ben Avukat Emre Durmuş. Bugün yayımlanan yönetmelik değişikliğiyle icra ihalelerinde yeni bir ceza uygulanmaya başladı. Bu videoda, bedeli yatırmayan alıcının başına neler geleceğini anlatacağım."
+        },
+        {
+            "type": "akis",
+            "tag": "Kısa cevap",
+            "chapter": "Kısa cevap: yedi gün, sonra kayıp",
+            "heading": "Artırma bitti, süre başladı",
+            "source": "İcra ve İflas Kanunu m. 115/2 ve 115/4",
+            "text": "Kısa cevap şu: Artırma bittiğinde mal size ihale edilmiş olur, mülkiyet size geçer. Artırma sonuç tutanağı portalda ilan edilir. Bu ilandan itibaren yedi gün içinde bedelin tamamını yatırmanız gerekir.",
+            "items": [
+                { "title": "Mal size ihale edilir", "icon": "gavel", "cue": "mal size ihale" },
+                { "title": "Tutanak portalda", "icon": "file-text", "cue": "Artırma sonuç tutanağı" },
+                { "title": "Yedi gün", "icon": "hourglass", "cue": "yedi gün" }
+            ]
+        },
+        {
+            "type": "karsilastirma",
+            "tag": "Yaptırım",
+            "chapter": "Teminat ve yüzde beş ceza",
+            "heading": "Bedeli yatırmazsanız",
+            "source": "İcra ve İflas Kanunu m. 114 ve 115/3; 7589 sayılı Kanun",
+            "text": "Yatırmazsanız iki sonuç doğar. Birincisi, yatırdığınız teminat geri verilmez. Bu, malın değerinin yüzde onudur ve hak sahiplerine ödenir. İkincisi yeni. Teklif ettiğiniz bedelin yüzde beşi oranında idari para cezası verilir.",
+            "items": [
+                { "title": "Teminat iade edilmez", "note": "Değerin yüzde onu", "cue": "teminat geri verilmez" },
+                { "title": "Yüzde beş idari para cezası", "note": "Teklif edilen bedel üzerinden", "cue": "İkincisi yeni" }
+            ]
+        },
+        {
+            "type": "vurgu",
+            "tag": "Örnek",
+            "chapter": "Örnek hesap",
+            "heading": "İki milyonluk daire, üç milyon teklif",
+            "source": "İcra ve İflas Kanunu m. 114",
+            "text": "Bir örnek verelim. Değeri iki milyon lira olan bir daireye, iki yüz bin lira teminat yatırıp üç milyon lira teklif verdiniz. Ödemezseniz teminat gider, üstüne yüz elli bin lira ceza gelir. Toplam kayıp, üç yüz elli bin lira.",
+            "items": [
+                { "title": "350.000 TL", "note": "Teminat ve ceza toplamı", "cue": "Ödemezseniz" }
+            ]
+        },
+        {
+            "type": "liste",
+            "tag": "Yargıtay",
+            "chapter": "Yanlışlıkla fazla teklif",
+            "heading": "Yanlışlıkla fazla teklif verdim",
+            "source": "Yargıtay 12. Hukuk Dairesi, 2024/3484 E., 2024/5971 K. ve 2024/4512 E., 2024/6931 K.",
+            "text": "Peki yanlışlıkla bir sıfır fazla yazdıysanız? Yargıtay on ikinci Hukuk Dairesi, iki bin yirmi dört tarihli kararlarında, bu durumda da teminatın iade edilemeyeceğini kabul etti. Bedel yatırılmayınca ihale iptal edilir ve ihalenin feshi talebi konusuz kalır.",
+            "items": [
+                { "title": "Teminat iade edilmez", "cue": "teminatın iade edilemeyeceğini" },
+                { "title": "İhale iptal edilir", "cue": "ihale iptal" },
+                { "title": "Fesih talebi konusuz kalır", "cue": "konusuz kalır" }
+            ]
+        },
+        {
+            "type": "simge",
+            "tag": "İtiraz",
+            "chapter": "Cezaya itiraz: on beş gün",
+            "heading": "Cezaya itiraz",
+            "source": "Elektronik Satış Yönetmeliği m. 11/A",
+            "text": "Ceza tutanağı size tebliğ edilir. Yönetmeliğe göre, tebliğden itibaren on beş gün içinde sulh ceza hâkimliğine başvurabilirsiniz. Süre geçerse ceza kesinleşir ve tahsil edilir.",
+            "items": [
+                { "title": "Tebliğ", "icon": "file-text", "cue": "tebliğ edilir" },
+                { "title": "On beş gün", "icon": "calendar-clock", "cue": "on beş gün" },
+                { "title": "Sulh ceza hâkimliği", "icon": "scale", "cue": "sulh ceza" }
+            ]
+        },
+        {
+            "type": "liste",
+            "tag": "Miras",
+            "chapter": "Mirasçılara ilk artırma",
+            "heading": "Miras kalan taşınmazda yeni kural",
+            "source": "İcra ve İflas Kanunu m. 114/2",
+            "text": "Bir yenilik daha var. Tüm malikler taşınmazı mirasla edinmişse ve başka malik yoksa, ortaklığın giderilmesi satışında birinci artırma yalnızca mirasçılar arasında yapılır. Bu artırmada değerin tamamı teklif edilmelidir. Bu usul bir defaya mahsustur.",
+            "items": [
+                { "title": "Yalnızca mirasçılar", "cue": "yalnızca mirasçılar" },
+                { "title": "Değerin tamamı", "cue": "değerin tamamı" },
+                { "title": "Bir defaya mahsus", "cue": "bir defaya" }
+            ]
+        },
+        {
+            "type": "ozet",
+            "tag": "Özet",
+            "chapter": "Özet: ne yapmalı?",
+            "heading": "Aklınızda kalsın",
+            "text": "Özetleyelim. Teklif vermeden önce paranın nereden geleceğini netleştirin. Ekrandaki rakamı iki kez kontrol edin. İhalenin feshi istense bile bedeli süresinde yatırın. Ceza gelirse on beş günü kaçırmayın.",
+            "items": [
+                { "title": "Finansmanı netleştirin", "cue": "Teklif vermeden" },
+                { "title": "Rakamı kontrol edin", "cue": "Ekrandaki rakamı" },
+                { "title": "Bedeli süresinde yatırın", "cue": "İhalenin feshi" },
+                { "title": "On beş günü kaçırmayın", "cue": "Ceza gelirse" }
+            ]
+        },
+        {
+            "type": "kapanis",
+            "text": "Yazının tamamını ve kararların künyelerini, asilhukuk.net adresinde bulabilirsiniz. Bu video bilgilendirme amaçlıdır. Her dosya, kendi koşullarına göre ayrıca değerlendirilir. İzlediğiniz için teşekkür ederim."
+        }
+    ]
+}

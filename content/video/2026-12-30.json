@@ -1,0 +1,119 @@
+{
+    "dateISO": "2026-12-30",
+    "articleId": "yilbasinda-calisirsam-kac-yevmiye-alirim-genel-tatil-ucreti-ve-ispati-is-kanunu-47",
+    "title": "Yılbaşında Çalışırsam Kaç Yevmiye Alırım? | İş Kanunu m. 47",
+    "intro": "Yılbaşında işe gideceksiniz. O günün karşılığı ne kadar, çalışmak zorunda mısınız, ödenmezse nasıl ispatlarsınız?\n\nBu videoda genel tatil ücretini, aylık ücretlide hesabı ve Yargıtay'ın ispat konusundaki ilkelerini anlatıyorum.",
+    "mevzuat": "4857 sayılı İş Kanunu m. 32, 44, 47 ve 49; 2429 sayılı Kanun m. 2; 7036 sayılı İş Mahkemeleri Kanunu m. 3",
+    "tags": ["genel tatil ücreti", "yılbaşı", "resmi tatil mesaisi", "çift yevmiye", "iş hukuku"],
+    "cover": {
+        "title": "Yılbaşında çalışana kaç yevmiye?",
+        "tag": "İş hukuku",
+        "line1": "Ücrete ek bir günlük ücret",
+        "line2": "İş Kanunu m. 47"
+    },
+    "scenes": [
+        {
+            "type": "simge",
+            "tag": "Soru",
+            "chapter": "Soru: Yılbaşında çalışırsam?",
+            "text": "Yılbaşı gecesi herkes tatile hazırlanırken, siz ertesi sabah markette, hastanede ya da güvenlik kulübesinde olacaksınız. Peki o günün karşılığını doğru alacak mısınız?",
+            "items": [
+                { "title": "Market", "icon": "store", "cue": "markette" },
+                { "title": "Hastane", "icon": "briefcase-medical", "cue": "hastanede" },
+                { "title": "Ücret", "icon": "banknote", "cue": "karşılığını" }
+            ]
+        },
+        {
+            "type": "tanitim",
+            "text": "Merhaba, ben Avukat Emre Durmuş. Bir Ocak, Cuma günü yılbaşı tatili. Bu videoda, yılbaşında çalışan işçinin ücret hakkını ve bu ücret ödenmezse ispatın nasıl yapıldığını anlatacağım."
+        },
+        {
+            "type": "karsilastirma",
+            "tag": "Kısa cevap",
+            "chapter": "Kısa cevap: bir günlük ücret daha",
+            "heading": "Çalışmazsanız, çalışırsanız",
+            "source": "İş Kanunu m. 47",
+            "text": "Kısa cevap şu: Bir Ocak, kanunen genel tatildir. O gün çalışmazsanız, ücretiniz tam olarak ödenir, kesinti yapılamaz. Çalışırsanız, bu ücrete ek olarak bir günlük ücret daha ödenir.",
+            "items": [
+                { "title": "Çalışmazsanız", "note": "O günün ücreti tam ödenir", "cue": "çalışmazsanız" },
+                { "title": "Çalışırsanız", "note": "Ayrıca bir günlük ücret", "cue": "Çalışırsanız" }
+            ]
+        },
+        {
+            "type": "vurgu",
+            "tag": "Aylık ücret",
+            "chapter": "Aylık ücretlide hesap",
+            "heading": "Maaşınıza eklenir",
+            "source": "İş Kanunu m. 49",
+            "text": "Aylık maaşla çalışıyorsanız, maaşınız tatil gününü zaten kapsar. Yılbaşında çalışırsanız, ocak maaşınıza bir yevmiye eklenmelidir. Otuz bir Aralık ise kanunda tatil olarak sayılmaz.",
+            "items": [
+                { "title": "+1 yevmiye", "note": "Olağan maaşa ek olarak", "cue": "bir yevmiye" }
+            ]
+        },
+        {
+            "type": "liste",
+            "tag": "Onay",
+            "chapter": "Çalışmak zorunda mıyım?",
+            "heading": "Yılbaşında çalışma kararı",
+            "source": "İş Kanunu m. 44",
+            "text": "Peki çalışmak zorunda mısınız? Bu, iş sözleşmenize ya da toplu iş sözleşmesine bakılarak belirlenir. Sözleşmede bu konuda hüküm yoksa, genel tatilde çalışmanız için sizin onayınız gerekir.",
+            "items": [
+                { "title": "Sözleşmeye bakılır", "note": "İş veya toplu iş sözleşmesi", "cue": "iş sözleşmenize" },
+                { "title": "Hüküm yoksa onayınız gerekir", "cue": "Sözleşmede bu konuda" }
+            ]
+        },
+        {
+            "type": "akis",
+            "tag": "İspat",
+            "chapter": "Ödenmezse nasıl ispatlanır?",
+            "heading": "Delilin gücü",
+            "source": "Yargıtay 9. Hukuk Dairesi, 2025/6859 E., 2025/8075 K. ve 2026/1482 E., 2026/3938 K.",
+            "text": "Ücret ödenmezse, o gün çalıştığınızı siz ispatlarsınız. İmzaladığınız ve itiraz etmediğiniz bordroda görünenden fazlasını ancak yazılı belgeyle ispatlayabilirsiniz. Yargıtay, iki bin yirmi altı tarihli bir kararında, işçinin imzasını taşıyan işyeri kayıtları varken, işverene karşı davası olan tanıkların beyanıyla hesap yapılamayacağını belirtti.",
+            "items": [
+                { "title": "İmzalı bordro", "icon": "receipt-text", "cue": "İmzaladığınız" },
+                { "title": "Yazılı belge", "icon": "file-text", "cue": "yazılı belgeyle" },
+                { "title": "İmzalı kayıt", "icon": "file-pen-line", "cue": "işyeri kayıtları" }
+            ]
+        },
+        {
+            "type": "liste",
+            "tag": "Yargıtay",
+            "chapter": "Tanıkla ispat ve indirim",
+            "heading": "Tanıkla ispatlanırsa",
+            "source": "Yargıtay 9. Hukuk Dairesi, 2025/6427 E., 2025/7746 K. ve 2023/17302 E., 2024/351 K.",
+            "text": "Yazılı kayıt yoksa tanık dinlenir. Ancak tanığın sizinle aynı dönemde çalışmış olması gerekir. Yargıtay, iki bin yirmi beş tarihli kararında, alacak yalnızca tanıkla ispatlanırsa hesaplanan tutardan uygun oranda indirim yapılacağını hatırlattı. Yazılı kayda dayanan hesapta ise indirim yapılmaz.",
+            "items": [
+                { "title": "Aynı dönemde çalışmış tanık", "cue": "aynı dönemde" },
+                { "title": "Tanıkla ispatta indirim", "cue": "uygun oranda indirim" },
+                { "title": "Yazılı kayıtta indirim yok", "cue": "Yazılı kayda" }
+            ]
+        },
+        {
+            "type": "vurgu",
+            "tag": "Süre",
+            "chapter": "Zamanaşımı ve arabuluculuk",
+            "heading": "Beş yıl",
+            "source": "İş Kanunu m. 32; İş Mahkemeleri Kanunu m. 3",
+            "text": "Ödenmeyen genel tatil ücreti için zamanaşımı süresi beş yıldır. Dava açmadan önce arabulucuya başvurmanız zorunludur.",
+            "items": [
+                { "title": "Beş yıl", "note": "Önce arabulucuya başvuru", "cue": "beş yıldır" }
+            ]
+        },
+        {
+            "type": "ozet",
+            "tag": "Özet",
+            "chapter": "Özet: ne yapmalı?",
+            "heading": "Aklınızda kalsın",
+            "text": "Özetleyelim. Ocak bordronuzu imzalamadan önce genel tatil ödemesini kontrol edin. Eksikse bordroya yazılı çekince koyun. Vardiya çizelgesi, mesaj ve giriş çıkış kayıtlarınızı saklayın.",
+            "items": [
+                { "title": "Bordroyu kontrol edin", "cue": "Ocak bordronuzu" },
+                { "title": "Yazılı çekince koyun", "cue": "Eksikse" },
+                { "title": "Kayıtları saklayın", "cue": "Vardiya çizelgesi" }
+            ]
+        },
+        {
+            "type": "kapanis",
+            "text": "Yazının tamamını ve kararların künyelerini, asilhukuk.net adresinde bulabilirsiniz. Bu video bilgilendirme amaçlıdır. Her dosya, kendi koşullarına göre ayrıca değerlendirilir. İzlediğiniz için teşekkür ederim."
+        }
+    ]
+}

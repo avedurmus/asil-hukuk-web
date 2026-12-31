@@ -1,0 +1,119 @@
+{
+    "dateISO": "2026-12-31",
+    "articleId": "kirayi-elden-odedim-ev-sahibi-almadim-diyor-kira-odemesi-nasil-ispatlanir-tanik-ve-makbuz",
+    "title": "Kirayı Elden Ödedim, Ev Sahibi Almadım Diyor: Nasıl İspatlarım? | HMK 200",
+    "intro": "Kirayı her ay elden verdiniz, ev sahibi şimdi almadığını söyleyip icra takibi başlattı. Tanığınız yeter mi, havale sayılır mı?\n\nBu videoda kira ödemesinin nasıl ispatlandığını, Yargıtay kararlarıyla anlatıyorum.",
+    "mevzuat": "6100 sayılı Hukuk Muhakemeleri Kanunu m. 200, 201, 202 ve 203; 6098 sayılı Türk Borçlar Kanunu m. 102, 103 ve 104",
+    "tags": ["kira ödemesi", "elden kira", "senetle ispat", "makbuz", "kiracı hakları"],
+    "cover": {
+        "title": "Kirayı elden ödediniz, ev sahibi almadım diyor",
+        "tag": "Kira hukuku",
+        "line1": "Ödemeyi ispat kiracıya düşer",
+        "line2": "HMK m. 200 ve 201"
+    },
+    "scenes": [
+        {
+            "type": "simge",
+            "tag": "Soru",
+            "chapter": "Soru: Ödediğimi nasıl ispatlarım?",
+            "text": "Kirayı her ay elden verdiniz. Bir gün ev sahibi, hiç kira almadım diyor ve hakkınızda icra takibi başlatıyor. Ödediğinizi nasıl ispatlarsınız?",
+            "items": [
+                { "title": "Elden ödeme", "icon": "banknote", "cue": "elden verdiniz" },
+                { "title": "İcra takibi", "icon": "gavel", "cue": "icra takibi" }
+            ]
+        },
+        {
+            "type": "tanitim",
+            "text": "Merhaba, ben Avukat Emre Durmuş. Ocak, kira sözleşmelerinin yenilendiği ay. Bu videoda, kira ödemesinin nasıl ispatlandığını ve Yargıtay'ın bu konudaki kararlarını anlatacağım."
+        },
+        {
+            "type": "karsilastirma",
+            "tag": "Kısa cevap",
+            "chapter": "Kısa cevap: ispat kiracıda",
+            "heading": "Kim neyi ispatlar?",
+            "source": "Hukuk Muhakemeleri Kanunu m. 190 ve 200",
+            "text": "Kısa cevap şu: Kira sözleşmesini ve kiranın miktarını ev sahibi ispatlar. Kiranın ödendiğini ise siz ispatlarsınız. Yıllık kira, kanundaki senetle ispat sınırını aşıyorsa, bunu yazılı delille yapmanız gerekir.",
+            "items": [
+                { "title": "Ev sahibi", "note": "Sözleşme ve kira miktarı", "cue": "ev sahibi ispatlar" },
+                { "title": "Kiracı", "note": "Kiranın ödendiği", "cue": "siz ispatlarsınız" }
+            ]
+        },
+        {
+            "type": "vurgu",
+            "tag": "Tanık",
+            "chapter": "Tanık yeterli mi?",
+            "heading": "Tanık yeterli mi?",
+            "source": "Yargıtay 3. Hukuk Dairesi, 2025/4147 E., 2025/5013 K.",
+            "text": "Peki tanık yeter mi? Yazılı kira sözleşmeniz varsa, ödemeyi tanıkla ispatlayamazsınız. Yargıtay, iki bin yirmi beş tarihli bir kararında, tanığa dayanarak kiranın ödendiğini kabul eden mahkeme kararını bozdu.",
+            "items": [
+                { "title": "Tanık yetmez", "note": "Yazılı sözleşme varsa", "cue": "tanıkla ispatlayamazsınız" }
+            ]
+        },
+        {
+            "type": "liste",
+            "tag": "İstisnalar",
+            "chapter": "Tanığın dinlendiği haller",
+            "heading": "Tanık dinlenebilecek haller",
+            "source": "Hukuk Muhakemeleri Kanunu m. 200, 202 ve 203",
+            "text": "Bazı hallerde tanık dinlenebilir. Ev sahibi, hâkim önünde buna açıkça izin verirse. Ev sahibinden gelen, ödemeyi gösteren bir mesaj ya da belge varsa. Ev sahibiniz kardeşiniz, eşiniz ya da yakın akrabanızsa.",
+            "items": [
+                { "title": "Ev sahibinin açık izni", "cue": "açıkça izin" },
+                { "title": "Ev sahibinden gelen mesaj", "note": "Delil başlangıcı", "cue": "Ev sahibinden gelen" },
+                { "title": "Yakın akraba", "cue": "kardeşiniz" }
+            ]
+        },
+        {
+            "type": "akis",
+            "tag": "Havale",
+            "chapter": "Havale ve dekont",
+            "heading": "Bankadan ödeme",
+            "source": "Yargıtay 3. Hukuk Dairesi, 2023/4470 E., 2024/2899 K.; Türk Borçlar Kanunu m. 102",
+            "text": "Kirayı bankadan gönderdiyseniz durum çok daha güçlüdür. Yargıtay, dekontta açıklama olmasa bile havalenin borç ödemesi sayılacağını belirtti. Yine de açıklamaya, hangi ayın kirası olduğunu yazmanız tartışmayı önler.",
+            "items": [
+                { "title": "Banka havalesi", "icon": "landmark", "cue": "bankadan" },
+                { "title": "Dekont", "icon": "receipt", "cue": "dekontta" },
+                { "title": "Ay bilgisi", "icon": "calendar", "cue": "hangi ayın" }
+            ]
+        },
+        {
+            "type": "vurgu",
+            "tag": "Makbuz",
+            "chapter": "Son makbuzun gücü",
+            "heading": "Makbuzun gücü",
+            "source": "Türk Borçlar Kanunu m. 103 ve 104",
+            "text": "Elden ödüyorsanız makbuz isteyin, bu kanuni hakkınızdır. Ev sahibi son ayın kirası için çekince koymadan makbuz verdiyse, önceki ayların da ödendiği kabul edilir.",
+            "items": [
+                { "title": "Son makbuz", "note": "Önceki aylar da ödenmiş sayılır", "cue": "çekince koymadan" }
+            ]
+        },
+        {
+            "type": "liste",
+            "tag": "Fazla ödeme",
+            "chapter": "Fazla kira ödediysem",
+            "heading": "Fazla ödenen kira",
+            "source": "Yargıtay 3. Hukuk Dairesi, 2026/3039 E., 2026/2767 K.",
+            "text": "Baskı altında kanuni sınırın üzerinde kira ödediyseniz ne olur? Yargıtay, iki bin yirmi altı tarihli kararında, fazla ödenen kiranın genel hükümlere göre açılacak bir alacak davasıyla istenebileceğini belirtti. Burada da ne ödediğinizi göstermeniz gerekir.",
+            "items": [
+                { "title": "Alacak davası", "note": "Genel hükümlere göre", "cue": "alacak davasıyla" },
+                { "title": "Ödemeyi gösterin", "cue": "ne ödediğinizi" }
+            ]
+        },
+        {
+            "type": "ozet",
+            "tag": "Özet",
+            "chapter": "Özet: ne yapmalı?",
+            "heading": "Aklınızda kalsın",
+            "text": "Özetleyelim. Kirayı ev sahibinin kendi hesabına yatırın. Açıklamaya ayı yazın. Elden ödüyorsanız her seferinde makbuz alın. Başkasına ödeyecekseniz, ev sahibinin bunu istediğini yazılı olarak saklayın.",
+            "items": [
+                { "title": "Ev sahibinin hesabına yatırın", "cue": "kendi hesabına" },
+                { "title": "Açıklamaya ayı yazın", "cue": "Açıklamaya" },
+                { "title": "Makbuz alın", "cue": "makbuz alın" },
+                { "title": "Talimatı yazılı saklayın", "cue": "Başkasına" }
+            ]
+        },
+        {
+            "type": "kapanis",
+            "text": "Yazının tamamını ve kararların künyelerini, asilhukuk.net adresinde bulabilirsiniz. Bu video bilgilendirme amaçlıdır. Her dosya, kendi koşullarına göre ayrıca değerlendirilir. İzlediğiniz için teşekkür ederim."
+        }
+    ]
+}

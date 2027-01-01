@@ -47,7 +47,7 @@ const STEPS = [
           desc: "Maliklerin kendi arasında anlaşamaması halinde Kentsel Dönüşüm Başkanlığı veya yetkilendirdiği idareler de malikleri doğrudan toplantıya çağırabilir."
         }
       ],
-      legalWarning: "Toplantı çağrısında yapılacak tek bir usul hatası (örn: bir malike çağrının ulaşmaması, gündemin açık yazılmaması), aylar sonra alınacak tüm kararların mahkemelerce IPTAL EDİLMESİNE yol açar. Hak kaybı yaşamamak için çağrı evraklarını avukat kontrolünde hazırlamalısınız."
+      legalWarning: "Toplantı çağrısında yapılacak tek bir usul hatası (örn: bir malike çağrının ulaşmaması, gündemin açık yazılmaması), sonradan alınan kararların dava konusu edilmesine yol açabilir. Çağrının kime, ne zaman ve hangi gündemle yapıldığını belgeleyin."
     }
   },
   {
@@ -73,7 +73,7 @@ const STEPS = [
           desc: "İlgili mahalle muhtarlığında belge 15 gün süreyle askıya çıkarılır ve ilan edilir."
         }
       ],
-      legalWarning: "15 günlük askı süresinin son günü tebligat yapılmış sayılır ve yasal süreler işlemeye başlar. Bu süre kaçırılırsa kararlara itiraz hakkınızı kaybedersiniz. Süre takibi için profesyonel hukuki destek elzemdir."
+      legalWarning: "15 günlük askı süresinin son günü tebligat yapılmış sayılır ve yasal süreler işlemeye başlar. Bu süre kaçırılırsa kararlara itiraz hakkınızı kaybedersiniz. İlan tarihini ve son günü not edin."
     }
   },
   {
@@ -88,7 +88,7 @@ const STEPS = [
       details: [
         {
           label: "%50 + 1 (Salt Çoğunluk)",
-          desc: "Arsa payı oranına bakılmaksızın, maliklerin salt çoğunluğu ile kentsel dönüşüm, müteahhit seçimi ve sözleşme şartları karara bağlanabilir."
+          desc: "Çoğunluk kişi sayısına göre değil, arsa payına göre hesaplanır: hisseleri oranında paydaşların salt çoğunluğu (payların yarısından fazlası) yeniden yapım, pay satışı ve kat karşılığı sözleşme konusunda karar alabilir (6306 sayılı Kanun m. 6)."
         },
         {
           label: "Bina Ortak Karar Protokolü",
@@ -99,7 +99,7 @@ const STEPS = [
           desc: "İnşaat yapım sözleşmesi, paylaşım modeli (kat karşılığı veya hasılat paylaşımı) ve teknik şartname bu toplantıda oylanır."
         }
       ],
-      legalWarning: "Müteahhitle imzalanacak Kat Karşılığı İnşaat Sözleşmesi (KKİS), kentsel dönüşümün anayasasıdır. Teminat mektubu, gecikme cezaları ve teknik şartname gibi kritik maddeler avukatınız tarafından hazırlanmalıdır; aksi takdirde inşaatın yarım kalması durumunda mülkünüzü tamamen kaybedebilirsiniz."
+      legalWarning: "Müteahhitle imzalanacak Kat Karşılığı İnşaat Sözleşmesi (KKİS), tarafların bütün hak ve borçlarını belirler. Teminat mektubu, gecikme cezaları ve teknik şartname gibi kritik maddeler imzadan önce hukuken incelenmelidir; aksi hâlde inşaatın yarım kalması durumunda ciddi kayıplar doğabilir."
     }
   },
   {
@@ -121,8 +121,8 @@ const STEPS = [
           desc: "Açık artırmada satışa çıkarılan payları öncelikle kararı kabul eden diğer kat malikleri (komşular) satın alabilir."
         },
         {
-          label: "Hazine ve TOKİ Devreye Girişi",
-          desc: "Malikler payları satın almazsa, Bakanlık, TOKİ veya Hazine bu payları rayiç bedel üzerinden satın alarak dönüşüm sürecine dahil edebilir."
+          label: "Paydaş Almazsa Üçüncü Kişiye Satış",
+          desc: "Riskli yapılarda paylar, anlaşan paydaşlara ya da yapılan anlaşmaya uymayı kabul eden üçüncü kişilere satılıncaya kadar satış tekrarlanır. Riskli alan ve rezerv yapı alanlarında ise payları Başkanlık, İdare veya TOKİ rayiç bedelle satın alır."
         }
       ],
       legalWarning: "Açık artırma ve pay satışı süreci en fazla davanın açıldığı ve usulsüzlük iddialarının yapıldığı aşamadır. Satış kararının iptali davaları, kıymet takdirine itirazlar ve yürütmeyi durdurma talepleri gibi teknik süreçler avukat desteğiyle yürütülmelidir."
@@ -145,7 +145,7 @@ const WIZARD_QUESTIONS = [
     id: "majority",
     question: "Kat malikleri arasında kentsel dönüşüm ve müteahhit konusunda %50+1 (salt çoğunluk) sağlandı mı?",
     options: [
-      { text: "Evet, maliklerin yarıdan fazlası hemfikir.", value: "yes", score: 1 },
+      { text: "Evet, arsa paylarının yarısından fazlası hemfikir.", value: "yes", score: 1 },
       { text: "Hayır, henüz ortak bir karara varamadık veya çoğunluk yok.", value: "no", score: 0 },
       { text: "Anlaşmazlıklar var, çoğunluk sağlanamıyor.", value: "dispute", score: 0 }
     ]
@@ -199,7 +199,7 @@ export default function KentselDonusumClient() {
         badge: "1. Aşama: Hazırlık",
         color: "from-blue-600 to-indigo-605",
         advice: "Binanızda kentsel dönüşüm sürecinin resmi olarak başlayabilmesi için öncelikle Çevre, Şehircilik ve İklim Değişikliği Bakanlığı lisanslı kuruluşlardan 'Riskli Yapı Raporu' alınmalıdır. Tek bir malik bile bu başvuruyu yapabilir.",
-        criticalRisk: "Rapor alınmadan atılan adımlar, yapılan toplantılar ve imzalanan sözleşmeler hukuken geçersizdir. Müteahhitlerin hazırladığı sözleşmelere imza atmadan önce mutlaka rapor sürecini kesinleştirin.",
+        criticalRisk: "6306 sayılı Kanun'un salt çoğunluk ve pay satışı kuralları ancak riskli yapı, riskli alan veya rezerv yapı alanı varsa uygulanır. Müteahhitlerin hazırladığı sözleşmelere imza atmadan önce mutlaka rapor sürecini kesinleştirin.",
         actionText: "İlk Başvuru ve Raporlama Danışmanlığı Alın",
         nextStepLink: "#step-1"
       };

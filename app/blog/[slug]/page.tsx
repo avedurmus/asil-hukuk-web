@@ -7,25 +7,28 @@ import PendingArticleVideo from "@/components/PendingArticleVideo";
 import PodcastPlayer from "@/components/PodcastPlayer";
 import ShareButtons from "@/components/ShareButtons";
 import HeroBackdrop from "@/components/HeroBackdrop";
-import { getAllPosts, getPost, type BlogPost } from "@/lib/posts";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { getAllPosts, getPost, getRelatedPosts, type BlogPost } from "@/lib/posts";
+import { htmlToText, summaryText, withHeadingIds } from "@/lib/articleHtml";
+import { topicForCategory, topicPath } from "@/lib/categories";
 import { pendingVideo } from "@/lib/pendingVideo";
 import { getEpisodeForPost } from "@/lib/podcast";
 import { faqs } from "@/data/faq";
 import {
     Calendar,
     Clock,
-    ArrowLeft,
     ArrowRight,
     Share2,
     Linkedin,
     Scale,
     BookOpen,
+    List,
     ExternalLink,
 } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Image from "next/image";
-import { breadcrumbJsonLd, clipText, DEFAULT_OG_IMAGE, ORGANIZATION_ID, pageMetadata, SITE_URL } from "@/lib/seo";
+import { clipText, DEFAULT_OG_IMAGE, ORGANIZATION_ID, pageMetadata, SITE_URL } from "@/lib/seo";
 
 interface Props {
     params: Promise<{
@@ -92,23 +95,38 @@ export default async function BlogPostPage({ params }: Props) {
         notFound();
     }
 
-    // Aynı kategorideki diğer yazılar; yetmezse en yeni yazılarla tamamlanır.
-    const related = [
-        ...getAllPosts().filter((p) => p.id !== post.id && p.category === post.category),
-        ...getAllPosts().filter((p) => p.id !== post.id && p.category !== post.category),
-    ]
-        .sort((a, b) => b.dateISO.localeCompare(a.dateISO))
-        .slice(0, 3);
+    const related = getRelatedPosts(post);
+    const topic = topicForCategory(post.category);
+    const body = withHeadingIds(post.content);
+    const summary = summaryText(post.content);
 
     const episode = getEpisodeForPost(post.id);
     const awaitedVideo = pendingVideo(post);
     const relatedFaqs = faqs.filter((faq) => faq.relatedPostId === post.id).slice(0, 4);
+
+    // Dayanılan kararlar ve mevzuat; bağlantısı olanlar adresiyle birlikte verilir.
+    const citations = [
+        ...(post.decisions ?? []).map((decision) => ({
+            "@type": "CreativeWork",
+            name: [decision.court, decisionLabel(decision), decision.date].filter(Boolean).join(", "),
+            ...(decision.url ? { url: decision.url } : {}),
+        })),
+        ...(post.sources ?? []).map((source) => ({
+            "@type": source.url?.includes("mevzuat.gov.tr") ? "Legislation" : "CreativeWork",
+            name: source.label,
+            ...(source.url ? { url: source.url } : {}),
+        })),
+    ];
 
     const jsonLd = {
         "@context": "https://schema.org",
         "@type": post.kind === "ictihat" ? "ScholarlyArticle" : "BlogPosting",
         headline: post.title,
         description: post.excerpt,
+        ...(summary ? { abstract: summary } : {}),
+        articleSection: post.category,
+        wordCount: htmlToText(post.content).split(" ").length,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
         image: [coverImage(post)],
         datePublished: post.dateISO,
         dateModified: post.updatedISO ?? post.dateISO,
@@ -159,21 +177,8 @@ export default async function BlogPostPage({ params }: Props) {
                   },
               }
             : {}),
-        ...(post.decisions && post.decisions.length > 0
-            ? {
-                  citation: post.decisions.map((decision) =>
-                      [decision.court, decisionLabel(decision), decision.date]
-                          .filter(Boolean)
-                          .join(", ")
-                  ),
-              }
-            : {}),
+        ...(citations.length > 0 ? { citation: citations } : {}),
     };
-
-    const breadcrumbLd = breadcrumbJsonLd([
-        { name: "Blog", path: "/blog" },
-        { name: post.title, path: `/blog/${post.id}` },
-    ]);
 
     const shareUrl = `https://asilhukuk.net/blog/${post.id}`;
 
@@ -185,22 +190,20 @@ export default async function BlogPostPage({ params }: Props) {
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
                 />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
-                />
                 <article>
                     {/* Başlık alanı */}
                     <div className="relative isolate overflow-hidden bg-primary-950 px-4 pb-28 pt-32 text-white lg:pt-40">
                         <HeroBackdrop cover={post.cover} />
                         <div className="max-w-3xl mx-auto">
-                            <Link prefetch={false}
-                                href="/blog"
-                                className="group inline-flex items-center text-slate-300 hover:text-gold-300 mb-8 transition-colors font-medium text-sm"
-                            >
-                                <ArrowLeft className="w-4 h-4 mr-2 transition-transform duration-300 group-hover:-translate-x-1" />
-                                Bloga Dön
-                            </Link>
+                            <Breadcrumbs
+                                className="mb-8"
+                                hideCurrent
+                                items={[
+                                    { name: "Blog", path: "/blog" },
+                                    ...(topic ? [{ name: topic.name, path: topicPath(topic) }] : []),
+                                    { name: post.title, path: `/blog/${post.id}` },
+                                ]}
+                            />
 
                             <div className="flex flex-wrap items-center gap-2 mb-6">
                                 <span className="rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-300 ring-1 ring-gold-400/40">
@@ -231,7 +234,14 @@ export default async function BlogPostPage({ params }: Props) {
                                     <Clock className="w-4 h-4 mr-2 text-gold-400" />
                                     {post.readTime}
                                 </span>
-                                <span className="font-serif italic text-white">Av. Emre Durmuş</span>
+                                <Link
+                                    prefetch={false}
+                                    href="/hakkimizda"
+                                    rel="author"
+                                    className="font-serif italic text-white underline-offset-4 transition-colors hover:text-gold-300 hover:underline"
+                                >
+                                    Av. Emre Durmuş
+                                </Link>
                             </div>
                         </div>
                     </div>
@@ -262,11 +272,42 @@ export default async function BlogPostPage({ params }: Props) {
 
                             {episode && <PodcastPlayer episode={episode} />}
 
+                            {/* Uzun yazılarda başlıklara doğrudan gidilebilsin; kapalı gelir ki özet kutusu aşağı itilmesin. */}
+                            {body.headings.length >= 4 && (
+                                <details className="group mb-8 rounded-2xl border border-slate-200/80 bg-ivory-50 dark:border-slate-800 dark:bg-slate-950/50">
+                                    <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-4 text-sm font-semibold text-slate-800 dark:text-slate-200 [&::-webkit-details-marker]:hidden">
+                                        <List className="h-4 w-4 text-gold-700 dark:text-gold-400" /> Bu yazıda
+                                        <span className="ml-auto font-normal text-slate-500 dark:text-slate-400">
+                                            {body.headings.length} başlık
+                                        </span>
+                                    </summary>
+                                    <nav aria-label="Yazının başlıkları" className="px-5 pb-5">
+                                        <ol className="space-y-2 text-[15px]">
+                                            {body.headings.map((heading) => (
+                                                <li key={heading.id}>
+                                                    <a
+                                                        href={`#${heading.id}`}
+                                                        className="text-primary-800 hover:underline dark:text-gold-400"
+                                                    >
+                                                        {heading.text}
+                                                    </a>
+                                                </li>
+                                            ))}
+                                        </ol>
+                                    </nav>
+                                </details>
+                            )}
+
+                            <div
+                                className="article-body"
+                                dangerouslySetInnerHTML={{ __html: body.html }}
+                            />
+
                             {/* İncelenen kararlar */}
                             {post.decisions && post.decisions.length > 0 && (
                                 <section
                                     aria-labelledby="incelenen-kararlar"
-                                    className="mb-10 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-ivory-50 dark:bg-slate-950/50 p-6"
+                                    className="mt-12 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-ivory-50 dark:bg-slate-950/50 p-6"
                                 >
                                     <h2
                                         id="incelenen-kararlar"
@@ -309,11 +350,6 @@ export default async function BlogPostPage({ params }: Props) {
                                     </ul>
                                 </section>
                             )}
-
-                            <div
-                                className="article-body"
-                                dangerouslySetInnerHTML={{ __html: post.content }}
-                            />
 
                             {/* Kaynaklar */}
                             {post.sources && post.sources.length > 0 && (
@@ -446,7 +482,7 @@ export default async function BlogPostPage({ params }: Props) {
                                 >
                                     İlgili Yazılar
                                 </h2>
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                     {related.map((item) => (
                                         <Link prefetch={false}
                                             key={item.id}
@@ -465,6 +501,15 @@ export default async function BlogPostPage({ params }: Props) {
                                         </Link>
                                     ))}
                                 </div>
+                                {topic && (
+                                    <Link
+                                        prefetch={false}
+                                        href={topicPath(topic)}
+                                        className="mt-7 inline-flex items-center gap-2 border-b border-gold-500 pb-0.5 font-semibold text-primary-900 dark:text-slate-100"
+                                    >
+                                        Konudaki tüm yazılar: {topic.name} <ArrowRight className="h-4 w-4" />
+                                    </Link>
+                                )}
                             </section>
                         )}
                     </div>

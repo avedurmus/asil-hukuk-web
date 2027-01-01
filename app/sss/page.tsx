@@ -4,8 +4,9 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import FAQClient from "./FAQClient";
 import { faqCategories, faqs } from "@/data/faq";
+import { getPost } from "@/lib/posts";
 import { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata, SITE_URL } from "@/lib/seo";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
@@ -16,6 +17,12 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function FAQPage() {
+    const postTitles: Record<string, string> = {};
+    for (const faq of faqs) {
+        const post = faq.relatedPostId ? getPost(faq.relatedPostId) : undefined;
+        if (post) postTitles[post.id] = post.title;
+    }
+
     const structuredData = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -23,22 +30,16 @@ export default function FAQPage() {
         mainEntity: faqs.map((faq) => ({
             "@type": "Question",
             name: faq.question,
+            url: `${SITE_URL}/sss#${faq.id}`,
             acceptedAnswer: {
                 "@type": "Answer",
-                // Şema alanı düz metin bekler; paragraf ayraçlarını boşluğa indirger.
-                text: faq.answer.replace(/\n+/g, " "),
+                // Sayfadaki sırayla: önce sade cevap, sonra ayrıntı. Şema alanı düz metin bekler.
+                text: [faq.shortAnswer, faq.answer].filter(Boolean).join(" ").replace(/\n+/g, " "),
             },
         })),
     };
 
-    const breadcrumbLd = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: "https://asilhukuk.net" },
-            { "@type": "ListItem", position: 2, name: "Sıkça Sorulan Sorular", item: "https://asilhukuk.net/sss" },
-        ],
-    };
+    const breadcrumbLd = breadcrumbJsonLd([{ name: "Sıkça Sorulan Sorular", path: "/sss" }]);
 
     return (
         <div className="min-h-screen bg-ivory-100 dark:bg-slate-950 flex flex-col transition-colors duration-300">
@@ -66,7 +67,7 @@ export default function FAQPage() {
                 />
 
                 <div className="max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
-                    <FAQClient />
+                    <FAQClient postTitles={postTitles} />
 
                     <div className="mt-16 rounded-3xl border border-gold-500/30 bg-white p-8 text-center transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900 sm:p-10">
                         <span className="eyebrow justify-center">Size özel cevap</span>

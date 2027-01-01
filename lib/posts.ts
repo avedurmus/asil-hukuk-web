@@ -78,6 +78,54 @@ export function getPost(id: string): BlogPost | undefined {
     return getAllPosts().find((p) => p.id === id);
 }
 
+const STOP_WORDS = new Set(
+    "ve veya ile için bir bu ne nasıl nedir mi mı mu mü midir kaç hangi olur eder edilir alır gibi daha sonra önce kadar var yok tmk tbk ttk iik cmk tck hmk kanun kanunu yargıtay karar kararı kararları madde dava davası davasında hukuku".split(" ")
+);
+
+/** Başlık ve etiketlerdeki ayırt edici sözcükler; ekleri elemek için ilk altı harfe indirilir. */
+function terms(post: RawPost): Set<string> {
+    const words = [post.title, ...(post.tags ?? [])]
+        .join(" ")
+        .toLocaleLowerCase("tr-TR")
+        .split(/[^a-zçğıöşü0-9]+/)
+        .filter((word) => word.length > 2 && !/^\d+$/.test(word) && !STOP_WORDS.has(word));
+    return new Set(words.map((word) => word.slice(0, 6)));
+}
+
+let termIndex: { byId: Map<string, Set<string>>; weight: Map<string, number> } | null = null;
+
+function getTermIndex() {
+    if (termIndex) return termIndex;
+    const byId = new Map(getAllPosts().map((post) => [post.id, terms(post)]));
+    const count = new Map<string, number>();
+    byId.forEach((set) => set.forEach((term) => count.set(term, (count.get(term) ?? 0) + 1)));
+    // Az yazıda geçen sözcük (ör. "ecrimi") konuyu daha iyi ayırt eder, ağırlığı yüksektir.
+    const weight = new Map(Array.from(count, ([term, n]) => [term, Math.log(byId.size / n)]));
+    termIndex = { byId, weight };
+    return termIndex;
+}
+
+/**
+ * Konusu en yakın yazılar: ortak ayırt edici sözcükler, aynı kategoriye küçük bir
+ * ek puan, eşitlikte yeni olan. Ortak konusu yoksa aynı kategorinin yenileri gelir.
+ */
+export function getRelatedPosts(post: BlogPost, limit = 4): BlogPost[] {
+    const { byId, weight } = getTermIndex();
+    const own = byId.get(post.id) ?? terms(post);
+    return getAllPosts()
+        .filter((other) => other.id !== post.id)
+        .map((other) => {
+            let score = other.category === post.category ? 4 : 0;
+            byId.get(other.id)?.forEach((term) => {
+                if (own.has(term)) score += weight.get(term) ?? 0;
+            });
+            return { other, score };
+        })
+        .sort((a, b) => b.score - a.score || b.other.dateISO.localeCompare(a.other.dateISO))
+        .slice(0, limit)
+        .map(({ other }) => other);
+}
+
 /**
  * İstemci bileşenlerine gönderilecek yazı özeti: yalnızca kartta görünen ve
  * aramada kullanılan alanlar. Blog listesi her sayfa görüntülemesinde tüm

@@ -7,6 +7,13 @@ import type { PostVideo } from "@/data/blogPosts";
 export const formatVideoDuration = (sec: number) => `${Math.floor(sec / 60)} dk ${sec % 60} sn`;
 
 /**
+ * Kapağın ekranda kullanılan adresi. Günlük videoların JPEG kapakları derlemede küçük
+ * WebP kopyalara çevrilir (scripts/og-uret.mjs); kopya yalnızca derlenmiş sitede vardır.
+ */
+export const posterSrc = (poster: string) =>
+    process.env.NODE_ENV === "production" ? poster.replace(/^\/video\/(.+)\.jpg$/, "/og/video/$1.webp") : poster;
+
+/**
  * 16:9 YouTube oynatıcısı. Başlatılana kadar yalnızca sitedeki kapak görseli
  * görünür; YouTube'a istek, ziyaretçi oynat düğmesine basınca gider.
  */
@@ -50,7 +57,7 @@ export default function YouTubePlayer({
                 >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                        src={video.poster}
+                        src={posterSrc(video.poster)}
                         alt=""
                         width={1280}
                         height={720}

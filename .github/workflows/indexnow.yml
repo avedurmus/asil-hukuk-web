@@ -1,0 +1,26 @@
+# Canlı yayın tamamlanınca yeni sayfaları Bing, Yandex vb. arama motorlarına bildirir.
+name: IndexNow
+
+on:
+    deployment_status:
+    workflow_dispatch:
+        inputs:
+            tumu:
+                description: "Tüm adresleri gönder (ilk kurulumda bir kez)"
+                type: boolean
+                default: false
+
+permissions:
+    contents: read
+
+jobs:
+    bildir:
+        if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  ref: ${{ github.event.repository.default_branch }}
+                  sparse-checkout: scripts
+            - run: node scripts/indexnow.mjs ${{ inputs.tumu && '--tumu' || '' }}

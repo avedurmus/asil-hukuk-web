@@ -104,7 +104,7 @@ export const services: Service[] = [
                 },
                 {
                     heading: "Gözaltı, tutuklama ve adli kontrol",
-                    body: "Gözaltı süresi kural olarak yakalama anından itibaren yirmi dört saati geçemez. Tutuklama, ancak kuvvetli suç şüphesi ve kaçma ya da delil karartma tehlikesi gibi koşulların birlikte bulunması hâlinde başvurulabilecek son çaredir; yurt dışına çıkış yasağı veya imza yükümlülüğü gibi adli kontrol tedbirleri daha hafif alternatiflerdir. Tutuklama kararına karşı yedi gün içinde itiraz edilebilir ve tutukluluğun devamı her aşamada yeniden incelenmesi istenebilir.",
+                    body: "Gözaltı süresi kural olarak yakalama anından itibaren yirmi dört saati geçemez. Tutuklama, ancak kuvvetli suç şüphesi ve kaçma ya da delil karartma tehlikesi gibi koşulların birlikte bulunması hâlinde başvurulabilecek son çaredir; yurt dışına çıkış yasağı veya imza yükümlülüğü gibi adli kontrol tedbirleri daha hafif alternatiflerdir. Tutuklama kararına karşı, öğrenildiği günden itibaren iki hafta içinde itiraz edilebilir (CMK m. 268) ve tutukluluğun devamı her aşamada yeniden incelenmesi istenebilir.",
                 },
                 {
                     heading: "Suç mağduruysanız: şikâyet ve katılma",

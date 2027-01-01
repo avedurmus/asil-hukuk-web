@@ -115,15 +115,24 @@ export const blogPosts: BlogPost[] = [
             { label: "5271 sayılı Ceza Muhakemesi Kanunu (m. 150)", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5" },
         ],
         content: `
+            <div class="ictihat-ilke">
+                <p><strong>Özetle:</strong></p>
+                <ul>
+                    <li>Kural olarak herkes kendi davasını takip edebilir; ancak süre, delil ve usul hataları hak kaybına yol açabilir.</li>
+                    <li>İşe iade, istinaf ve tahliye taahhüdü gibi konularda süreler kısadır ve çoğu hak düşürücüdür.</li>
+                    <li>İş, kira, ticari alacak ve tüketici uyuşmazlıklarının çoğunda dava açmadan önce arabulucuya başvurmak dava şartıdır.</li>
+                    <li>Ceza muhakemesinde bazı hâllerde müdafi görevlendirilmesi zorunludur (CMK m. 150).</li>
+                </ul>
+            </div>
             <p>Hukuki bir sorunla karşılaşan pek çok kişinin ilk sorusu şudur: <strong>"Bu işi kendim halledemez miyim?"</strong> Türk hukukunda kural olarak herkes kendi davasını bizzat takip edebilir. Ancak dava açmak, süreleri doğru hesaplamak, delilleri zamanında sunmak ve usul kurallarına uymak, hukuki eğitim ve tecrübe gerektiren işlerdir. Bu yazıda, bir avukatla çalışmanın hangi durumlarda ve neden önem taşıdığını ele alıyoruz.</p>
 
             <hr class="my-6 border-gray-200" />
 
-            <h3>1. Avukatlık, Kanunla Tanımlanmış Bir Kamu Hizmetidir</h3>
+            <h2>1. Avukatlık, Kanunla Tanımlanmış Bir Kamu Hizmetidir</h2>
             <p>1136 sayılı Avukatlık Kanunu'nun 35. maddesine göre kanun işleri hakkında mütalaa vermek, hakları dava etmek ve savunmak, adli işlemleri takip etmek ve bunlara ilişkin belgeleri düzenlemek avukatlara aittir. Yargı mercileri önünde başkasını temsil yetkisi de kural olarak baroya kayıtlı avukatlara tanınmıştır.</p>
             <p>Avukat, müvekkilinin sırlarını saklamakla yükümlüdür (Av. K. m. 36). Bu yükümlülük, avukatla paylaştığınız bilgilerin güvence altında olduğu anlamına gelir; sorununuzu tüm ayrıntılarıyla anlatabilmeniz doğru hukuki değerlendirmenin ön koşuludur.</p>
 
-            <h3>2. Süreler Kaçırıldığında Hak Kaybı Geri Dönülmez Olabilir</h3>
+            <h2>2. Süreler Kaçırıldığında Hak Kaybı Geri Dönülmez Olabilir</h2>
             <p>Hukukta pek çok süre <strong>hak düşürücü</strong> niteliktedir; süre geçtikten sonra hak, haklı olsanız bile kullanılamaz. Örneğin:</p>
             <ul>
                 <li><strong>İşe iade:</strong> Fesih bildiriminin tebliğinden itibaren 1 ay içinde arabulucuya başvurulmalıdır.</li>
@@ -132,22 +141,22 @@ export const blogPosts: BlogPost[] = [
             </ul>
             <p>Bu sürelerin başlangıcı, tebligatın usulüne uygun yapılıp yapılmadığı ve tatil günlerine denk gelmesi gibi ayrıntılar sonucu doğrudan etkiler. Süre takibi, avukatlık hizmetinin en temel ve en kritik parçalarından biridir.</p>
 
-            <h3>3. Dava Açmadan Önce Zorunlu Aşamalar Var</h3>
+            <h2>3. Dava Açmadan Önce Zorunlu Aşamalar Var</h2>
             <p>Günümüzde birçok uyuşmazlıkta doğrudan dava açmak mümkün değildir. İş hukukundan kaynaklanan alacak ve işe iade talepleri, ticari alacaklar, tüketici uyuşmazlıkları ve kira ilişkisinden doğan uyuşmazlıklarda <strong>arabulucuya başvuru dava şartıdır</strong>. Bu aşama atlanırsa dava usulden reddedilir.</p>
             <p>Arabuluculuk görüşmeleri, çoğu zaman uyuşmazlığın mahkemeye gitmeden çözülebileceği en önemli fırsattır. Bu görüşmelere hangi talep ve belgelerle gidileceğinin önceden planlanması, varılacak anlaşmanın içeriğini doğrudan belirler.</p>
 
-            <h3>4. Davayı Kazandıran Çoğu Zaman Delil ve Usuldür</h3>
+            <h2>4. Davayı Kazandıran Çoğu Zaman Delil ve Usuldür</h2>
             <p>Haklı olmak ile hakkı ispat edebilmek aynı şey değildir. Hangi vakıanın hangi delille ispat edileceği, tanık dinletilip dinletilemeyeceği, bilirkişi raporuna süresinde itiraz edilip edilmediği gibi usul kuralları, davanın sonucunu esastan belirleyebilir. Dilekçeler aşamasında ileri sürülmeyen bir iddia veya gösterilmeyen bir delil, sonradan çoğu zaman dikkate alınmaz.</p>
 
-            <h3>5. Bazı Durumlarda Avukat Yardımı Zorunludur</h3>
+            <h2>5. Bazı Durumlarda Avukat Yardımı Zorunludur</h2>
             <p>Ceza muhakemesinde, şüpheli veya sanık çocuksa, kendisini savunamayacak derecede malulse ya da alt sınırı beş yıldan fazla hapis cezasını gerektiren bir suçtan soruşturma veya kovuşturma yürütülüyorsa, istemi aranmaksızın bir <strong>müdafi</strong> görevlendirilir (CMK m. 150). Ancak müdafi yardımı bu hâllerle sınırlı değildir; şüpheli, ifade verdiği ilk andan itibaren bir avukatın hukuki yardımından yararlanma hakkına sahiptir.</p>
 
-            <h3>6. Önleyici Hukuk: Sorun Çıkmadan Önce Danışmak</h3>
+            <h2>6. Önleyici Hukuk: Sorun Çıkmadan Önce Danışmak</h2>
             <p>Avukatlık yalnızca dava takibinden ibaret değildir. Kira, satış, kat karşılığı inşaat veya iş sözleşmesi imzalamadan önce yapılacak bir hukuki inceleme, ileride yıllar sürebilecek bir uyuşmazlığı baştan önleyebilir. Özellikle taşınmaz alım-satımı, şirket kuruluşu ve ortaklık ilişkileri gibi yüksek değerli işlemlerde bu inceleme, maliyetinin çok üzerinde bir güvence sağlar.</p>
 
             <hr class="my-6 border-gray-200" />
 
-            <h3>Avukatla Çalışırken Nelere Dikkat Edilmeli?</h3>
+            <h2>Avukatla Çalışırken Nelere Dikkat Edilmeli?</h2>
             <ul>
                 <li><strong>Baro kaydını kontrol edin:</strong> Avukatlık yapma yetkisi yalnızca baroya kayıtlı avukatlara aittir. Kayıt durumu, ilgili baronun veya Türkiye Barolar Birliği'nin avukat sorgulama hizmetlerinden öğrenilebilir.</li>
                 <li><strong>Ücret sözleşmesini yazılı yapın:</strong> Avukatlık ücretinin kapsamı, ödeme şekli ve masrafların kime ait olduğu yazılı bir sözleşmeyle belirlenmelidir (Av. K. m. 163). Ücret, Türkiye Barolar Birliği tarafından her yıl belirlenen Avukatlık Asgari Ücret Tarifesi'nin altında olamaz.</li>
@@ -157,7 +166,7 @@ export const blogPosts: BlogPost[] = [
             </ul>
 
             <blockquote class="bg-blue-50 border-l-4 border-blue-600 p-4 my-4 italic text-gray-700">
-                <strong>Özetle:</strong> Avukatla çalışmak, bir uyuşmazlığı kazanmanın garantisi değildir; hiçbir avukat dava sonucu için güvence veremez. Ancak sürelerin doğru takip edilmesi, zorunlu aşamaların eksiksiz tamamlanması ve iddiaların doğru delillerle ileri sürülmesi, hakkınıza ulaşma ihtimalini önemli ölçüde artırır.
+                <strong>Sonuç:</strong> Avukatla çalışmak, bir uyuşmazlığı kazanmanın garantisi değildir; hiçbir avukat dava sonucu için güvence veremez. Ancak sürelerin doğru takip edilmesi, zorunlu aşamaların eksiksiz tamamlanması ve iddiaların doğru delillerle ileri sürülmesi, hakkınıza ulaşma ihtimalini önemli ölçüde artırır.
             </blockquote>
 
             <p><em>Not: Bu yazı genel bilgilendirme amaçlıdır ve somut olaylar için hukuki danışmanlık yerine geçmez.</em></p>
@@ -211,37 +220,46 @@ export const blogPosts: BlogPost[] = [
             { label: "7464 sayılı Konutların Turizm Amaçlı Kiralanmasına ve Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun" },
         ],
         content: `
+            <div class="ictihat-ilke">
+                <p><strong>Özetle:</strong></p>
+                <ul>
+                    <li>Konut ve çatılı işyeri kiralarında artışın üst sınırı, TÜFE’nin on iki aylık ortalamalara göre değişim oranıdır (TBK m. 344). %25 tavanı 1 Temmuz 2024’te sona ermiştir.</li>
+                    <li>Kira uyuşmazlıklarında dava açmadan önce arabulucuya başvurmak zorunludur; tek istisna ilamsız icra yoluyla tahliyedir.</li>
+                    <li>Konutu yüz günden kısa süreyle turizm amaçlı kiralamak için izin belgesi gerekir.</li>
+                    <li>Tahliye taahhüdü kira ilişkisi kurulduktan sonra verilmeli; taahhüt edilen tarihten itibaren bir ay içinde takip veya dava yoluna gidilmelidir.</li>
+                </ul>
+            </div>
             <p>Kira hukuku, son on yılda taşınmaz hukukunun en hızlı değişen alanı oldu. Kira artışının ölçütü değişti, geçici bir tavan getirilip kaldırıldı, dava açmadan önce arabulucuya gitmek zorunlu hâle geldi ve kısa süreli kiralamalar izne bağlandı. Bu yazı, <strong>"Taşınmaz Hukukunda Son Gelişmeler"</strong> dizisinin ilk bölümüdür ve kiraya veren ile kiracıyı doğrudan ilgilendiren başlıca değişiklikleri özetlemektedir.</p>
 
             <p class="text-sm text-gray-500">Dizinin diğer bölümleri: <a href="/blog/tasinmaz-hukukunda-son-gelismeler-kat-mulkiyeti">Kat Mülkiyeti</a> · <a href="/blog/tasinmaz-hukukunda-son-gelismeler-tapu-ve-satis">Tapu, Satış ve Mülkiyet Edinimi</a> · <a href="/blog/tasinmaz-hukukunda-son-gelismeler-kentsel-donusum">Kentsel Dönüşüm</a></p>
 
             <hr class="my-6 border-gray-200" />
 
-            <h3>1. Kira Artışında Ölçüt: ÜFE'den TÜFE'ye</h3>
+            <h2>1. Kira Artışında Ölçüt: ÜFE'den TÜFE'ye</h2>
             <p>7161 sayılı Kanun'la Türk Borçlar Kanunu'nun 344. maddesinde yer alan "üretici fiyat endeksi" ölçütü kaldırılmış; yerine <strong>tüketici fiyat endeksindeki on iki aylık ortalamalara göre değişim oranı (TÜFE)</strong> getirilmiştir. Düzenleme, 1 Ocak 2019'dan itibaren yenilenen kira dönemlerine uygulanmaktadır.</p>
 
-            <h3>2. %25 Tavanı Sona Erdi</h3>
+            <h2>2. %25 Tavanı Sona Erdi</h2>
             <p>7409 ve 7456 sayılı Kanunlarla TBK'ya eklenen geçici maddelerle, 11 Haziran 2022 ile 1 Temmuz 2024 arasında yenilenen <strong>konut</strong> kiralarında artış oranı en fazla %25 ile sınırlandırılmıştı. Bu sınır çatılı işyeri kiralarını kapsamıyordu. Uygulama <strong>1 Temmuz 2024 itibarıyla sona ermiş</strong>; yenilenen kira dönemlerinde yeniden TÜFE'nin on iki aylık ortalaması üst sınır olarak uygulanmaya başlanmıştır.</p>
 
-            <h3>3. Tacir ve Şirket Kiracılar İçin Erteleme Dönemi Bitti</h3>
+            <h2>3. Tacir ve Şirket Kiracılar İçin Erteleme Dönemi Bitti</h2>
             <p>Kiracının tacir veya tüzel kişi olduğu işyeri kiralarında, TBK'nın kiracıyı koruyan bazı emredici hükümleri 1 Temmuz 2012'den itibaren sekiz yıl süreyle uygulanmamıştı. Bu süre <strong>1 Temmuz 2020'de dolmuştur</strong>. Artık bu kiracılar bakımından da kira artışında TÜFE sınırı (m. 344), kiracı aleyhine muacceliyet ve ceza koşulu yasağı (m. 346) ve dava sebeplerinin sınırlılığı (m. 354) uygulanmaktadır. Erteleme döneminde yapılmış sözleşmelerdeki aksi kayıtlar bu tarihten itibaren geçersiz hâle gelmiştir.</p>
 
-            <h3>4. Dava Açmadan Önce Arabuluculuk Zorunlu</h3>
+            <h2>4. Dava Açmadan Önce Arabuluculuk Zorunlu</h2>
             <p>7445 sayılı Kanun'la 6325 sayılı Kanun'a eklenen 18/B maddesi uyarınca, <strong>1 Eylül 2023'ten itibaren kira ilişkisinden doğan uyuşmazlıklarda arabulucuya başvurmak dava şartıdır</strong>. Kira tespiti, kira alacağı, tahliye, depozitonun iadesi ve kiralanandaki ayıp gibi uyuşmazlıklar bu kapsamdadır. Tek istisna, kiralananın İcra ve İflas Kanunu'na göre <strong>ilamsız icra yoluyla tahliyesidir</strong>. Arabulucuya gidilmeden açılan dava usulden reddedilir.</p>
             <p>Burada zamanlama da önemlidir. Yargıtay 3. Hukuk Dairesi'nin 26.05.2025 tarihli kararına göre ihtiyaç nedeniyle tahliye davalarında arabuluculuk başvurusu, <strong>dava açma hakkı doğduktan sonra</strong> yapılmalıdır. Kira süresi dolmadan yapılan başvuru geçerli bir dava şartı oluşturmaz.</p>
             <p>7531 sayılı Kanun'la getirilen bir yenilikle, arabuluculukta varılan ve taşınmazın devrini ya da taşınmaz üzerinde sınırlı ayni hak kurulmasını içeren anlaşma belgesi, sulh hukuk mahkemesinden <strong>icra edilebilirlik şerhi</strong> alındıktan sonra resmî senet düzenlenmeksizin doğrudan tapuya tescil ettirilebilmektedir.</p>
 
-            <h3>5. Kısa Süreli (Turizm Amaçlı) Kiralamalara İzin Şartı</h3>
+            <h2>5. Kısa Süreli (Turizm Amaçlı) Kiralamalara İzin Şartı</h2>
             <p>7464 sayılı Kanun'la 1 Ocak 2024'ten itibaren konutların <strong>yüz günden kısa süreyle</strong> kiraya verilmesi, Kültür ve Turizm Bakanlığı'ndan izin belgesi alınmasına ve bina girişine plaket asılmasına bağlanmıştır. İzin için kural olarak binadaki <strong>tüm kat maliklerinin oybirliği</strong> gerekir. İzinsiz kiralamalara her bağımsız bölüm için kademeli idari para cezaları ve aracı platformlarda erişim engeli öngörülmüştür.</p>
             <p>Danıştay 3. Dairesi ise ticari bir organizasyon ve otel benzeri hizmetler olmaksızın dijital platformlar üzerinden yapılan günlük veya haftalık kiralamalardan elde edilen gelirin <strong>ticari kazanç değil, gayrimenkul sermaye iradı</strong> olduğuna karar vermiştir.</p>
 
-            <h3>6. Kira Tespiti mi, Uyarlama mı?</h3>
+            <h2>6. Kira Tespiti mi, Uyarlama mı?</h2>
             <p>Yüksek enflasyon döneminde sıkça sorulan bu soruya Yargıtay 3. Hukuk Dairesi net bir yanıt vermiştir: Enflasyon, fiyat artışları ve paranın satın alma gücündeki değişim TBK m. 344'ün kapsamındadır. Bu nedenlere dayanan talepler, genel uyarlama hükmü olan TBK m. 138'e göre değil, <strong>kira bedelinin tespiti davası</strong> yoluyla ileri sürülmelidir. Daire bu yaklaşımını 2025 tarihli, bölge adliye mahkemeleri arasındaki uyuşmazlığı gideren kararında da sürdürmüştür.</p>
 
-            <h3>7. Tahliye Davalarında Yargıtay'ın Güncel İlkeleri</h3>
-            <h4>İki haklı ihtar</h4>
+            <h2>7. Tahliye Davalarında Yargıtay'ın Güncel İlkeleri</h2>
+            <h3>İki haklı ihtar</h3>
             <p>Hukuk Genel Kurulu'na göre kiracının, kirayı ancak ihtarname tebliğ edildikten sonra ödemesi ihtarı haksız hâle getirmez. Bir kira yılı içinde süresinde ödenmeyen kira için çekilen iki haklı ihtar, tahliye sebebidir. Bu yol yalnızca <strong>konut ve çatılı işyeri</strong> kiralarında uygulanır.</p>
-            <h4>İhtiyaç nedeniyle tahliye</h4>
+            <h3>İhtiyaç nedeniyle tahliye</h3>
             <ul>
                 <li>İhtiyaç <strong>gerçek, samimi ve zorunlu</strong> olmalı, yargılama boyunca devam etmelidir.</li>
                 <li>Ergin bir çocuğun ailesinden ayrı ve müstakil oturma isteği, bekâr olsa dahi gerçek bir ihtiyaç sayılabilir.</li>
@@ -249,16 +267,16 @@ export const blogPosts: BlogPost[] = [
                 <li>İşyeri ihtiyacında kiralananın, hâlen kullanılan yerden üstün veya en azından eşdeğer olması aranır.</li>
                 <li>İşyeri ruhsatı başvurusunun henüz yapılmamış olması, tek başına ihtiyacın samimi olmadığını göstermez.</li>
             </ul>
-            <h4>Yeni malikin ihtiyacı</h4>
+            <h3>Yeni malikin ihtiyacı</h3>
             <p>Taşınmazı sonradan satın alan yeni malik, <strong>edinmeden itibaren bir ay içinde</strong> durumu kiracıya yazılı olarak bildirmeli ve bildirimden <strong>altı ay sonra</strong> dava açmalıdır. Yargıtay'a göre yeni malike tanınan bu hak, kiralananı olduğu gibi veya basit bir tadilatla kullanma ihtiyacına dayanır; yeniden inşa veya esaslı onarım amacıyla bu yola başvurulamaz.</p>
-            <h4>Tahliye taahhütnamesi</h4>
+            <h3>Tahliye taahhütnamesi</h3>
             <p>Tahliye taahhüdü, ancak kira ilişkisi kurulduktan sonra verilmişse geçerlidir; sözleşmeyle aynı gün alınan taahhüt serbest iradeyi yansıtmadığı için geçersiz sayılır. Taahhüdün önceden, boş olarak imzalatıldığını ileri süren kiracı bu iddiasını <strong>ispatla yükümlüdür</strong>. Belirli bir tahliye tarihi içermeyen "süre sonunda boşaltırım" gibi ifadeler geçerli bir tahliye taahhüdü sayılmaz. Taahhüt edilen tarihten itibaren bir ay içinde takip veya dava yoluna gidilmelidir.</p>
 
-            <h3>8. Temyiz Sınırında Üç Aylık Kira Ölçütü</h3>
+            <h2>8. Temyiz Sınırında Üç Aylık Kira Ölçütü</h2>
             <p>7251 sayılı Kanun'la HMK m. 362'de yapılan değişiklikle, alacak dışındaki kira davalarında (örneğin tahliye ve kira tespiti) temyiz sınırının hesabında <strong>üç aylık kira tutarı</strong> esas alınmaktadır.</p>
 
             <blockquote class="bg-blue-50 border-l-4 border-blue-600 p-4 my-4 italic text-gray-700">
-                <strong>Özetle:</strong> Kira uyuşmazlıklarında süreler kısa, usul kuralları katıdır. Arabuluculuk başvurusunun zamanı, ihtarnamenin içeriği ve tahliye taahhüdünün tarihi gibi ayrıntılar davanın sonucunu doğrudan belirleyebilir.
+                <strong>Sonuç:</strong> Kira uyuşmazlıklarında süreler kısa, usul kuralları katıdır. Arabuluculuk başvurusunun zamanı, ihtarnamenin içeriği ve tahliye taahhüdünün tarihi gibi ayrıntılar davanın sonucunu doğrudan belirleyebilir.
             </blockquote>
 
             <p><em>Bu yazı, Av. Hakan Dimdik'in "Taşınmaz Hukukuna Dair Gelişmeler — 2015 ve Sonrası" (İzmir, 2026) adlı çalışmasının Kira Hukuku bölümündeki tespitlerden yararlanılarak hazırlanmıştır. Genel bilgilendirme amaçlıdır; somut olaylar için hukuki danışmanlık yerine geçmez.</em></p>
@@ -311,13 +329,22 @@ export const blogPosts: BlogPost[] = [
             { label: "7579 sayılı Tapu Kanunu ile Bazı Kanunlarda ve 375 sayılı KHK'de Değişiklik Yapılmasına Dair Kanun (RG 22.05.2026)" },
         ],
         content: `
+            <div class="ictihat-ilke">
+                <p><strong>Özetle:</strong></p>
+                <ul>
+                    <li>İşletme projesi artık kat malikleri kurulunun onayıyla kesinleşir; geçici projedeki artış yeniden değerleme oranını aşamaz (7579 sayılı Kanun).</li>
+                    <li>Toplu yapılarda yönetim planı üçte iki çoğunlukla değiştirilebilir.</li>
+                    <li>Ortak yerlerde inşaat, onarım ve tesis için kural olarak beşte dört yazılı rıza; çatının kiraya verilmesi gibi önemli işler için oybirliği gerekir.</li>
+                    <li>Kurul kararının iptali davası karardan itibaren bir ay, her hâlde altı ay içinde açılır; öncesinde arabuluculuk dava şartıdır.</li>
+                </ul>
+            </div>
             <p>Apartman ve site yaşamı, taşınmaz uyuşmazlıklarının en yoğun görüldüğü alanlardan biridir. Aidat artışları, cam balkon, ortak alanların kullanımı ve kat malikleri kurulu kararları sık sık mahkemeye taşınmaktadır. <strong>"Taşınmaz Hukukunda Son Gelişmeler"</strong> dizisinin bu ikinci bölümünde, 2026'da yürürlüğe giren 7579 sayılı Kanun başta olmak üzere kat mülkiyetindeki önemli değişiklikleri ve Yargıtay'ın yerleşik ilkelerini ele alıyoruz.</p>
 
             <p class="text-sm text-gray-500">Dizinin diğer bölümleri: <a href="/blog/tasinmaz-hukukunda-son-gelismeler-kira-hukuku">Kira Hukuku</a> · <a href="/blog/tasinmaz-hukukunda-son-gelismeler-tapu-ve-satis">Tapu, Satış ve Mülkiyet Edinimi</a> · <a href="/blog/tasinmaz-hukukunda-son-gelismeler-kentsel-donusum">Kentsel Dönüşüm</a></p>
 
             <hr class="my-6 border-gray-200" />
 
-            <h3>1. Aidat ve İşletme Projesinde Yeni Dönem (7579 sayılı Kanun)</h3>
+            <h2>1. Aidat ve İşletme Projesinde Yeni Dönem (7579 sayılı Kanun)</h2>
             <p>22 Mayıs 2026 tarihli Resmî Gazete'de yayımlanan 7579 sayılı Kanun'la Kat Mülkiyeti Kanunu'nun 35. ve 37. maddeleri değiştirilmiştir. Kat maliklerini en çok ilgilendiren değişiklikler şunlardır:</p>
             <ul>
                 <li><strong>İşletme projesini kat malikleri kurulu onaylar.</strong> Önceki düzenlemede, yöneticinin hazırladığı işletme projesine yedi gün içinde itiraz edilmezse proje kesinleşiyordu. Bu kural kaldırılmıştır; proje artık ancak kurul kararıyla kesinleşir.</li>
@@ -327,20 +354,20 @@ export const blogPosts: BlogPost[] = [
             </ul>
             <p>Bu düzenlemelerle fahiş aidat artışlarının önüne geçilmesi amaçlanmaktadır. Kanunun bazı hükümlerinin yürürlük tarihi 31 Aralık 2026 olarak belirlendiğinden, somut bir uyuşmazlıkta hangi hükmün uygulanacağının ayrıca kontrol edilmesi gerekir.</p>
 
-            <h3>2. Toplu Yapılarda Yönetim Planı Değişikliği Kolaylaştı</h3>
+            <h2>2. Toplu Yapılarda Yönetim Planı Değişikliği Kolaylaştı</h2>
             <p>7579 sayılı Kanun'la KMK m. 70'te toplu yapılarda yönetim planının değiştirilmesi için aranan çoğunluk <strong>beşte dörtten üçte ikiye</strong> indirilmiştir. Maddeye eklenen hükme göre yönetim planlarının bu maddeye aykırı hükümleri uygulanmaz; yani yönetim planında daha yüksek bir oran öngörülmüş olsa bile üçte iki yeterlidir. Toplu yapı kapsamındaki bütün yapı ve yerler için tek bir yönetim planı düzenlenir ve bu plan bütün kat maliklerini bağlar.</p>
             <p>Aynı Kanun'la, inşaatı etaplar hâlinde süren yapı kooperatiflerinin, bütün projeler tamamlanmadan ortaklarına tahsis edilen konut ve işyerlerinin tapu devrini yapamayacağı da hükme bağlanmıştır.</p>
 
-            <h3>3. Kat Mülkiyetine Geçiş Artık Resen Yapılıyor</h3>
+            <h2>3. Kat Mülkiyetine Geçiş Artık Resen Yapılıyor</h2>
             <p>7327 sayılı Kanun'la KMK m. 10'da yapılan değişiklikle, yapı kullanma izin belgesi alınan yapılarda cins değişikliği tapu müdürlüğünce <strong>resen</strong> yapılmakta; kat irtifakı kurulu yapılar da başkaca bir belge aranmaksızın resen kat mülkiyetine çevrilmektedir. Kat maliklerinin bunun için ayrıca başvurması gerekmez ve işlem döner sermaye bedelinden muaftır.</p>
 
-            <h3>4. Asansör Bakımı Yöneticinin Kanuni Görevi</h3>
+            <h2>4. Asansör Bakımı Yöneticinin Kanuni Görevi</h2>
             <p>6645 sayılı Kanun'la KMK m. 35'e eklenen bentle, asansörlerin aylık bakımlarının ve yıllık kontrollerinin teknik düzenlemelere uygun olarak yaptırılması yöneticinin kanuni görevleri arasına alınmıştır. Bu görevin ihmali, yöneticinin kat maliklerine ve zarar gören üçüncü kişilere karşı sorumluluğunu doğurabilir.</p>
 
-            <h3>5. Kat Mülkiyeti Uyuşmazlıklarında Arabuluculuk</h3>
+            <h2>5. Kat Mülkiyeti Uyuşmazlıklarında Arabuluculuk</h2>
             <p>1 Eylül 2023'ten itibaren Kat Mülkiyeti Kanunu'ndan doğan uyuşmazlıklarda da <strong>arabulucuya başvurmak dava şartıdır</strong>. Aidat ve işletme gideri alacakları, kurul kararlarının iptali, ortak yerlere müdahalenin önlenmesi ve projeye aykırı kullanım gibi uyuşmazlıklar bu kapsamdadır.</p>
 
-            <h3>6. Cam Balkon, Klima ve Ortak Yerlere Müdahale</h3>
+            <h2>6. Cam Balkon, Klima ve Ortak Yerlere Müdahale</h2>
             <p>KMK m. 19 uyarınca kat malikleri, anagayrimenkulün mimari durumunu ve güzelliğini korumakla yükümlüdür. Ortak yerlerde inşaat, onarım ve tesis yapılabilmesi için kural olarak <strong>bütün kat maliklerinin beşte dördünün yazılı rızası</strong> gerekir. Yargıtay'ın bu konudaki başlıca ilkeleri şöyledir:</p>
             <ul>
                 <li><strong>Cam balkon</strong> ortak yerde yapılan bir tesis sayılır; onaylı projede yoksa ve beşte dört rıza alınmamışsa kaldırılması istenebilir.</li>
@@ -351,14 +378,14 @@ export const blogPosts: BlogPost[] = [
                 <li>Ortak yerin, örneğin çatının baz istasyonu için <strong>kiraya verilmesi oybirliği</strong> gerektirir.</li>
             </ul>
 
-            <h3>7. Eklenti, Otopark ve Kullanım Amacı</h3>
+            <h2>7. Eklenti, Otopark ve Kullanım Amacı</h2>
             <p>Kömürlük, depo veya garaj gibi <strong>eklentiler</strong>, ait oldukları bağımsız bölümün bütünleyici parçasıdır; o bölümden ayrı olarak konut amacıyla kiraya verilemez. Projede belirli bir bölüme özgülenmemiş otopark ise ortak yer niteliğini korur. Yönetim planında yalnızca mesken olarak kullanılacağı belirtilen bir bağımsız bölümün kurs merkezi gibi işyeri olarak kullanılması da mümkün değildir.</p>
 
-            <h3>8. Kat Malikleri Kurulu Kararlarının İptali</h3>
+            <h2>8. Kat Malikleri Kurulu Kararlarının İptali</h2>
             <p>Kurul kararlarının iptali için dava, KMK m. 33 uyarınca karar tarihinden itibaren <strong>bir ay ve her hâlde altı ay</strong> içinde açılmalıdır. Ancak kanunun emredici hükümlerine aykırı olan ve yoklukla ya da mutlak butlanla sakat kararlar bakımından bu süreler aranmaz. Yargıtay; bağımsız bölümün belirli kişilere (örneğin öğrencilere) kiralanmasını yasaklayan kararları, gerekli çoğunluk sağlanmadan yönetim planını değiştiren kararları ve oybirliği gerektiren işlerde oyçokluğuyla alınan kararları bu kapsamda değerlendirmektedir.</p>
 
             <blockquote class="bg-blue-50 border-l-4 border-blue-600 p-4 my-4 italic text-gray-700">
-                <strong>Özetle:</strong> 7579 sayılı Kanun'la aidat artışları kat malikleri kurulunun denetimine ve yeniden değerleme oranı sınırına bağlanmıştır. Ortak yerlere yapılacak müdahalelerde ise hangi işin beşte dört, hangisinin oybirliği gerektirdiğini önceden bilmek, uzun süren uyuşmazlıkları önler.
+                <strong>Sonuç:</strong> 7579 sayılı Kanun'la aidat artışları kat malikleri kurulunun denetimine ve yeniden değerleme oranı sınırına bağlanmıştır. Ortak yerlere yapılacak müdahalelerde ise hangi işin beşte dört, hangisinin oybirliği gerektirdiğini önceden bilmek, uzun süren uyuşmazlıkları önler.
             </blockquote>
 
             <p><em>Bu yazı, Av. Hakan Dimdik'in "Taşınmaz Hukukuna Dair Gelişmeler — 2015 ve Sonrası" (İzmir, 2026) adlı çalışmasının Kat Mülkiyeti Hukuku bölümündeki tespitlerden yararlanılarak hazırlanmıştır. Genel bilgilendirme amaçlıdır; somut olaylar için hukuki danışmanlık yerine geçmez.</em></p>
@@ -383,17 +410,26 @@ export const blogPosts: BlogPost[] = [
             { label: "Tapu ve Kadastro Genel Müdürlüğü Genelgesi 2025/6 — Türkiye Azil Sistemi" },
         ],
         content: `
+            <div class="ictihat-ilke">
+                <p><strong>Özetle:</strong></p>
+                <ul>
+                    <li>Taşınmaz satış sözleşmesi 1 Ocak 2023’ten beri tapu müdürlüklerinin yanında noterlerde de yapılabilir.</li>
+                    <li>Konut, arsa ve işyeri satışlarında güvenli ödeme sistemi zorunlu hâle getirilmiştir; bedel tapu devriyle eşzamanlı olarak satıcıya aktarılır.</li>
+                    <li>Tapu işlemleri için verilen vekaletnameler Webtapu üzerinden çevrimiçi azledilebilir.</li>
+                    <li>Vatandaşlık amacıyla taşınmaz alımında asgari değer 400.000 ABD Dolarıdır ve tapuya üç yıl satılamaz şerhi konur.</li>
+                </ul>
+            </div>
             <p>Bir taşınmazı satın almak veya satmak, çoğu kişi için hayatının en büyük malî işlemidir. Son yıllarda bu işlemlerin nasıl ve nerede yapılacağına, bedelin nasıl ödeneceğine ve vekaletle yapılan satışların nasıl güvence altına alınacağına ilişkin önemli yenilikler getirildi. <strong>"Taşınmaz Hukukunda Son Gelişmeler"</strong> dizisinin bu üçüncü bölümünde, tapu ve satış işlemlerindeki başlıca değişiklikleri özetliyoruz.</p>
 
             <p class="text-sm text-gray-500">Dizinin diğer bölümleri: <a href="/blog/tasinmaz-hukukunda-son-gelismeler-kira-hukuku">Kira Hukuku</a> · <a href="/blog/tasinmaz-hukukunda-son-gelismeler-kat-mulkiyeti">Kat Mülkiyeti</a> · <a href="/blog/tasinmaz-hukukunda-son-gelismeler-kentsel-donusum">Kentsel Dönüşüm</a></p>
 
             <hr class="my-6 border-gray-200" />
 
-            <h3>1. Konut, Arsa ve İşyeri Satışlarında Güvenli Ödeme Sistemi</h3>
+            <h2>1. Konut, Arsa ve İşyeri Satışlarında Güvenli Ödeme Sistemi</h2>
             <p>29 Nisan 2026 tarihli Resmî Gazete'de yayımlanan Taşınmaz Ticareti Hakkında Yönetmelik değişikliğiyle konut, arsa ve işyeri satışlarında <strong>güvenli ödeme sisteminin kullanılması zorunlu</strong> hâle getirilmiştir. Bu sistemde satış bedeli alıcıdan satıcıya doğrudan ödenmez; yetkilendirilmiş bir kuruluşta tutulur ve <strong>tapu devriyle eşzamanlı olarak</strong> satıcıya aktarılır. Böylece "tapuyu verdim, parayı alamadım" ya da "parayı ödedim, tapuyu alamadım" riskinin azaltılması amaçlanmaktadır.</p>
             <p>Çalışmada aktarıldığına göre düzenlemenin yürürlüğü başlangıçta 1 Temmuz 2026 olarak öngörülmüş, Ticaret Bakanlığınca <strong>1 Ekim 2026</strong>'ya ertelenmiştir. Satış planlayanların, işlem tarihinde sistemin uygulanıp uygulanmadığını tapu müdürlüğünden teyit etmesi yerinde olur.</p>
 
-            <h3>2. Taşınmaz Satışı Artık Noterde de Yapılabiliyor</h3>
+            <h2>2. Taşınmaz Satışı Artık Noterde de Yapılabiliyor</h2>
             <p>7413 sayılı Kanun'la Noterlik Kanunu'na eklenen 61/A maddesiyle, <strong>1 Ocak 2023'ten itibaren</strong> taşınmaz satış sözleşmeleri tapu müdürlüklerinin yanında noterlerde de yapılabilmektedir. Tapu müdürlüklerinin yetkisi devam etmekte; noter ikinci ve seçimlik bir yol olarak öngörülmektedir.</p>
             <ul>
                 <li>Başvuru e-Devlet üzerinden, işlemin yapılacağı noter ve taşınmaz seçilerek yapılır.</li>
@@ -401,30 +437,30 @@ export const blogPosts: BlogPost[] = [
                 <li>Tapu harcı yine alınır. Noter ücreti, satış değerinin binde biri oranında ve kanunda belirlenen alt ve üst sınırlar içinde belirlenir; sözleşme damga vergisinden istisnadır.</li>
             </ul>
 
-            <h3>3. Vekaletnameler Webtapu'dan Azledilebiliyor</h3>
+            <h2>3. Vekaletnameler Webtapu'dan Azledilebiliyor</h2>
             <p>Tapu ve Kadastro Genel Müdürlüğü'nün 5 Aralık 2025 tarihli ve 2025/6 sayılı Genelgesi ile <strong>"Türkiye Azil Sistemi"</strong> kurulmuştur. Tapu işlemleri için verilmiş vekaletnameler artık Webtapu üzerinden çevrimiçi olarak azledilebilmektedir. Vekaletin kötüye kullanılarak taşınmazın satılması, tapu iptali ve tescil davalarının sık görülen nedenlerinden biridir; bu sistem, azil iradesinin tapu müdürlüklerine hızla ulaşmasını sağlayarak bu riskin azaltılmasına yardımcı olur.</p>
 
-            <h3>4. Farklı Şehirlerdeki Taraflar Aynı Satışı Tamamlayabiliyor</h3>
+            <h2>4. Farklı Şehirlerdeki Taraflar Aynı Satışı Tamamlayabiliyor</h2>
             <p>7181 sayılı Kanun'la Tapu Kanunu'nun 26. maddesine eklenen hükümle, taraflar farklı tapu müdürlüklerinde veya yurt dışı teşkilatında bulunsalar bile iradeleri ayrı ayrı alınarak satış sözleşmesi tamamlanabilmektedir. Taşınmazın bulunduğu yerdeki tapu müdürlüğüne gitme zorunluluğu bu şekilde esnetilmiştir.</p>
 
-            <h3>5. Tapudaki Hataların İdari Yoldan Düzeltilmesi</h3>
+            <h2>5. Tapudaki Hataların İdari Yoldan Düzeltilmesi</h2>
             <ul>
                 <li><strong>Hisse hataları:</strong> Kadastro veya tapu işlemleri nedeniyle oluşan hisse hatalarında ilgililere tebligat yapılır. Otuz gün içinde muvafakat verilirse düzeltme yapılır; verilmezse tapu müdürlüğü hatalı kaydı resen düzeltir ve ilgililer tebliğden itibaren <strong>altmış gün içinde</strong> asliye hukuk mahkemesinde dava açabilir.</li>
                 <li><strong>Blok ve bağımsız bölüm numaraları:</strong> Projedeki hatalı blok numaraları, blok bazında kat malikleri kurulunun salt çoğunluk kararı ve onaylı yeni vaziyet planıyla; bağımsız bölüm numaraları ise onaylı teknik raporla düzeltilebilmektedir.</li>
                 <li><strong>Süreli ipotekler:</strong> Süresi dolmuş ve süre bitiminden itibaren otuz gün içinde icra takibine ilişkin şerh konulmamış süreli ipotekler, malikin talebiyle tapu müdürlüğünce terkin edilir.</li>
             </ul>
 
-            <h3>6. Kısıtlıların Taşınmazları Elektronik Ortamda Satılacak</h3>
+            <h2>6. Kısıtlıların Taşınmazları Elektronik Ortamda Satılacak</h2>
             <p>Kamuoyunda 12. Yargı Paketi olarak bilinen 7589 sayılı Kanun'la Türk Medeni Kanunu'nun 440 ve 444. maddeleri değiştirilmiştir. <strong>31 Ekim 2026'dan itibaren</strong> vesayet altındaki kişilere ait taşınmazların satışı, UYAP'a entegre elektronik satış portalında açık artırmayla yapılacaktır. İhale, sulh hukuk mahkemesinin onamasıyla tamamlanır ve onama kararının ihale gününden itibaren <strong>on gün içinde</strong> verilmesi gerekir.</p>
 
-            <h3>7. Tarım Arazilerinde Edinim ve Yapılaşma</h3>
+            <h2>7. Tarım Arazilerinde Edinim ve Yapılaşma</h2>
             <p>Tarım arazilerinde kanunda belirlenen asgari büyüklüklerin altında ifraz, hisselendirme ve paydaş sayısının artırılması yasaktır. Mirasa konu tarım arazilerinde mülkiyetin devri esastır; mirasçılar anlaşamazsa hâkim araziyi <strong>ehil mirasçıya</strong> devreder. 4 Nisan 2026'da yürürlüğe giren yeni yönetmelikle ise tarım arazilerinde izinsiz yapılaşma ve özellikle "tiny house" benzeri yapılar üzerinden yapılan fiilî bölünmeler açıkça yasaklanmış, yıkım yükümlülüğü ve artan idari para cezaları öngörülmüştür.</p>
 
-            <h3>8. Yabancıların Taşınmaz Edinimi</h3>
+            <h2>8. Yabancıların Taşınmaz Edinimi</h2>
             <p>Taşınmaz alımı yoluyla Türk vatandaşlığı kazanımında asgari değer <strong>400.000 ABD Doları</strong>na yükseltilmiş; tapuya üç yıl satılamaz şerhi konulması ve SPK lisanslı değerleme raporu sunulması şart koşulmuştur. 2023'teki değişiklikle bu amaçla yalnızca kat mülkiyeti veya kat irtifakı kurulmuş taşınmazlar ile üzerinde yapı bulunan arsalar kabul edilmekte; arsa ve tarla nitelikli taşınmazlar kapsam dışında kalmaktadır. Yabancılara yapılan konut ve işyeri satışlarında KDV istisnası için elde tutma süresi de bir yıldan <strong>üç yıla</strong> çıkarılmıştır.</p>
 
             <blockquote class="bg-blue-50 border-l-4 border-blue-600 p-4 my-4 italic text-gray-700">
-                <strong>Özetle:</strong> Taşınmaz satışlarında güvenli ödeme sistemi, noterde satış ve çevrimiçi vekalet azli gibi yenilikler işlemleri hem kolaylaştırıyor hem de güvenli hâle getiriyor. Yine de satış öncesinde tapu kaydındaki şerhlerin, ipoteklerin ve imar durumunun incelenmesi, sonradan doğabilecek uyuşmazlıkları önlemenin en etkili yoludur.
+                <strong>Sonuç:</strong> Taşınmaz satışlarında güvenli ödeme sistemi, noterde satış ve çevrimiçi vekalet azli gibi yenilikler işlemleri hem kolaylaştırıyor hem de güvenli hâle getiriyor. Yine de satış öncesinde tapu kaydındaki şerhlerin, ipoteklerin ve imar durumunun incelenmesi, sonradan doğabilecek uyuşmazlıkları önlemenin en etkili yoludur.
             </blockquote>
 
             <p><em>Bu yazı, Av. Hakan Dimdik'in "Taşınmaz Hukukuna Dair Gelişmeler — 2015 ve Sonrası" (İzmir, 2026) adlı çalışmasının Mülkiyet Edinimi ve Taşınmaz Üzerindeki Haklar bölümündeki tespitlerden yararlanılarak hazırlanmıştır. Genel bilgilendirme amaçlıdır; somut olaylar için hukuki danışmanlık yerine geçmez.</em></p>
@@ -448,20 +484,29 @@ export const blogPosts: BlogPost[] = [
             { label: "6306 sayılı Kanunun Uygulama Yönetmeliğinde Değişiklik (RG 04.02.2026)" },
         ],
         content: `
+            <div class="ictihat-ilke">
+                <p><strong>Özetle:</strong></p>
+                <ul>
+                    <li>Yeniden yapım kararı için üçte iki değil, hisseleri oranında paydaşların salt çoğunluğu aranır (6306 sayılı Kanun m. 6).</li>
+                    <li>Riskli yapı tebligatı binaya asılır, muhtarlıkta on beş gün ilan edilir ve e-Devlet’ten bildirilir; ilanın son günü tebliğ tarihi sayılır.</li>
+                    <li>Bildirimden itibaren on beş gün içinde teklifi kabul etmeyen malikin payı, rayiç değerden az olmamak üzere açık artırmayla satılabilir.</li>
+                    <li>Rayiç bedel, SPK lisanslı değerleme kuruluşunun raporuyla belirlenir.</li>
+                </ul>
+            </div>
             <p>Deprem riski nedeniyle kentsel dönüşüm, İstanbul'da ve özellikle Anadolu Yakası'nda pek çok kat malikinin gündeminde. 2023'ten bu yana hem kanunda hem de uygulama yönetmeliğinde kapsamlı değişiklikler yapıldı. <strong>"Taşınmaz Hukukunda Son Gelişmeler"</strong> dizisinin bu dördüncü bölümünde, kat maliklerinin bilmesi gereken başlıca yenilikleri ele alıyoruz. Sürecin adım adım işleyişi için <a href="/kentsel-donusum-rehberi">Kentsel Dönüşüm Rehberi</a> sayfamıza da göz atabilirsiniz.</p>
 
             <p class="text-sm text-gray-500">Dizinin diğer bölümleri: <a href="/blog/tasinmaz-hukukunda-son-gelismeler-kira-hukuku">Kira Hukuku</a> · <a href="/blog/tasinmaz-hukukunda-son-gelismeler-kat-mulkiyeti">Kat Mülkiyeti</a> · <a href="/blog/tasinmaz-hukukunda-son-gelismeler-tapu-ve-satis">Tapu, Satış ve Mülkiyet Edinimi</a></p>
 
             <hr class="my-6 border-gray-200" />
 
-            <h3>1. Üçte İki Yerine Salt Çoğunluk</h3>
+            <h2>1. Üçte İki Yerine Salt Çoğunluk</h2>
             <p>7471 sayılı Kanun'la 6306 sayılı Kanun'un 6. maddesi köklü biçimde değiştirilmiştir. Riskli yapılarda, riskli alanlarda ve rezerv yapı alanlarında yeniden yapım, tevhit, ifraz ve kat karşılığı ya da hasılat paylaşımı sözleşmesi kararları için aranan <strong>üçte iki çoğunluk, hisseleri oranında paydaşların salt çoğunluğuna</strong> indirilmiştir. Karara katılmayanların payları açık artırma usulüyle diğer paydaşlara veya idareye satılabilmektedir. Bu düzenleme, azınlıkta kalan maliklerin mülkiyet hakkı bakımından öğretide eleştirilmektedir.</p>
 
-            <h3>2. Tebligatla Süreci Geciktirmek Artık Zor</h3>
+            <h2>2. Tebligatla Süreci Geciktirmek Artık Zor</h2>
             <p>Riskli yapı tespiti, yıkım ve tahliye süreçlerinde tebligat sorunları uzun yıllar gecikmelere yol açıyordu. Yeni kurala göre riskli yapı tespit kararları ve tahliye emirleri <strong>binanın kapısına asılır, mahalle muhtarlığında on beş gün ilan edilir ve e-Devlet üzerinden bildirilir</strong>. Muhtarlıktaki ilanın son günü, tebligatın yapıldığı tarih sayılır.</p>
             <p>Riskli yapı tespitini engelleyen maliklere karşı da mülki amirin yazılı izniyle, kolluk nezaretinde kapalı bağımsız bölümlerin açılarak tespit yapılabilmesi yasal güvenceye kavuşturulmuştur.</p>
 
-            <h3>3. 2026 Yönetmelik Değişikliği: Zorunlu Toplantı ve e-Tebligat</h3>
+            <h2>3. 2026 Yönetmelik Değişikliği: Zorunlu Toplantı ve e-Tebligat</h2>
             <p>4 Şubat 2026 tarihli Resmî Gazete'de yayımlanan değişiklikle 6306 sayılı Kanun'un Uygulama Yönetmeliği'nde önemli yenilikler getirilmiştir:</p>
             <ul>
                 <li><strong>Toplantı zorunlu:</strong> Maliklerden birinin istemi üzerine bütün malikler toplantıya çağrılır. Toplantının yeri ve zamanı muhtarlıkta veya bina kapısında on beş gün ilan edilir ya da noter aracılığıyla bildirilir.</li>
@@ -473,14 +518,14 @@ export const blogPosts: BlogPost[] = [
                 <li><strong>Müteahhit teminatı:</strong> Teminat oranı yüzde altıya indirilmiştir.</li>
             </ul>
 
-            <h3>4. Pay Satışında SPK Lisanslı Değerleme</h3>
+            <h2>4. Pay Satışında SPK Lisanslı Değerleme</h2>
             <p>Karara katılmayan maliklerin paylarının satışında rayiç bedel, <strong>SPK lisanslı değerleme kuruluşlarının raporuyla</strong> belirlenir ve bu bedelin altında satış yapılamaz. Bu kural, azınlıkta kalan maliklerin mülkiyet hakkını keyfî değerlendirmelere karşı korumayı amaçlamaktadır.</p>
 
-            <h3>5. Kentsel Dönüşüm Başkanlığı ve Resen Uygulama</h3>
+            <h2>5. Kentsel Dönüşüm Başkanlığı ve Resen Uygulama</h2>
             <p>2023'te Çevre, Şehircilik ve İklim Değişikliği Bakanlığı bünyesinde, ayrı bütçeye ve tüzel kişiliğe sahip <strong>Kentsel Dönüşüm Başkanlığı</strong> kurulmuş ve her ilde merkeze bağlı müdürlükler oluşturulmuştur. Çökme tehlikesi veya ağır hasar riski taşıyan binalarda Başkanlık, maliklerin muvafakatini aramaksızın dönüşümü resen yürütebilir; bu durumda mevcut kat karşılığı inşaat sözleşmeleri feshedilmiş sayılır.</p>
             <p>Öte yandan rezerv yapı alanı tanımındaki "yeni yerleşim alanı olarak" ibaresi kaldırılmış; hâlihazırda meskûn alanların da rezerv yapı alanı ilan edilebilmesinin önü açılmıştır.</p>
 
-            <h3>6. Vergi Avantajları ve Müteahhit Güvenceleri</h3>
+            <h2>6. Vergi Avantajları ve Müteahhit Güvenceleri</h2>
             <ul>
                 <li>6306 sayılı Kanun kapsamındaki tapu harcı, damga vergisi, noter harcı ve belediye harçlarına ilişkin istisnalar, riskli yapı tespitinden yeni yapının tesciline kadar olan süreç için korunmaktadır.</li>
                 <li>Hak sahiplerine yapılan ve mevcut inşaat alanının bir buçuk katına kadar olan konut teslimlerinde <strong>KDV oranı %1</strong>'dir.</li>
@@ -489,7 +534,7 @@ export const blogPosts: BlogPost[] = [
             </ul>
 
             <blockquote class="bg-blue-50 border-l-4 border-blue-600 p-4 my-4 italic text-gray-700">
-                <strong>Özetle:</strong> Yeni düzenlemelerle kentsel dönüşüm kararları daha kolay alınıyor ve tebligat yoluyla süreci geciktirmek fiilen zorlaşıyor. Bu nedenle kat maliklerinin toplantı çağrılarını ve e-Devlet bildirimlerini yakından takip etmesi, sözleşme taslaklarını ve pay satış süreçlerini süresi içinde değerlendirmesi büyük önem taşıyor.
+                <strong>Sonuç:</strong> Yeni düzenlemelerle kentsel dönüşüm kararları daha kolay alınıyor ve tebligat yoluyla süreci geciktirmek fiilen zorlaşıyor. Bu nedenle kat maliklerinin toplantı çağrılarını ve e-Devlet bildirimlerini yakından takip etmesi, sözleşme taslaklarını ve pay satış süreçlerini süresi içinde değerlendirmesi büyük önem taşıyor.
             </blockquote>
 
             <p><em>Bu yazı, Av. Hakan Dimdik'in "Taşınmaz Hukukuna Dair Gelişmeler — 2015 ve Sonrası" (İzmir, 2026) adlı çalışmasının Kentsel Dönüşüm Hukuku bölümündeki tespitlerden yararlanılarak hazırlanmıştır. Genel bilgilendirme amaçlıdır; somut olaylar için hukuki danışmanlık yerine geçmez.</em></p>
@@ -497,20 +542,31 @@ export const blogPosts: BlogPost[] = [
     },
     {
         id: "anlasmali-bosanma-davasi-ne-kadar-surer",
-        title: "Anlaşmalı Boşanma Davası Ne Kadar Sürer? 2026 Güncel Süreç",
-        seoTitle: "Anlaşmalı Boşanma Ne Kadar Sürer? (2026)",
+        title: "Anlaşmalı Boşanma Davası Ne Kadar Sürer? Şartları ve Süreci",
+        seoTitle: "Anlaşmalı Boşanma Davası Ne Kadar Sürer?",
         excerpt: "Anlaşmalı boşanma davası şartları, süreci ve gerekli belgeler hakkında detaylı rehber. Tek celsede boşanmak mümkün mü?",
         seoDescription: "Anlaşmalı boşanma davası şartları, süreci ve gerekli belgeler: protokol nasıl hazırlanır, tek celsede boşanmak mümkün mü, dava ne kadar sürer?",
         date: "27 Aralık 2024",
         dateISO: "2024-12-27",
-        updated: "26 Eylül 2026",
-        updatedISO: "2026-09-26",
+        updated: "1 Ocak 2027",
+        updatedISO: "2027-01-01",
         readTime: "4 dk okuma",
         category: "Aile Hukuku",
+        sources: [
+            { label: "4721 sayılı Türk Medeni Kanunu (m. 166)", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5" },
+        ],
         content: `
+            <div class="ictihat-ilke">
+                <p><strong>Özetle:</strong></p>
+                <ul>
+                    <li>Duruşma çoğunlukla 1–3 ay içinde yapılır ve dava genellikle tek celsede sonuçlanır; süre mahkemenin iş yüküne göre değişir.</li>
+                    <li>Evliliğin en az bir yıl sürmüş olması gerekir (TMK m. 166/3).</li>
+                    <li>Hâkim tarafları bizzat dinler ve mali sonuçlar ile çocukların durumuna ilişkin protokolü uygun bulmalıdır.</li>
+                </ul>
+            </div>
             <p>Anlaşmalı boşanma, evlilik birliğinin temelden sarsılması nedeniyle eşlerin boşanma ve boşanmanın mali sonuçları (nafaka, tazminat) ile çocukların durumu (velayet) konusunda anlaşarak mahkemeye başvurmalarıdır. 4721 sayılı Türk Medeni Kanunu'nun 166. maddesinde düzenlenmiştir.</p>
 
-            <h3>Anlaşmalı Boşanma Şartları Nelerdir?</h3>
+            <h2>Anlaşmalı Boşanma Şartları Nelerdir?</h2>
             <ul>
                 <li><strong>Evlilik Süresi:</strong> Evliliğin en az 1 yıl sürmüş olması gerekir.</li>
                 <li><strong>Başvuru:</strong> Eşlerin birlikte başvurması veya bir eşin açtığı davayı diğerinin kabul etmesi gerekir.</li>
@@ -518,10 +574,10 @@ export const blogPosts: BlogPost[] = [
                 <li><strong>Protokolün Onaylanması:</strong> Boşanmanın mali sonuçları ve çocukların durumu konusunda taraflarca hazırlanan protokolün hakim tarafından uygun bulunması gerekir.</li>
             </ul>
 
-            <h3>Anlaşmalı Boşanma Süreci Nasıl İşler?</h3>
+            <h2>Anlaşmalı Boşanma Süreci Nasıl İşler?</h2>
             <p>Süreç, yetkili Aile Mahkemesine sunulan "Anlaşmalı Boşanma Protokolü" ve dava dilekçesi ile başlar. Mahkeme yoğunluğuna göre duruşma günü verilir. Genellikle duruşmalar 1-3 ay içerisinde yapılır. İstanbul Kartal Adliyesi gibi yoğun adliyelerde bu süre değişebilir.</p>
 
-            <h3>Tek Celsede Boşanmak Mümkün Mü?</h3>
+            <h2>Tek Celsede Boşanmak Mümkün Mü?</h2>
             <p>Evet, anlaşmalı boşanma davaları, şartların sağlanması ve hakimin protokolü onaylaması durumunda genellikle tek celsede sonuçlanır.</p>
 
             <p><em>Not: Bu yazı bilgilendirme amaçlıdır. Hukuki hak kaybı yaşamamak için bir avukattan profesyonel destek almanız önerilir.</em></p>
@@ -535,12 +591,26 @@ export const blogPosts: BlogPost[] = [
         seoDescription: "Haksız yere işten çıkarılan işçinin hakları nelerdir? İşe iade davasının şartları, zorunlu arabuluculuk, bir aylık başvuru süresi ve sonuçları.",
         date: "20 Aralık 2024",
         dateISO: "2024-12-20",
+        updated: "1 Ocak 2027",
+        updatedISO: "2027-01-01",
         readTime: "5 dk okuma",
         category: "İş Hukuku",
+        sources: [
+            { label: "4857 sayılı İş Kanunu (m. 18-21)", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&MevzuatTur=1&MevzuatTertip=5" },
+            { label: "7036 sayılı İş Mahkemeleri Kanunu (m. 3)", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=7036&MevzuatTur=1&MevzuatTertip=5" },
+        ],
         content: `
+            <div class="ictihat-ilke">
+                <p><strong>Özetle:</strong></p>
+                <ul>
+                    <li>İşe iade için işyerinde en az 30 işçi, en az 6 ay kıdem ve belirsiz süreli iş sözleşmesi aranır (İş K. m. 18).</li>
+                    <li>Fesih bildiriminin tebliğinden itibaren 1 ay içinde arabulucuya başvurulmalıdır.</li>
+                    <li>Anlaşma olmazsa son tutanaktan itibaren 2 hafta içinde iş mahkemesinde dava açılır (İş K. m. 20).</li>
+                </ul>
+            </div>
             <p>İş güvencesi kapsamında olan işçiler, geçerli bir neden olmaksızın işten çıkarıldıklarında işe iade davası açabilirler. İş Kanunu, işverenin fesih (işten çıkarma) yetkisini sınırlandırmıştır.</p>
 
-            <h3>İşe İade Davası Açma Şartları</h3>
+            <h2>İşe İade Davası Açma Şartları</h2>
             <ul>
                 <li><strong>İş Kanunu'na Tabi Olmak:</strong> İşçi İş Kanunu kapsamında çalışmalıdır.</li>
                 <li><strong>Kıdem:</strong> İşçinin en az 6 aylık kıdemi olmalıdır.</li>
@@ -549,10 +619,10 @@ export const blogPosts: BlogPost[] = [
                 <li><strong>Fesih Nedeni:</strong> İşveren fesih için geçerli bir sebep bildirmemiş veya bildirdiği sebep geçerli değilse dava açılabilir.</li>
             </ul>
 
-            <h3>Dava Açma Süresi ve Arabuluculuk</h3>
+            <h2>Dava Açma Süresi ve Arabuluculuk</h2>
             <p>İş sözleşmesi feshedilen işçi, fesih bildiriminin tebliğinden itibaren <strong>1 ay içinde</strong> arabulucuya başvurmak zorundadır. Arabuluculuk sürecinde anlaşma sağlanamazsa, son tutanağın düzenlendiği tarihten itibaren 2 hafta içinde iş mahkemesinde dava açılmalıdır.</p>
 
-            <p>Süresi içinde başvuru yapılmaması hak düşürücü niteliktedir ve davanın reddine sebep olur. Bu nedenle sürecin uzman bir avukatla takibi önemlidir.</p>
+            <p>Süresi içinde başvuru yapılmaması hak düşürücü niteliktedir ve davanın reddine sebep olur. Bu nedenle sürelerin baştan doğru hesaplanması önemlidir.</p>
         `
     },
     {
@@ -563,16 +633,31 @@ export const blogPosts: BlogPost[] = [
         seoDescription: "Boşanma sürecinde mal kaçırma, edinilmiş mallara katılma rejiminde en sık görülen sorunlardan biridir. Hukuki zemin, tedbirler ve alacak hakları.",
         date: "7 Ocak 2026",
         dateISO: "2026-01-07",
+        updated: "1 Ocak 2027",
+        updatedISO: "2027-01-01",
         readTime: "6 dk okuma",
         category: "Aile Hukuku",
+        sources: [
+            { label: "4721 sayılı Türk Medeni Kanunu (m. 194, 229, 235, 241)", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5" },
+            { label: "6098 sayılı Türk Borçlar Kanunu (m. 19)", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5" },
+        ],
         content: `
+            <div class="ictihat-ilke">
+                <p><strong>Özetle:</strong></p>
+                <ul>
+                    <li>Son bir yıl içinde eşin rızası olmadan yapılan karşılıksız kazandırmalar ile süre sınırı olmaksızın katılma alacağını azaltma kastıyla yapılan devirler, tasfiye hesabına eklenir (TMK m. 229).</li>
+                    <li>Eklenecek malın değeri, devredildiği tarih esas alınarak belirlenir (TMK m. 235/2).</li>
+                    <li>Satışı önlemek için ihtiyati tedbir, aile konutu için ayrıca tapuya aile konutu şerhi istenebilir.</li>
+                    <li>Borçlu eşin malları yetmezse eksik kalan miktar belirli şartlarla üçüncü kişiden istenebilir (TMK m. 241).</li>
+                </ul>
+            </div>
             <p>Boşanma sürecinde mal kaçırma (eşlerden birinin mal varlığını diğerinin haklarını kısıtlamak amacıyla elden çıkarması), <strong>"Edinilmiş Mallara Katılma Rejimi"</strong> kapsamında en sık karşılaşılan sorunlardan biridir. Türk Medeni Kanunu (TMK), bu tür kötü niyetli devirlere karşı diğer eşin "Katılma Alacağını" koruyan güçlü mekanizmalar öngörmüştür.</p>
 
             <p>Bu süreci hukuki zemin, önleyici tedbirler ve tasfiye sırasındaki haklar olarak üç ana başlıkta inceleyebiliriz:</p>
 
             <hr class="my-6 border-gray-200" />
 
-            <h3>1. Hukuki Zemin: Eklenecek Değerler (TMK m. 229)</h3>
+            <h2>1. Hukuki Zemin: Eklenecek Değerler (TMK m. 229)</h2>
 
             <p>Mal rejiminin tasfiyesinde, kâğıt üzerinde mal varlığı "yok" veya "azalmış" görünse bile, kanun koyucu belirli şartlarda bu malları <strong>sanki hiç elden çıkarılmamış gibi</strong> hesaba katar. Buna <strong>"Eklenecek Değerler"</strong> denir.</p>
 
@@ -583,11 +668,11 @@ export const blogPosts: BlogPost[] = [
                 <li><strong>Kötü Niyetli Devirler (Süre Sınırı Yoktur):</strong> Bir eşin, <strong>diğer eşin katılma alacağını azaltmak kastıyla</strong> yaptığı devirler, 1 yıl öncesinde yapılmış olsa dahi hesaba katılır. Burada kilit nokta "kastın" ispatıdır.</li>
             </ul>
 
-            <h3>2. Dava Öncesi ve Dava Sırasında Alınacak Tedbirler</h3>
+            <h2>2. Dava Öncesi ve Dava Sırasında Alınacak Tedbirler</h2>
 
             <p>Mal kaçırmayı engellemek veya kaçırılan malın takibini yapmak için atılması gereken proaktif adımlar şunlardır:</p>
 
-            <h4>A. İhtiyati Tedbir Talebi</h4>
+            <h3>A. İhtiyati Tedbir Talebi</h3>
 
             <p>Boşanma davası açılırken veya mal rejimi tasfiyesi davası ile birlikte, mevcut malların devrini önlemek için mahkemeden <strong>İhtiyati Tedbir</strong> talep edilmelidir.</p>
 
@@ -601,21 +686,21 @@ export const blogPosts: BlogPost[] = [
                 <strong>Önemli Not:</strong> Yargıtay uygulamalarında, sadece boşanma davası içerisinde talep edilen mal rejimine ilişkin tedbirler bazen reddedilebilmektedir. Bu nedenle, mal rejimi tasfiyesi davasının boşanma ile birlikte açılması (harcı yatırılarak) ve tedbirin bu dosya üzerinden istenmesi daha garantili bir yoldur.
             </blockquote>
 
-            <h4>B. Aile Konutu Şerhi</h4>
+            <h3>B. Aile Konutu Şerhi</h3>
 
             <p>Eğer taşınmaz aile konutu niteliğindeyse ve henüz satılmadıysa, Tapu Müdürlüğü'ne başvurarak (dava açmadan da yapılabilir) doğrudan <strong>Aile Konutu Şerhi</strong> koydurulabilir. Bu şerh, diğer eşin rızası olmadan evin satılmasını veya ipotek edilmesini engeller.</p>
 
-            <h3>3. Mal Rejiminin Tasfiyesi ve Alacağın Tahsili</h3>
+            <h2>3. Mal Rejiminin Tasfiyesi ve Alacağın Tahsili</h2>
 
             <p>Eş malı kaçırmış olsa bile, tasfiye davasında izlenecek strateji şudur:</p>
 
             <ol>
                 <li><strong>Muvazaa İddiası (TBK m. 19):</strong> Eş, malı satmış gibi gösterip aslında bağışladıysa veya düşük bedelle tanıdık birine devrettiyse, bu işlemin muvazaalı (danışıklı) olduğu ve iptali gerektiği ileri sürülebilir.</li>
-                <li><strong>Hesaba Dahil Etme:</strong> Mal fiilen elden çıkmış olsa bile, o malın <strong>devir tarihindeki değil, tasfiye tarihindeki (karara en yakın) sürüm değeri</strong> üzerinden hesaplama yapılır. Yani mal kaçıran eş, mal elinde olmasa bile, o malın bugünkü değeri üzerinden diğer eşe "Katılma Alacağı" ödemek zorunda kalır.</li>
+                <li><strong>Hesaba Dahil Etme (TMK m. 235):</strong> Mal fiilen elden çıkmış olsa bile değeri tasfiye hesabına eklenir. Eklenecek malın değeri, <strong>malın devredildiği tarih esas alınarak</strong> hesaplanır; mal rejimi sona erdiğinde hâlâ mevcut olan edinilmiş mallar ise tasfiye anındaki değerleriyle hesaba katılır. Devrin muvazaalı olduğu kanıtlanırsa durum ayrıca değerlendirilir.</li>
                 <li><strong>Üçüncü Kişiye Sorumluluk Yükleme (TMK m. 241):</strong> Eğer borçlu eşin mal varlığı, diğer eşin katılma alacağını ödemeye yetmiyorsa; karşılıksız kazandırma yapılan veya kötü niyetle mal devredilen <strong>üçüncü kişiden</strong> de eksik kalan miktar talep edilebilir. Buna "Üçüncü Kişiye Rücu" denir.</li>
             </ol>
 
-            <h3>4. İspat Yükü ve Deliller</h3>
+            <h2>4. İspat Yükü ve Deliller</h2>
 
             <p>Mal kaçırma iddiasında ispat yükü, bunu iddia eden eştedir. Kullanılabilecek en güçlü deliller:</p>
 
@@ -628,7 +713,7 @@ export const blogPosts: BlogPost[] = [
 
             <hr class="my-6 border-gray-200" />
 
-            <h3>Özet Tablo: Eyleme Göre Hukuki Yol</h3>
+            <h2>Özet Tablo: Eyleme Göre Hukuki Yol</h2>
 
             <div class="overflow-x-auto">
                 <table class="w-full text-sm text-left text-gray-600 border border-gray-200">
@@ -666,25 +751,40 @@ export const blogPosts: BlogPost[] = [
     },
     {
         id: "kiraci-tahliye-davasi-sartlari-suresi",
-        title: "Kiracı Tahliye Davası Nasıl Açılır? Şartları ve Süresi 2026",
-        seoTitle: "Kiracı Tahliye Davası: Şartlar ve Süreler (2026)",
+        title: "Kiracı Tahliye Davası Nasıl Açılır? Şartları ve Süresi",
+        seoTitle: "Kiracı Tahliye Davası: Şartlar ve Süreler",
         excerpt: "Kiracı tahliye davası şartları, tahliye taahhütnamesi ile tahliye, kiranın ödenmemesi nedeniyle tahliye ve zorunlu arabuluculuk süreci hakkında güncel hukuki rehber.",
         seoDescription: "Tahliye davası şartları, tahliye taahhütnamesiyle tahliye, kira ödenmediğinde tahliye ve zorunlu arabuluculuk süreci hakkında güncel rehber.",
         date: "13 Haziran 2026",
         dateISO: "2026-06-13",
+        updated: "1 Ocak 2027",
+        updatedISO: "2027-01-01",
         readTime: "7 dk okuma",
         category: "Gayrimenkul Hukuku",
+        sources: [
+            { label: "6098 sayılı Türk Borçlar Kanunu (m. 350-354)", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5" },
+            { label: "6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu (m. 18/B)", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6325&MevzuatTur=1&MevzuatTertip=5" },
+        ],
         content: `
+            <div class="ictihat-ilke">
+                <p><strong>Özetle:</strong></p>
+                <ul>
+                    <li>Kiracı ancak kanunda sayılan sebeplerle çıkarılabilir: başlıcaları tahliye taahhüdü, ihtiyaç ve iki haklı ihtardır (TBK m. 350–352).</li>
+                    <li>Dava açmadan önce arabulucuya başvurmak zorunludur; ilamsız icra yoluyla tahliye bunun dışındadır.</li>
+                    <li>Tahliye taahhüdüne dayanan malik, taahhüt edilen tarihten itibaren bir ay içinde icraya başvurmalı veya dava açmalıdır.</li>
+                    <li>Görevli mahkeme, taşınmazın bulunduğu yerdeki sulh hukuk mahkemesidir.</li>
+                </ul>
+            </div>
             <p>Son yıllarda yaşanan ekonomik gelişmeler ve kira fiyatlarındaki artışlar, ev sahibi ile kiracı arasındaki uyuşmazlıkları zirveye taşımıştır. Bu kapsamda en çok merak edilen konulardan biri de <strong>"Kiracı Tahliye Davası"</strong> süreçleridir. Türk Borçlar Kanunu (TBK), kiracının korunması ilkesini benimsemiş olsa da belirli şartların varlığı halinde ev sahibine kiracıyı tahliye etme hakkı tanımıştır.</p>
 
-            <p>Bu rehberimizde, 2026 yılı güncel mevzuatı ve Yargıtay kararları ışığında kiracı tahliye davası şartlarını, tahliye sebeplerini ve sürecin ne kadar sürdüğünü detaylıca ele alacağız.</p>
+            <p>Bu rehberimizde, güncel mevzuat ve Yargıtay kararları ışığında kiracı tahliye davası şartlarını, tahliye sebeplerini ve sürecin ne kadar sürdüğünü detaylıca ele alacağız.</p>
 
             <hr class="my-6 border-gray-200" />
 
-            <h3>1. En Sık Kullanılan Kiracı Tahliye Sebepleri</h3>
+            <h2>1. En Sık Kullanılan Kiracı Tahliye Sebepleri</h2>
             <p>Ev sahibinin kiracıyı keyfi olarak evden çıkarması yasal olarak mümkün değildir. Tahliye için kanunda sınırlı olarak sayılan sebeplerden en az birinin gerçekleşmiş olması gerekir:</p>
 
-            <h4>A. Yazılı Tahliye Taahhütnamesi ile Tahliye</h4>
+            <h3>A. Yazılı Tahliye Taahhütnamesi ile Tahliye</h3>
             <p>Kiracının, kiralananı belirli bir tarihte boşaltmayı yazılı olarak üstlendiği belgedir. Tahliye taahhütnamesinin geçerli olabilmesi için şu şartlar zorunludur:</p>
             <ul>
                 <li><strong>Yazılı Olmalıdır:</strong> Sözlü taahhüt geçersizdir.</li>
@@ -692,19 +792,19 @@ export const blogPosts: BlogPost[] = [
                 <li><strong>Düzenleme Tarihi Kira Sözleşmesinden Sonra Olmalıdır:</strong> En kritik şart budur. Kira sözleşmesi ile aynı gün veya sözleşme imzalanmadan önce alınan taahhütnameler Yargıtay kararlarına göre geçersiz sayılır. Tahliye tarihi ise net olarak belirtilmelidir.</li>
             </ul>
 
-            <h4>B. İhtiyaç Nedeniyle Tahliye (Gereksinim)</h4>
+            <h3>B. İhtiyaç Nedeniyle Tahliye (Gereksinim)</h3>
             <p>Ev sahibinin kendisi, eşi, altsoyu (çocukları, torunları), üstsoyu (anne, babası) veya kanunen bakmakla yükümlü olduğu diğer kişiler için konut veya işyeri gereksinimi ortaya çıkarsa tahliye davası açılabilir. Bu ihtiyacın <strong>gerçek, samimi ve zorunlu</strong> olması şarttır. Geçici veya spekülatif ihtiyaçlar tahliye nedeni sayılmaz.</p>
 
-            <h4>C. İki Haklı İhtar Nedeniyle Tahliye</h4>
+            <h3>C. İki Haklı İhtar Nedeniyle Tahliye</h3>
             <p>Bir kira yılı içerisinde, kira bedelinin ödenmemesi nedeniyle kiracıya farklı aylarda <strong>iki haklı ihtarname</strong> çekilmişse, ev sahibi kira yılının bitiminden itibaren 1 ay içinde tahliye davası açabilir. İhtarnamelerin noter kanalıyla çekilmesi ispat kolaylığı açısından çok önemlidir.</p>
 
             <hr class="my-6 border-gray-200" />
 
-            <h3>2. Kira Uyuşmazlıklarında Zorunlu Arabuluculuk Şartı</h3>
-            <p>Yasal düzenlemeler uyarınca, kira uyuşmazlıklarında doğrudan dava açılması mümkün değildir. <strong>Tahliye davası açmadan önce arabulucuya başvurulması zorunludur.</strong></p>
+            <h2>2. Kira Uyuşmazlıklarında Zorunlu Arabuluculuk Şartı</h2>
+            <p>Yasal düzenlemeler uyarınca, kira uyuşmazlıklarında kural olarak doğrudan dava açılamaz. <strong>Tahliye davası açmadan önce arabulucuya başvurulması zorunludur</strong> (6325 sayılı Kanun m. 18/B). Tek istisna, kiralananın İcra ve İflas Kanunu uyarınca ilamsız icra yoluyla tahliyesidir; bu yolda arabuluculuk aranmaz.</p>
             <p>Arabuluculuk sürecinde taraflar anlaşamazsa, arabulucunun düzenlediği "anlaşmazlık son tutanağı" ile birlikte Sulh Hukuk Mahkemesinde dava açılabilir. Arabuluculuk süreci genellikle 3 ila 4 hafta içerisinde tamamlanmaktadır.</p>
 
-            <h3>3. Kiracı Tahliye Davası Ne Kadar Sürer?</h3>
+            <h2>3. Kiracı Tahliye Davası Ne Kadar Sürer?</h2>
             <p>Tahliye davalarının süresi, dayanılan tahliye sebebine ve mahkemenin iş yoğunluğuna göre değişiklik gösterir:</p>
 
             <div class="overflow-x-auto my-6">
@@ -737,11 +837,11 @@ export const blogPosts: BlogPost[] = [
             </div>
 
             <blockquote class="bg-blue-50 border-l-4 border-blue-600 p-4 my-4 italic text-gray-700">
-                <strong>Profesyonel Tavsiye:</strong> Tahliye taahhütnamelerinde süreler çok katıdır. Taahhüt edilen tarihten itibaren <strong>1 ay içinde</strong> icra takibi veya dava açılmazsa hak düşer ve taahhütname geçerliliğini yitirir. Bu nedenle süre takibinin profesyonel bir gayrimenkul avukatı tarafından yapılması kritik önem taşır.
+                <strong>Süreye dikkat:</strong> Tahliye taahhütnamelerinde süreler çok katıdır. Taahhüt edilen tarihten itibaren <strong>1 ay içinde</strong> icra takibi veya dava açılmazsa hak düşer ve taahhütname geçerliliğini yitirir. Bu nedenle tahliye tarihi ve bir aylık süre baştan not edilmelidir.
             </blockquote>
 
-            <h3>4. Görevli ve Yetkili Mahkeme</h3>
-            <p>Kiracı tahliye davalarında görevli mahkeme **Sulh Hukuk Mahkemesi**'dir. Yetkili mahkeme ise taşınmazın bulunduğu yer mahkemesidir. Örneğin, İstanbul Kartal'daki bir taşınmaz için açılacak tahliye davasında **İstanbul Anadolu (Kartal) Sulh Hukuk Mahkemeleri** yetkilidir.</p>
+            <h2>4. Görevli ve Yetkili Mahkeme</h2>
+            <p>Kiracı tahliye davalarında görevli mahkeme <strong>Sulh Hukuk Mahkemesi</strong>'dir. Yetkili mahkeme ise taşınmazın bulunduğu yer mahkemesidir. Örneğin, İstanbul Kartal'daki bir taşınmaz için açılacak tahliye davasında <strong>İstanbul Anadolu (Kartal) Sulh Hukuk Mahkemeleri</strong> yetkilidir.</p>
 
             <p><em>Uyarı: Bu makaledeki bilgiler genel bilgilendirme amaçlı olup yasal danışmanlık yerine geçmez. Kira hukuku süreleri ve usul kuralları çok sıkı olan bir alandır; hak kaybına uğramamak adına bir avukata danışmanız önerilir.</em></p>
         `
@@ -754,56 +854,72 @@ export const blogPosts: BlogPost[] = [
         seoDescription: "Fatura ve cari hesap alacaklarının tahsili, ihtiyati haciz, ticari arabuluculuk ve icra takibi süreçleri: şirket yöneticileri için hukuki rehber.",
         date: "13 Haziran 2026",
         dateISO: "2026-06-13",
+        updated: "1 Ocak 2027",
+        updatedISO: "2027-01-01",
         readTime: "8 dk okuma",
         category: "Ticaret Hukuku",
+        sources: [
+            { label: "2004 sayılı İcra ve İflas Kanunu (m. 62, 67, 168-169, 257-264)", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3" },
+            { label: "6102 sayılı Türk Ticaret Kanunu (m. 5/A, 21)", url: "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&MevzuatTur=1&MevzuatTertip=5" },
+        ],
         content: `
+            <div class="ictihat-ilke">
+                <p><strong>Özetle:</strong></p>
+                <ul>
+                    <li>Fatura ve cari hesap alacağında ilk adım belgelendirmedir; faturaya itiraz süresi 8 gündür (TTK m. 21/2).</li>
+                    <li>Vadesi gelmiş ve rehinle güvence altına alınmamış alacak için mahkemeden ihtiyati haciz istenebilir; karar 10 gün içinde icraya konulmalıdır.</li>
+                    <li>İlamsız takipte itiraz süresi 7 gündür ve itiraz takibi durdurur; kambiyo takibinde süre 5 gündür.</li>
+                    <li>Ticari alacak davalarında, itirazın iptali davası dahil, önce arabulucuya başvurmak dava şartıdır (TTK m. 5/A).</li>
+                </ul>
+            </div>
             <p>Ticari hayatta nakit akışının düzenli sağlanması, şirketlerin sürdürülebilirliği açısından hayati öneme sahiptir. Ancak mal teslimi veya hizmet ifasına rağmen zamanında ödenmeyen faturalar, cari hesap alacakları ve karşılıksız çek/senetler şirketleri ciddi finansal dar boğazlara sürükleyebilir. Bu gibi durumlarda, yasal süreçlerin hızlı ve doğru işletilmesi alacağın tahsil kabiliyetini doğrudan belirler.</p>
 
-            <p>Bu rehberimizde, şirketlerin ticari alacaklarını tahsil ederken kullanabileceği hukuki mekanizmaları, icra takibi yöntemlerini ve **ihtiyati haciz** gibi koruyucu önlemleri şirket yöneticileri için sadeleştirerek ele alacağız.</p>
+            <p>Bu rehberimizde, şirketlerin ticari alacaklarını tahsil ederken kullanabileceği hukuki mekanizmaları, icra takibi yöntemlerini ve <strong>ihtiyati haciz</strong> gibi koruyucu önlemleri şirket yöneticileri için sadeleştirerek ele alacağız.</p>
 
             <hr class="my-6 border-gray-200" />
 
-            <h3>1. Ticari Alacak Türleri ve Belgelendirme</h3>
+            <h2>1. Ticari Alacak Türleri ve Belgelendirme</h2>
             <p>Bir icra takibinin başarıya ulaşmasındaki en önemli unsur alacağın belgelendirilmesidir. Şirketlerin en sık karşılaştığı alacak türleri şunlardır:</p>
             <ul>
-                <li><strong>Fatura ve Cari Hesap Alacakları:</strong> Satılan mal veya verilen hizmet karşılığında düzenlenen faturaya ve taraflar arasındaki cari hesap ekstresine dayanan alacaklardır. Faturaya 8 gün içinde itiraz edilmemesi, içeriğinin kabul edildiği anlamına gelir (TTK m. 21/2).</li>
+                <li><strong>Fatura ve Cari Hesap Alacakları:</strong> Satılan mal veya verilen hizmet karşılığında düzenlenen faturaya ve taraflar arasındaki cari hesap ekstresine dayanan alacaklardır. Faturayı alan kişi 8 gün içinde itiraz etmezse içeriğini kabul etmiş sayılır (TTK m. 21/2); ancak bu, malın teslim edildiğini tek başına ispatlamaz.</li>
                 <li><strong>Kambiyo Senetleri (Çek, Senet/Bono):</strong> Ticari işlemlerde en güçlü güvencelerden biridir. Kambiyo senetlerine dayalı icra takipleri, normal takiplere göre çok daha hızlı sonuçlanır.</li>
                 <li><strong>Sözleşmeye Dayalı Alacaklar:</strong> İki şirket arasında imzalanmış, teslim ve ödeme vadelerini belirten yazılı sözleşmelerdir.</li>
             </ul>
 
-            <h3>2. Alacak Tahsilinde Hızlı Çözüm: İhtiyati Haciz Kararı</h3>
-            <p>Borçlunun mallarını kaçırmasını veya gizlemesini önlemek amacıyla, henüz icra takibi kesinleşmeden önce mahkemeden alınan geçici hukuki koruma kararına **İhtiyati Haciz** denir.</p>
+            <h2>2. Alacak Tahsilinde Hızlı Çözüm: İhtiyati Haciz Kararı</h2>
+            <p>Borçlunun mallarını kaçırmasını veya gizlemesini önlemek amacıyla, henüz icra takibi kesinleşmeden önce mahkemeden alınan geçici hukuki koruma kararına <strong>İhtiyati Haciz</strong> denir.</p>
             <p>Şirketlerin alacaklarını garanti altına alması için en etkili hukuki yoldur. İhtiyati haciz kararı alabilmek için:</p>
             <ul>
                 <li>Alacağın vadesinin gelmiş (muaccel) olması,</li>
                 <li>Alacağın bir rehinle teminat altına alınmamış olması,</li>
                 <li>Alacağın varlığına dair mahkemeye yaklaşık bir ispat sunulması (fatura, sevk irsaliyesi, sözleşme vb.) gerekir.</li>
+                <li>Kural olarak <strong>teminat</strong> gösterilir; alacak bir ilama dayanıyorsa teminat aranmaz (İİK m. 259).</li>
             </ul>
-            <p>Karar alındıktan sonra 10 gün içinde icra dairesine başvurularak borçlunun banka hesaplarına, araçlarına ve tapularına **anında fiili veya kaydi haciz** uygulanır. Bu durum, borçlu şirketi anlaşma masasına oturmaya zorlayan en büyük kozdur.</p>
+            <p>Karar alındıktan sonra 10 gün içinde icra dairesine başvurularak borçlunun banka hesaplarına, araçlarına ve tapularına <strong>anında fiili veya kaydi haciz</strong> uygulanır. Bu durum, borçlu şirketi anlaşma masasına oturmaya zorlayan en büyük kozdur.</p>
 
             <hr class="my-6 border-gray-200" />
 
-            <h3>3. İcra Takip Yolları ve İtiraz Süreçleri</h3>
+            <h2>3. İcra Takip Yolları ve İtiraz Süreçleri</h2>
             <p>Şirketler alacakları için temelde iki farklı icra takibi yolu seçebilir:</p>
 
-            <h4>A. Genel Haciz Yoluyla İlamsız Takip</h4>
+            <h3>A. Genel Haciz Yoluyla İlamsız Takip</h3>
             <p>Herhangi bir mahkeme kararı veya kambiyo senedi olmadan, sadece fatura veya sözleşmeye dayanarak (hatta belgesiz olarak bile) açılabilen takip türüdür.
-            Borçluya ödeme emri gönderilir. **Borçlunun ödeme emrine 7 gün içinde itiraz etme hakkı vardır.** İtiraz edildiği anda icra takibi durur.</p>
+            Borçluya ödeme emri gönderilir. <strong>Borçlunun ödeme emrine 7 gün içinde itiraz etme hakkı vardır.</strong> İtiraz edildiği anda icra takibi durur.</p>
 
-            <h4>B. Kambiyo Senetlerine Özgü Haciz Yolu</h4>
-            <p>Alacağın çek veya bonoya (senet) dayanması durumunda açılır. Borçlunun itiraz süresi **5 gündür** ve itiraz etmek takibi kendiliğinden durdurmaz (satışı durdurur). İtiraz ancak İcra Mahkemesine yapılabilir.</p>
+            <h3>B. Kambiyo Senetlerine Özgü Haciz Yolu</h3>
+            <p>Alacağın çek veya bonoya (senet) dayanması durumunda açılır. Borçlunun itiraz süresi <strong>5 gündür</strong> ve itiraz etmek takibi kendiliğinden durdurmaz (satışı durdurur). İtiraz ancak İcra Mahkemesine yapılabilir.</p>
 
             <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg my-6">
-                <p className="text-amber-800 text-sm md:text-base">
-                    <strong>Kritik Uyarı:</strong> İlamsız icra takiplerinde borçlu şirketin kötü niyetli olarak borca itiraz etmesi durumunda, alacaklı şirket **İtirazın İptali Davası** açmalıdır. Mahkeme alacaklıyı haklı bulursa, borçlu şirket alacağın yanı sıra en az **%20 oranında İcra İnkar Tazminatı** ödemeye mahkum edilir.
+                <p class="text-amber-800 text-sm md:text-base">
+                    <strong>Kritik Uyarı:</strong> İlamsız icra takiplerinde borçlu şirketin kötü niyetli olarak borca itiraz etmesi durumunda, alacaklı şirket <strong>İtirazın İptali Davası</strong> açmalıdır. Mahkeme alacaklıyı haklı bulursa, borçlu şirket alacağın yanı sıra en az <strong>%20 oranında İcra İnkar Tazminatı</strong> ödemeye mahkum edilir.
                 </p>
             </div>
 
-            <h3>4. Zorunlu Ticari Arabuluculuk Süreci</h3>
-            <p>Türk Ticaret Kanunu (TTK m. 5/A) uyarınca, konusu bir miktar paranın ödenmesi olan ticari uyuşmazlıklarda dava açmadan önce **arabuluculuk sürecinin tamamlanmış olması dava şartıdır.**</p>
+            <h2>4. Zorunlu Ticari Arabuluculuk Süreci</h2>
+            <p>Türk Ticaret Kanunu (TTK m. 5/A) uyarınca, konusu bir miktar paranın ödenmesi olan ticari uyuşmazlıklarda dava açmadan önce <strong>arabuluculuk sürecinin tamamlanmış olması dava şartıdır.</strong></p>
             <p>İcra takibine itiraz edilmesi sonucu açılacak İtirazın İptali davalarından önce de ticari arabulucuya başvurulması zorunludur. Arabuluculuk aşamasında anlaşma sağlanırsa düzenlenen tutanak mahkeme ilamı hükmündedir ve doğrudan icra edilebilir.</p>
 
-            <h3>Özet Tablo: Ticari Alacak Yönetim Adımları</h3>
+            <h2>Özet Tablo: Ticari Alacak Yönetim Adımları</h2>
             <div class="overflow-x-auto my-6">
                 <table class="w-full text-sm text-left text-gray-600 border border-gray-200">
                     <thead class="text-xs text-gray-700 uppercase bg-gray-50">
@@ -817,7 +933,7 @@ export const blogPosts: BlogPost[] = [
                         <tr class="bg-white border-b">
                             <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap border-r">1. Adım</td>
                             <td class="px-6 py-4 border-r">Faturanın Karşı Tarafa Tebliği & Cari Hesap Mutabakatı</td>
-                            <td class="px-6 py-4">8 günlük itiraz süresi başlar, alacak kesinleşir.</td>
+                            <td class="px-6 py-4">8 günlük itiraz süresi başlar; itiraz edilmezse fatura içeriği kabul edilmiş sayılır (aksi ispatlanabilir).</td>
                         </tr>
                         <tr class="bg-white border-b">
                             <td class="px-6 py-4 font-medium text-gray-900 whitespace-nowrap border-r">2. Adım</td>
@@ -843,7 +959,7 @@ export const blogPosts: BlogPost[] = [
                 </table>
             </div>
 
-            <p><em>Not: Şirketlerin alacak takipleri yüksek meblağlar içerdiğinden, usul hataları alacağın tamamen tahsil edilemez hale gelmesine sebep olabilir. Sürecin başından itibaren uzman bir ticaret ve icra avukatı ile çalışılması firmanızın finansal güvenliği için elzemdir.</em></p>
+            <p><em>Not: Şirketlerin alacak takipleri yüksek meblağlar içerdiğinden, usul hataları alacağın tamamen tahsil edilemez hale gelmesine sebep olabilir. Bu yazı genel bilgilendirme amaçlıdır; somut olaylar için hukuki danışmanlık yerine geçmez.</em></p>
         `
     },
     {

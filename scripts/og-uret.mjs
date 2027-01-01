@@ -2,6 +2,7 @@
 /**
  * Paylaşım kartlarını (Open Graph / X, 1200×630 JPEG) üretir:
  *   public/og/blog/<yazı-id>.jpg   her yazı için başlık + konu görseli
+ *   public/og/video/<yazı-id>.webp video kapaklarının ekranda gösterilen küçük kopyası
  *   public/og-image-1200x630.jpg   varsayılan kart (yalnızca --varsayilan ile)
  *
  * `npm run build` içinde, next build'den önce çalışır. Kartlar bilerek bir sayfa
@@ -168,3 +169,16 @@ await Promise.all(
 );
 for (const file of fs.readdirSync(CACHE)) if (!used.has(file)) fs.rmSync(path.join(CACHE, file));
 console.log(`[og] ${posts.length} paylaşım kartı hazır (${fresh} yeni üretildi)`);
+
+// Video kapakları: YouTube ve yapılandırılmış veri 1280×720 JPEG'i kullanır, sayfalar bu hafif kopyayı.
+const VIDEO = path.join(ROOT, "public", "video");
+const VIDEO_OUT = path.join(ROOT, "public", "og", "video");
+fs.rmSync(VIDEO_OUT, { recursive: true, force: true });
+fs.mkdirSync(VIDEO_OUT, { recursive: true });
+const posters = fs.readdirSync(VIDEO).filter((file) => file.endsWith(".jpg"));
+await Promise.all(
+    posters.map((file) =>
+        sharp(path.join(VIDEO, file)).resize({ width: 960 }).webp({ quality: 78 }).toFile(path.join(VIDEO_OUT, file.replace(/\.jpg$/, ".webp"))),
+    ),
+);
+console.log(`[og] ${posters.length} video kapağı küçültüldü`);

@@ -9,7 +9,7 @@ import { OFFICE_HOURS, PHONE_HREF, whatsappHref } from "@/lib/contact";
 import { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import OpenChatButton from "@/components/OpenChatButton";
-import { OFFICE_MAP_URL, pageMetadata } from "@/lib/seo";
+import { breadcrumbJsonLd, OFFICE_MAP_URL, ORGANIZATION_ID, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
     title: "Kartal Avukat Randevu ve İletişim - Hukuk Bürosu",
@@ -23,12 +23,8 @@ const jsonLd = {
     'name': 'İletişim',
     'description': 'Asil Hukuk Bürosu iletişim bilgileri.',
     'url': 'https://asilhukuk.net/iletisim',
-    'mainEntity': {
-        '@type': 'LegalService',
-        'name': 'Asil Hukuk Bürosu',
-        'telephone': '0530 432 20 25',
-        'email': 'emre@asilhukuk.net'
-    }
+    // Adres, telefon ve çalışma saatleri kök düzendeki LegalService kaydında durur.
+    'mainEntity': { '@id': ORGANIZATION_ID }
 }
 
 const channels = [
@@ -67,6 +63,12 @@ export default function ContactPage() {
         <div className="flex min-h-screen flex-col bg-ivory-100 transition-colors duration-300 dark:bg-slate-950">
             <Header />
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(breadcrumbJsonLd([{ name: "İletişim", path: "/iletisim" }])),
+                }}
+            />
 
             <main className="flex-grow">
                 {/* Başlık */}

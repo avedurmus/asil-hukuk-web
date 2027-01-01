@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import BlogListClient from "./BlogListClient";
+import TopicNav from "@/components/TopicNav";
 import PodcastStrip from "@/components/PodcastStrip";
 import { getAllPosts, toSummary } from "@/lib/posts";
 import { getEpisodes } from "@/lib/podcast";
@@ -24,7 +25,9 @@ export default function BlogIndexPage() {
         "@context": "https://schema.org",
         "@type": "ItemList",
         name: "Asil Hukuk — Hukuk Blogu",
-        itemListElement: sortedPosts.map((post, index) => ({
+        numberOfItems: sortedPosts.length,
+        // Sayfa HTML'inde görünen ilk yazılar; tam liste konu sayfalarındaki şemalarda.
+        itemListElement: sortedPosts.slice(0, 24).map((post, index) => ({
             "@type": "ListItem",
             position: index + 1,
             url: `https://asilhukuk.net/blog/${post.id}`,
@@ -64,6 +67,7 @@ export default function BlogIndexPage() {
 
                 <div className="max-w-7xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
                     <BlogListClient posts={sortedPosts.map(toSummary)} />
+                    <TopicNav className="mt-20" heading="Konulara göre tüm yazılar" />
                 </div>
             </main>
             <Footer />

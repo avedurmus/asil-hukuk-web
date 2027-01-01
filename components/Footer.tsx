@@ -68,7 +68,7 @@ export default function Footer() {
 
                     {/* Çalışma alanları */}
                     <div className="lg:col-span-3">
-                        <h3 className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-white">Çalışma Alanları</h3>
+                        <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-white">Çalışma Alanları</h2>
                         <ul className="space-y-3 text-[15px]">
                             {siteContent.services.map((s) => (
                                 <li key={s.id}>
@@ -82,7 +82,7 @@ export default function Footer() {
 
                     {/* Kurumsal */}
                     <div className="lg:col-span-2">
-                        <h3 className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-white">Büro</h3>
+                        <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-white">Büro</h2>
                         <ul className="space-y-3 text-[15px]">
                             {corporateLinks.map((l) => (
                                 <li key={l.href}>
@@ -96,7 +96,7 @@ export default function Footer() {
 
                     {/* İletişim */}
                     <div className="lg:col-span-3">
-                        <h3 className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-white">İletişim</h3>
+                        <h2 className="mb-6 text-xs font-semibold uppercase tracking-[0.2em] text-white">İletişim</h2>
                         <ul className="space-y-4 text-[15px]">
                             <li className="flex items-start gap-3">
                                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" />

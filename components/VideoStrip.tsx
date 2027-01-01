@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
-import YouTubePlayer, { formatVideoDuration } from "@/components/YouTubePlayer";
+import YouTubePlayer, { formatVideoDuration, posterSrc } from "@/components/YouTubePlayer";
 import type { HomeVideo } from "@/lib/videos";
 
 type ReadyVideo = HomeVideo & { youtubeId: string };
@@ -86,7 +86,7 @@ export default function VideoStrip({ videos, count, channelUrl }: { videos: Home
                                     >
                                         <span className={`block aspect-video w-28 shrink-0 overflow-hidden rounded-lg bg-primary-950 sm:w-32 ${active ? "ring-2 ring-gold-500" : ""}`}>
                                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img src={video.poster} alt="" width={1280} height={720} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                                            <img src={posterSrc(video.poster)} alt="" width={1280} height={720} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                                         </span>
                                         <span className="min-w-0">
                                             <span className={`line-clamp-2 text-[15px] font-semibold leading-snug transition-colors group-hover:text-gold-700 dark:group-hover:text-gold-300 ${active ? "text-gold-700 dark:text-gold-400" : "text-slate-900 dark:text-slate-100"}`}>

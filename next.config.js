@@ -82,7 +82,14 @@ const nextConfig = {
     async headers() {
         // `/_statik/` kopyalarına noindex başlığı bilerek verilmez: yanlışlıkla asıl
         // sayfalara yansırsa site aramadan düşer. Kopyalardaki canonical etiketi yeterlidir.
-        return [{ source: "/:path*", headers: securityHeaders }];
+        const cache = (days) => [{ key: "Cache-Control", value: `public, max-age=${days * 86400}, stale-while-revalidate=86400` }];
+        return [
+            { source: "/:path*", headers: securityHeaders },
+            // `public/` dosyaları varsayılan olarak her ziyarette yeniden doğrulanır. Görsel, ses ve
+            // videolar nadiren değişir; değişen bir görsel yeni adla eklenmelidir, yoksa bir hafta eskisi görünür.
+            { source: "/:folder(images|brand|video|podcast)/:path*", headers: cache(7) },
+            { source: "/og/:path*", headers: cache(1) },
+        ];
     },
     async rewrites() {
         return {

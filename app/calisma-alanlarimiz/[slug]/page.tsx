@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { services } from "@/data/services";
 import { getAllPosts } from "@/lib/posts";
+import { topicForCategory, topicPath } from "@/lib/categories";
 import { faqs } from "@/data/faq";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Clock, ExternalLink, MessageCircle, Phone, CalendarCheck, Plus, Scale } from "lucide-react";
 import Image from "next/image";
@@ -83,6 +84,8 @@ export default async function ServiceDetailPage({ params }: Props) {
     const relatedFaqs = faqs
         .filter((faq) => service.faqCategories.includes(faq.category) || service.faqIds?.includes(faq.id))
         .slice(0, 4);
+
+    const topic = topicForCategory(service.blogCategories[0]);
 
     const Icon = service.icon;
     const otherServices = services.filter((s) => s.id !== service.id);
@@ -241,9 +244,9 @@ export default async function ServiceDetailPage({ params }: Props) {
                                     {relatedFaqs.map((faq) => (
                                         <details key={faq.id} className="group">
                                             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-                                                <span className="font-serif text-lg text-slate-900 dark:text-slate-100">
+                                                <h3 className="font-serif text-lg text-slate-900 dark:text-slate-100">
                                                     {faq.question}
-                                                </span>
+                                                </h3>
                                                 <Plus className="h-5 w-5 shrink-0 text-gold-600 transition-transform duration-300 group-open:rotate-45" />
                                             </summary>
                                             <div className="space-y-3 pb-6 leading-relaxed text-slate-600 dark:text-slate-400">
@@ -287,6 +290,15 @@ export default async function ServiceDetailPage({ params }: Props) {
                                         </li>
                                     ))}
                                 </ul>
+                                {topic && (
+                                    <Link
+                                        prefetch={false}
+                                        href={topicPath(topic)}
+                                        className="mt-7 inline-flex items-center gap-2 border-b border-gold-500 pb-0.5 font-semibold text-primary-900 dark:text-slate-100"
+                                    >
+                                        Konudaki tüm yazılar: {topic.name} <ArrowRight className="h-4 w-4" />
+                                    </Link>
+                                )}
                             </div>
                         )}
                     </div>

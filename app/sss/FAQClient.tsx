@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Search, X, ArrowRight } from "lucide-react";
 import { faqCategories, faqs, type FAQCategoryId } from "@/data/faq";
-import { blogPosts } from "@/data/blogPosts";
 
 /** Türkçe karakterleri ve noktalama işaretlerini arama için sadeleştirir. */
 function normalize(value: string): string {
@@ -21,9 +20,8 @@ function normalize(value: string): string {
         .trim();
 }
 
-const postTitles = new Map(blogPosts.map((post) => [post.id, post.title]));
-
-export default function FAQClient() {
+/** `postTitles`: ayrıntılı yazı bağlantılarının başlıkları; sunucuda hazırlanır ki yazı metinleri tarayıcıya inmesin. */
+export default function FAQClient({ postTitles }: { postTitles: Record<string, string> }) {
     const [query, setQuery] = useState("");
     const [activeCategory, setActiveCategory] = useState<FAQCategoryId | "all">("all");
     // Başka sayfalardan /sss#soru-kimligi ile gelen ziyaretçi, sorunun cevabını açık bulsun.
@@ -142,9 +140,9 @@ export default function FAQClient() {
 
             {grouped.length === 0 ? (
                 <div className="text-center bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-2xl p-12">
-                    <h3 className="font-serif text-xl font-medium text-slate-900 dark:text-slate-100 mb-2">
+                    <h2 className="font-serif text-xl font-medium text-slate-900 dark:text-slate-100 mb-2">
                         Aramanıza uygun bir soru bulunamadı
-                    </h3>
+                    </h2>
                     <p className="text-slate-600 dark:text-slate-400 mb-6">
                         Farklı bir kelime deneyebilir veya durumunuzu doğrudan bize iletebilirsiniz.
                     </p>
@@ -174,7 +172,7 @@ export default function FAQClient() {
                             <div className="space-y-4">
                                 {items.map((faq) => {
                                     const relatedTitle = faq.relatedPostId
-                                        ? postTitles.get(faq.relatedPostId)
+                                        ? postTitles[faq.relatedPostId]
                                         : undefined;
 
                                     return (
@@ -185,9 +183,9 @@ export default function FAQClient() {
                                         >
                                             <details className="group" open={query.trim().length > 0 || linkedId === faq.id}>
                                                 <summary className="flex justify-between items-start gap-4 cursor-pointer list-none p-6 text-slate-900 dark:text-slate-100 hover:text-primary-800 dark:hover:text-gold-300 transition-colors">
-                                                    <span className="font-serif text-lg leading-snug sm:text-xl">
+                                                    <h3 className="font-serif text-lg leading-snug sm:text-xl">
                                                         {faq.question}
-                                                    </span>
+                                                    </h3>
                                                     <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-300 text-primary-900 transition-all duration-300 group-open:rotate-180 group-open:border-gold-500 group-open:bg-gold-500 group-open:text-white dark:border-slate-700 dark:text-slate-100">
                                                         <ChevronDown className="h-4 w-4" />
                                                     </span>

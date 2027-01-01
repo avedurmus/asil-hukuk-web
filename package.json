@@ -9,6 +9,7 @@
         "start": "next start",
         "lint": "next lint",
         "makale:dogrula": "node scripts/makale-dogrula.mjs",
+        "seo:dogrula": "node scripts/seo-dogrula.mjs",
         "podcast:dogrula": "node scripts/podcast-dogrula.mjs",
         "podcast:seslendir": "node scripts/podcast-seslendir.mjs",
         "video:dogrula": "node scripts/video-dogrula.mjs",

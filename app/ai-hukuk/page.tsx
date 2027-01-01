@@ -4,7 +4,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
     title: "Girişimler İçin Hukuk ve Yapay Zekâ",
-    description: "Şirketler ve girişimler için sözleşme, şirketler hukuku, iş hukuku ve KVKK danışmanlığı. Yapay zekâyı hangi işlerde yardımcı araç olarak kullandığımızı açıklıyoruz.",
+    description: "Şirketlere sözleşme, şirketler hukuku, iş hukuku ve KVKK danışmanlığı. Yapay zekâyı hangi işlerde yardımcı araç olarak kullandığımızı açıklıyoruz.",
     path: "/ai-hukuk",
 });
 

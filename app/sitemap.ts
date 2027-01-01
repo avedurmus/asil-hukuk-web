@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { services } from '@/data/services'
 import { getAllPosts } from '@/lib/posts'
+import { blogTopics, topicPath } from '@/lib/categories'
 import { SITE_URL } from '@/lib/seo'
 
 /**
@@ -38,6 +39,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
         }
     })
 
+    const topicPages: MetadataRoute.Sitemap = blogTopics.map((topic) => {
+        const newest = posts.find((post) => topic.categories.includes(post.category))
+        return {
+            url: `${SITE_URL}${topicPath(topic)}`,
+            lastModified: newest ? postDate(newest.updatedISO ?? newest.dateISO) : undefined,
+            changeFrequency: 'weekly',
+            priority: 0.8,
+        }
+    })
+
     const blogPages: MetadataRoute.Sitemap = posts.map((post) => ({
         url: `${SITE_URL}/blog/${post.id}`,
         lastModified: postDate(post.updatedISO ?? post.dateISO),
@@ -45,5 +56,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.7,
     }))
 
-    return [...staticPages, ...servicePages, ...blogPages]
+    return [...staticPages, ...servicePages, ...topicPages, ...blogPages]
 }

@@ -150,7 +150,8 @@ const jsonLd = {
         'https://www.facebook.com/asilhukuk',
         'https://www.instagram.com/asilhukuk',
         'https://www.linkedin.com/in/avukat-emre-durmu%C5%9F-a5981523/',
-        'https://x.com/AsilHukuk'
+        'https://x.com/AsilHukuk',
+        'https://www.youtube.com/channel/UCulElkY8utcicosHvaa0ueQ'
     ]
 }
 

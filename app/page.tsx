@@ -166,14 +166,14 @@ export default function Home() {
                             {featuredFaqs.map((faq) => (
                                 <details key={faq.id} className="group">
                                     <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-                                        <span>
+                                        <div>
                                             <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-700 dark:text-gold-400">
                                                 {faq.category}
                                             </span>
-                                            <span className="mt-1 block font-serif text-lg text-slate-900 dark:text-slate-100 sm:text-xl">
+                                            <h3 className="mt-1 font-serif text-lg text-slate-900 dark:text-slate-100 sm:text-xl">
                                                 {faq.question}
-                                            </span>
-                                        </span>
+                                            </h3>
+                                        </div>
                                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-300 text-primary-900 transition-all duration-300 group-open:rotate-45 group-open:border-gold-500 group-open:bg-gold-500 group-open:text-white dark:border-slate-700 dark:text-slate-100">
                                             <Plus className="h-4 w-4" />
                                         </span>

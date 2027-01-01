@@ -89,7 +89,8 @@ ihtiyati haciz, ihalenin feshi).
 - Yeni kanun değişiklikleri, Yargıtay Hukuk/Ceza Genel Kurulu ve İçtihadı
   Birleştirme kararları, Anayasa Mahkemesi kararları önceliklidir.
 - Tıklanma için arama talebi yüksek soru kalıplarını öncele; başlık ve
-  `seoTitle` bu kalıplardan biriyle başlasın:
+  `seoTitle` bu kalıplardan biriyle başlasın (başka bir yazının arama başlığını
+  tekrarlama; denetim aynı başlığı reddeder):
   - Aile: boşanma davası ne kadar sürer, anlaşmalı boşanma protokolü,
     nafaka ne kadar / ne zaman biter, velayet kime verilir, mal paylaşımı.
   - İş: kıdem tazminatı kimlere ödenir / nasıl hesaplanır, ihbar süresi,
@@ -209,7 +210,8 @@ Her makale `content/makaleler/<YYYY-MM-DD>-<id>.json` dosyasıdır:
     cümle olsun. İkisinde de reklam niteliğinde ifade kullanma.
 - `category`: `Aile Hukuku`, `İş Hukuku`, `Ceza Hukuku`, `Gayrimenkul Hukuku`,
   `Miras Hukuku`, `Ticaret Hukuku`, `İcra Hukuku`, `Arabuluculuk` (gerekirse
-  `Anayasa Hukuku`, `Genel`).
+  `Anayasa Hukuku`, `Genel`). Yeni bir kategori açılırsa `lib/categories.ts` içinde bir
+  konu sayfasına bağlanmalıdır.
 - `kind`: yazı ağırlıkla kararların incelemesiyse `"ictihat"` (en az 2 karar
   gerekir), değilse `"makale"`.
 - `social`: Sosyal medya paylaşım metinleri; zorunludur. Yazım kuralları
@@ -224,7 +226,8 @@ Her makale `content/makaleler/<YYYY-MM-DD>-<id>.json` dosyasıdır:
 1. `npm run makale:dogrula` hatasız geçmeli; hata varsa düzelt.
 2. **Video:** `docs/video.md` dosyasındaki "Otomatik görev için talimat" bölümünü (V0–V4)
    uygula. Video adımındaki bir hata makalenin yayımlanmasını engellemez.
-3. `npm run build` başarılı olmalı.
+3. `npm run build` başarılı olmalı; ardından `npm run seo:dogrula` **hata** vermemeli
+   (uyarılar yayını engellemez).
 4. Commit mesajı: `feat(blog): günlük makale (<YYYY-MM-DD>)`, gövdede makale
    başlığı. Video dosyaları (`content/video/`, `public/video/`) aynı
    commit'e girer. Dalı push et, `main`'e PR aç (başlık aynı; gövdede başlık,

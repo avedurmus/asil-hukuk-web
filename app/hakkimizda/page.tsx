@@ -17,18 +17,7 @@ export const metadata: Metadata = pageMetadata({
     images: [{ url: "/images/emre-durmus.jpg", width: 1024, height: 937, alt: "Av. Emre Durmuş" }],
 });
 
-const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'AboutPage',
-    'name': 'Hakkımızda',
-    'description': 'Asil Hukuk Bürosu ve Av. Emre Durmuş hakkında: tecrübe, değerler ve çalışma anlayışı.',
-    'url': 'https://asilhukuk.net/hakkimizda',
-    'about': { '@id': ORGANIZATION_ID },
-    'publisher': { '@id': ORGANIZATION_ID }
-}
-
 const personLd = {
-    '@context': 'https://schema.org',
     '@type': 'Person',
     '@id': 'https://asilhukuk.net/hakkimizda#emre-durmus',
     'name': 'Av. Emre Durmuş',
@@ -40,6 +29,20 @@ const personLd = {
         '@type': 'Organization',
         'name': 'İstanbul Barosu'
     },
+    'hasCredential': [
+        {
+            '@type': 'EducationalOccupationalCredential',
+            'name': 'Avukatlık ruhsatı ve İstanbul Barosu kaydı',
+            'credentialCategory': 'license',
+            'recognizedBy': { '@type': 'Organization', 'name': 'İstanbul Barosu' }
+        },
+        {
+            '@type': 'EducationalOccupationalCredential',
+            'name': 'Arabulucular Siciline kayıtlı arabulucu',
+            'credentialCategory': 'license',
+            'recognizedBy': { '@type': 'GovernmentOrganization', 'name': 'T.C. Adalet Bakanlığı' }
+        }
+    ],
     'knowsAbout': [
         'Boşanma ve Aile Hukuku',
         'Ceza Hukuku',
@@ -51,6 +54,18 @@ const personLd = {
     'sameAs': [
         'https://www.linkedin.com/in/avukat-emre-durmu%C5%9F-a5981523/'
     ]
+}
+
+/** Yazıların yazar bağlantısı bu sayfaya gelir; ProfilePage, yazarı arama motorlarına tanıtır. */
+const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': ['AboutPage', 'ProfilePage'],
+    'name': 'Hakkımızda',
+    'description': 'Asil Hukuk Bürosu ve Av. Emre Durmuş hakkında: tecrübe, değerler ve çalışma anlayışı.',
+    'url': 'https://asilhukuk.net/hakkimizda',
+    'about': { '@id': ORGANIZATION_ID },
+    'mainEntity': personLd,
+    'publisher': { '@id': ORGANIZATION_ID }
 }
 
 const credentials = [
@@ -92,10 +107,6 @@ export default function AboutPage() {
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-                />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd) }}
                 />
                 <script
                     type="application/ld+json"
@@ -142,6 +153,17 @@ export default function AboutPage() {
                                 arabulucudur; yani anlaşmazlıkların mahkemeye gitmeden, daha kısa sürede ve daha az
                                 masrafla çözülmesine de yardımcı olur. Çalışma anlayışı basittir: durumu dürüstçe
                                 anlatmak, süreci açıkça yürütmek ve haklarınızı korumak.
+                            </p>
+                            <p className="mt-5 leading-relaxed text-slate-400">
+                                Aile, iş, kira, ceza, miras ve icra hukuku konularındaki{" "}
+                                <Link prefetch={false} href="/blog" className="text-gold-300 underline underline-offset-4 hover:text-gold-200">
+                                    hukuk yazılarını
+                                </Link>{" "}
+                                ve{" "}
+                                <Link prefetch={false} href="/sss" className="text-gold-300 underline underline-offset-4 hover:text-gold-200">
+                                    sık sorulan soruların cevaplarını
+                                </Link>{" "}
+                                bu sitede yayımlar.
                             </p>
 
                             <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">

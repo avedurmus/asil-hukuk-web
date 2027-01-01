@@ -64,6 +64,18 @@ const args = process.argv.slice(2);
 const files = (args.length ? args.map((f) => path.resolve(f)) : fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")).map((f) => path.join(DIR, f)) : []).sort();
 
 const seenIds = new Map();
+
+/** Arama sonucunda aynı başlıkla çıkan iki yazı birbirinin sırasını düşürür; tüm yazıların arama başlıkları toplanır. */
+const searchTitles = new Map();
+for (const f of fs.existsSync(DIR) ? fs.readdirSync(DIR).filter((f) => f.endsWith(".json")) : []) {
+    try {
+        const { title, seoTitle } = JSON.parse(fs.readFileSync(path.join(DIR, f), "utf8"));
+        const key = (seoTitle ?? title).toLocaleLowerCase("tr");
+        searchTitles.set(key, [...(searchTitles.get(key) ?? []), f]);
+    } catch {
+        // Okunamayan dosya kendi denetiminde bildirilir.
+    }
+}
 let errorCount = 0;
 
 function check(file) {
@@ -94,6 +106,8 @@ function check(file) {
     // Arama sonucu görünümü: "<başlık> | Asil Hukuk" ~65, açıklama ~158 karakteri aşınca Google keser.
     if (post.title.length > SEO_TITLE_MAX && !post.seoTitle) errors.push(`başlık ${SEO_TITLE_MAX} karakteri aştığı için kısa "seoTitle" gerekli`);
     if (post.seoTitle !== undefined && (typeof post.seoTitle !== "string" || post.seoTitle.length < 15 || post.seoTitle.length > SEO_TITLE_MAX)) errors.push(`seoTitle 15–${SEO_TITLE_MAX} karakter olmalı`);
+    const sameTitle = searchTitles.get((post.seoTitle ?? post.title).toLocaleLowerCase("tr"))?.find((f) => f !== name);
+    if (sameTitle) errors.push(`arama başlığı başka bir yazıyla aynı, farklı bir "seoTitle" yazın: ${sameTitle}`);
     if (post.excerpt.length > SEO_DESC_MAX && !post.seoDescription) errors.push(`özet ${SEO_DESC_MAX} karakteri aştığı için "seoDescription" gerekli`);
     if (post.seoDescription !== undefined && (typeof post.seoDescription !== "string" || post.seoDescription.length < 110 || post.seoDescription.length > SEO_DESC_MAX)) errors.push(`seoDescription 110–${SEO_DESC_MAX} karakter olmalı`);
     if (!CATEGORIES.includes(post.category)) errors.push(`kategori şunlardan biri olmalı: ${CATEGORIES.join(", ")}`);

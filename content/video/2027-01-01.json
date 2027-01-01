@@ -1,0 +1,224 @@
+{
+    "dateISO": "2027-01-01",
+    "articleId": "miras-kalan-ev-icin-veraset-vergisi-odenir-mi-2027-istisna-tutari-beyan-suresi-ve-ceza",
+    "title": "Miras Kalan Ev İçin Veraset Vergisi Ödenir mi? 2027 İstisna Tutarı | 7338 s. K.",
+    "intro": "Annenizden ya da babanızdan bir ev kaldı. Veraset vergisi ödeyecek misiniz, beyannameyi ne zaman vereceksiniz, ev vergi ödenmeden satılır mı?\n\nBu videoda 2027 istisna tutarlarını ve beyanname kurallarını, Danıştay kararlarıyla anlatıyorum.",
+    "mevzuat": "7338 sayılı Veraset ve İntikal Vergisi Kanunu m. 4, 9, 10, 12, 16, 17 ve 19; 213 sayılı Vergi Usul Kanunu m. 342; Türk Medeni Kanunu m. 236 ve 606",
+    "tags": [
+        "veraset vergisi",
+        "veraset ve intikal vergisi",
+        "miras kalan ev",
+        "miras hukuku",
+        "2027"
+    ],
+    "cover": {
+        "title": "Miras kalan eve vergi var mı?",
+        "tag": "Veraset vergisi 2027",
+        "line1": "Çocuk ve eşe 3.716.191 TL istisna",
+        "line2": "7338 sayılı Kanun m. 4"
+    },
+    "scenes": [
+        {
+            "type": "simge",
+            "tag": "Soru",
+            "chapter": "Soru: Veraset vergisi ödenir mi?",
+            "text": "Babanızdan size bir ev kaldı. Veraset vergisi ödeyecek misiniz? Beyannameyi ne zaman vereceksiniz? Evi satmak isterseniz, önce vergiyi bitirmeniz gerekir mi?",
+            "items": [
+                {
+                    "title": "Miras kalan ev",
+                    "icon": "house",
+                    "cue": "bir ev kaldı"
+                },
+                {
+                    "title": "Beyanname",
+                    "icon": "file-text",
+                    "cue": "Beyannameyi"
+                },
+                {
+                    "title": "Satış",
+                    "icon": "hand-coins",
+                    "cue": "satmak"
+                }
+            ]
+        },
+        {
+            "type": "tanitim",
+            "text": "Merhaba, ben Avukat Emre Durmuş. Yeni yılın ilk gününde, miras yoluyla geçen mallar için yeni istisna tutarları yürürlüğe girdi. Bu videoda, veraset vergisinin nasıl hesaplandığını ve Danıştay kararlarını anlatacağım."
+        },
+        {
+            "type": "karsilastirma",
+            "tag": "Kısa cevap",
+            "chapter": "Kısa cevap: 2027 istisna tutarları",
+            "heading": "2027 istisna tutarları",
+            "source": "Veraset ve İntikal Vergisi Genel Tebliği, Seri No: 58",
+            "text": "Kısa cevap şu: Çoğu ailede vergi hiç çıkmayabilir. İki bin yirmi yedide, çocuklardan ve eşten her birinin payında, yaklaşık üç milyon yedi yüz bin liraya kadar vergi yok. Çocuk ya da torun yoksa, eş için bu tutar yaklaşık yedi milyon dört yüz bin lira.",
+            "items": [
+                {
+                    "title": "Çocuk ve eş, her biri",
+                    "note": "3.716.191 TL",
+                    "cue": "çocuklardan ve eşten"
+                },
+                {
+                    "title": "Çocuk yoksa eş",
+                    "note": "7.436.951 TL",
+                    "cue": "Çocuk ya da torun yoksa"
+                }
+            ]
+        },
+        {
+            "type": "vurgu",
+            "tag": "Değer",
+            "chapter": "Ev hangi değerle hesaplanır?",
+            "heading": "Ev nasıl değerlenir?",
+            "source": "7338 sayılı Kanun m. 10 ve 12",
+            "text": "Evin değeri nasıl bulunur? Piyasa fiyatı değil, belediyedeki emlak vergisi değeri esas alınır. İstisna her mirasçıya ayrı uygulanır. Ölen kişinin belgeli borçları ve cenaze masrafları da, beyannamede gösterilirse düşülür.",
+            "items": [
+                {
+                    "title": "Emlak vergisi değeri",
+                    "note": "Piyasa fiyatı değil",
+                    "cue": "emlak vergisi değeri"
+                },
+                {
+                    "title": "Borçlar düşülür",
+                    "note": "Beyannamede gösterilirse",
+                    "cue": "belgeli borçları"
+                }
+            ]
+        },
+        {
+            "type": "vurgu",
+            "tag": "Eşin payı",
+            "chapter": "Sağ kalan eşin payı",
+            "heading": "Önce mal rejimi",
+            "source": "Danıştay 7. Dairesi, 2022/3620 E., 2025/1924 K.",
+            "text": "Sağ kalan eş varsa, önce mal rejimi tasfiye edilir. Danıştay, iki bin yirmi beş tarihli kararında, mal rejimi gereği sağ kalan eşe ait olan değerlerin, mirasçıların beyannamesine girmeyeceğini belirtti.",
+            "items": [
+                {
+                    "title": "Eşin payı ayrılır",
+                    "note": "Beyannameye girmez",
+                    "cue": "mirasçıların beyannamesine"
+                }
+            ]
+        },
+        {
+            "type": "liste",
+            "tag": "Süre",
+            "chapter": "Beyanname süresi: dört ay",
+            "heading": "Beyanname süreleri",
+            "source": "7338 sayılı Kanun m. 9",
+            "text": "Beyanname ne zaman verilir? Ölüm Türkiye'de olduysa ve siz de Türkiye'deyseniz, ölüm tarihinden itibaren dört ay içinde. Yurt dışında yaşıyorsanız, altı ay içinde. Vergi çıkmasa bile, bankadaki parayı çekerken vergi dairesinden belge istenebilir.",
+            "items": [
+                {
+                    "title": "Türkiye'deki mirasçı",
+                    "note": "Dört ay",
+                    "cue": "dört ay"
+                },
+                {
+                    "title": "Yurt dışındaki mirasçı",
+                    "note": "Altı ay",
+                    "cue": "altı ay"
+                },
+                {
+                    "title": "Banka belge isteyebilir",
+                    "cue": "bankadaki parayı"
+                }
+            ]
+        },
+        {
+            "type": "karsilastirma",
+            "tag": "Mirasın reddi",
+            "chapter": "Beyanname mirası kabul mü?",
+            "heading": "İki ayrı süre",
+            "source": "Danıştay 3. Dairesi, 2018/3234 E., 2021/93 K.; Türk Medeni Kanunu m. 606",
+            "text": "Beyanname vermek mirası kabul etmek midir? Danıştay'a göre hayır, bu yalnızca yasal bir zorunluluktur. Ancak mirası reddetme süresi üç aydır. Bu iki süreyi ayrı ayrı takip edin.",
+            "items": [
+                {
+                    "title": "Beyanname",
+                    "note": "Mirası kabul sayılmaz",
+                    "cue": "yasal bir zorunluluktur"
+                },
+                {
+                    "title": "Mirasın reddi",
+                    "note": "Üç ay",
+                    "cue": "üç aydır"
+                }
+            ]
+        },
+        {
+            "type": "akis",
+            "tag": "Ek süre",
+            "chapter": "Beyanname vermezsem ne olur?",
+            "heading": "Vergi Usul Kanunu m. 342",
+            "source": "Danıştay 7. Dairesi, 2019/1828 E., 2022/4215 K.",
+            "text": "Beyannameyi geciktirdiyseniz, idare hemen cezalı vergi salamaz. Önce on beş gün beklenir. Sonra size tebliğ edilerek, on beş günlük yeni bir süre verilir. Danıştay, bu davet yapılmadan kesilen cezayı hukuka aykırı buldu.",
+            "items": [
+                {
+                    "title": "On beş gün beklenir",
+                    "icon": "clock",
+                    "cue": "on beş gün beklenir"
+                },
+                {
+                    "title": "Tebliğle yeni süre",
+                    "icon": "calendar-clock",
+                    "cue": "tebliğ edilerek"
+                },
+                {
+                    "title": "Sonra ceza",
+                    "icon": "scale",
+                    "cue": "cezayı"
+                }
+            ]
+        },
+        {
+            "type": "liste",
+            "tag": "Ödeme",
+            "chapter": "Taksit ve evin satışı",
+            "heading": "Ödeme ve tapu",
+            "source": "7338 sayılı Kanun m. 19",
+            "text": "Vergi çıkarsa, üç yıl içinde mayıs ve kasım aylarında taksitle ödenir. Ev, mirasçılar adına vergi beklenmeden tescil edilir. Ama eve düşen vergi tamamen ödenmeden ev satılamaz, üzerine ipotek de kurulamaz.",
+            "items": [
+                {
+                    "title": "Üç yılda altı taksit",
+                    "cue": "taksitle"
+                },
+                {
+                    "title": "Tescil beklemez",
+                    "cue": "tescil edilir"
+                },
+                {
+                    "title": "Satış için vergi ödenmeli",
+                    "cue": "satılamaz"
+                }
+            ]
+        },
+        {
+            "type": "ozet",
+            "tag": "Özet",
+            "chapter": "Özet: ne yapmalı?",
+            "heading": "Aklınızda kalsın",
+            "text": "Özetleyelim. Ölüm tarihini not edin. Evin emlak vergisi değerini belediyeden öğrenin. Borçları ve masrafları beyannamede gösterin. Evi satmadan önce vergi durumunu netleştirin.",
+            "items": [
+                {
+                    "title": "Ölüm tarihini not edin",
+                    "cue": "Ölüm tarihini"
+                },
+                {
+                    "title": "Emlak değerini öğrenin",
+                    "cue": "belediyeden"
+                },
+                {
+                    "title": "Borçları gösterin",
+                    "cue": "Borçları"
+                },
+                {
+                    "title": "Satıştan önce vergi",
+                    "cue": "satmadan önce"
+                }
+            ]
+        },
+        {
+            "type": "kapanis",
+            "text": "Yazının tamamını ve kararların künyelerini, asilhukuk.net adresinde bulabilirsiniz. Bu video bilgilendirme amaçlıdır. Her dosya, kendi koşullarına göre ayrıca değerlendirilir. İzlediğiniz için teşekkür ederim."
+        }
+    ]
+}

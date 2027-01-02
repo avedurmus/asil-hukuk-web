@@ -1,0 +1,128 @@
+{
+    "dateISO": "2027-01-02",
+    "articleId": "fatura-gec-odendi-hangi-faiz-istenir-ttk-1530-gec-odeme-faizi-otuz-gun-kurali-2027",
+    "title": "Fatura Geç Ödendi, Hangi Faiz İstenir? Otuz Gün Kuralı | TTK 1530",
+    "intro": "Bir firmaya mal sattınız ya da hizmet verdiniz, faturayı kestiniz ama ödeme gecikiyor. İhtar çekmeden faiz isteyebilir misiniz, hangi tarihten ve hangi oranda?\n\nBu videoda Türk Ticaret Kanunu m. 1530'daki geç ödeme kuralını ve mahkemelerin bu hükmü hangi ilişkilerde uyguladığını anlatıyorum.",
+    "mevzuat": "6102 sayılı Türk Ticaret Kanunu m. 18 ve 1530; 6098 sayılı Türk Borçlar Kanunu m. 117; 3095 sayılı Kanun m. 2",
+    "tags": [
+        "geç ödeme faizi",
+        "TTK 1530",
+        "temerrüt faizi",
+        "fatura alacağı",
+        "ticaret hukuku"
+    ],
+    "cover": {
+        "title": "Fatura geç ödendi, faiz istenir mi?",
+        "tag": "Geç ödeme faizi",
+        "line1": "Tedarikte otuz gün kuralı",
+        "line2": "Türk Ticaret Kanunu m. 1530"
+    },
+    "scenes": [
+        {
+            "type": "simge",
+            "tag": "Soru",
+            "chapter": "Soru: Geç ödenen faturaya faiz",
+            "text": "Bir firmaya mal sattınız, faturayı kestiniz. Ama ödeme haftalardır gelmiyor. Geciken günler için faiz isteyebilir misiniz? Bunun için önce ihtar çekmeniz gerekir mi?",
+            "items": [
+                { "title": "Kesilen fatura", "icon": "receipt-text", "cue": "faturayı kestiniz" },
+                { "title": "Geciken ödeme", "icon": "clock", "cue": "haftalardır" },
+                { "title": "İhtar gerekir mi?", "icon": "mail-warning", "cue": "ihtar çekmeniz" }
+            ]
+        },
+        {
+            "type": "tanitim",
+            "text": "Merhaba, ben Avukat Emre Durmuş. İki Ocak tarihli Resmî Gazete'de, geç ödemelerde uygulanacak faize ilişkin yeni tebliğ yayımlandı. Bu videoda, bu kuralın ne zaman uygulandığını ve mahkemelerin yaklaşımını anlatacağım."
+        },
+        {
+            "type": "liste",
+            "tag": "Kısa cevap",
+            "chapter": "Kısa cevap: tedarikte ihtar gerekmez",
+            "heading": "Tedarikte ihtarsız temerrüt",
+            "source": "Türk Ticaret Kanunu m. 1530/2 ve 3",
+            "text": "Kısa cevap şu: İşletmeler arasındaki mal ve hizmet tedarikinde, ödeme günü geçince ihtar gerekmez. Borçlu kendiliğinden temerrüde düşer. Faiz, sözleşmede yazmasa bile, ödeme süresinin bittiği günden itibaren işler.",
+            "items": [
+                { "title": "İhtar gerekmez", "cue": "ihtar gerekmez" },
+                { "title": "Kendiliğinden temerrüt", "cue": "kendiliğinden" },
+                { "title": "Faiz süre bitince başlar", "note": "Sözleşmede yazmasa bile", "cue": "Faiz, sözleşmede" }
+            ]
+        },
+        {
+            "type": "akis",
+            "tag": "Otuz gün",
+            "chapter": "Ödeme günü yoksa: otuz gün",
+            "heading": "Ödeme günü yazılmamışsa",
+            "source": "Türk Ticaret Kanunu m. 1530/4",
+            "text": "Sözleşmede ödeme günü hiç yoksa ne olur? Süre, faturanın karşı tarafa ulaştığı günden başlar. Otuz günün sonunda borçlu temerrüde düşer. Bu yüzden faturanın ne zaman alındığını gösteren kaydı saklayın.",
+            "items": [
+                { "title": "Fatura ulaşır", "icon": "file-text", "cue": "karşı tarafa ulaştığı" },
+                { "title": "Otuz gün", "icon": "calendar-clock", "cue": "Otuz günün" },
+                { "title": "Faiz işler", "icon": "scale", "cue": "temerrüde düşer" }
+            ]
+        },
+        {
+            "type": "vurgu",
+            "tag": "Üst sınır",
+            "chapter": "Altmış gün sınırı",
+            "heading": "60 gün",
+            "source": "Türk Ticaret Kanunu m. 1530/5 ve 8",
+            "text": "Sözleşmeye yazılabilecek ödeme süresi de sınırsız değil. Kural olarak en fazla altmış gün. Alacaklı küçük ya da orta ölçekli bir işletmeyse veya borçlu büyük bir işletmeyse, bu süre hiçbir şekilde aşılamaz.",
+            "items": [
+                { "title": "En fazla altmış gün", "note": "Küçük işletmede kesin sınır", "cue": "en fazla altmış gün" }
+            ]
+        },
+        {
+            "type": "vurgu",
+            "tag": "Oran",
+            "chapter": "Faiz oranını kim belirler?",
+            "heading": "Merkez Bankası",
+            "source": "Türk Ticaret Kanunu m. 1530/7; Sakarya BAM 7. HD, 2024/2058 E., 2025/124 K.",
+            "text": "Sözleşmede faiz oranı yoksa, oranı her yıl ocak ayında Merkez Bankası ilan eder. Sakarya Bölge Adliye Mahkemesi, iki bin yirmi beş tarihli kararında, ticari faize sekiz puan ekleyerek yapılan hesabı hatalı buldu. Fatura yılı için ilan edilen oran esas alınmalı.",
+            "items": [
+                { "title": "Her yıl ocakta ilan", "note": "Fatura yılının oranı", "cue": "Merkez Bankası ilan eder" }
+            ]
+        },
+        {
+            "type": "karsilastirma",
+            "tag": "Tartışma",
+            "chapter": "Yargıtay: hüküm kime uygulanır?",
+            "heading": "Dar mı, geniş mi?",
+            "source": "Yargıtay 6. Hukuk Dairesi, 2024/2582 E., 2025/2591 K.",
+            "text": "Asıl tartışma kapsamda. Yargıtay altıncı hukuk dairesi, iki bin yirmi beşte, bu hükmün üreticileri ve küçük işletmeleri güçlü alıcılara karşı koruduğunu söyledi. Koşullar yoksa ihtar gerekir. Kararın karşı oy yazısı ise, iki tacir arasındaki her tedarikte uygulanması gerektiğini yazdı.",
+            "items": [
+                { "title": "Çoğunluk görüşü", "note": "Küçük tedarikçiyi korur", "cue": "güçlü alıcılara" },
+                { "title": "Karşı oy", "note": "Her tacir arası tedarik", "cue": "karşı oy yazısı" }
+            ]
+        },
+        {
+            "type": "liste",
+            "tag": "Bölge adliye",
+            "chapter": "Satım, hizmet ve eser sözleşmesi",
+            "heading": "Özel faizin uygulanmadığı örnekler",
+            "source": "İstanbul BAM 14. ve 17. HD, 2026/978 K., 2025/351 K.; Samsun BAM 3. HD, 2022/1237 K.",
+            "text": "Bölge adliye mahkemeleri de çoğunlukla dar yorumu benimsiyor. Olağan bir ticari satımda, bir güvenlik hizmeti sözleşmesinde ve eser sözleşmesinde bu özel faiz uygulanmadı. Kesin vade ve ihtar yoksa, faiz ancak icra takibinin başladığı günden istenebildi.",
+            "items": [
+                { "title": "Olağan ticari satım", "cue": "Olağan bir ticari satımda" },
+                { "title": "Güvenlik hizmeti", "cue": "güvenlik hizmeti" },
+                { "title": "Eser sözleşmesi", "cue": "eser sözleşmesinde" },
+                { "title": "Faiz takip tarihinden", "note": "Vade ve ihtar yoksa", "cue": "icra takibinin" }
+            ]
+        },
+        {
+            "type": "ozet",
+            "tag": "Özet",
+            "chapter": "Özet: ne yapmalı?",
+            "heading": "Aklınızda kalsın",
+            "text": "Özetleyelim. Sözleşmeye kesin bir ödeme günü yazın. Faiz oranını da sözleşmede belirleyin. Vade yoksa, noter ya da kayıtlı elektronik posta ile ihtar çekin. Geç ödemeyi kabul ederken faiz hakkınızı yazılı olarak saklı tutun.",
+            "items": [
+                { "title": "Kesin ödeme günü", "cue": "kesin bir ödeme günü" },
+                { "title": "Faiz oranı sözleşmede", "cue": "Faiz oranını" },
+                { "title": "Noter veya KEP ile ihtar", "cue": "noter ya da" },
+                { "title": "Faiz hakkını saklı tutun", "cue": "saklı tutun" }
+            ]
+        },
+        {
+            "type": "kapanis",
+            "text": "Yazının tamamını ve kararların künyelerini, asilhukuk.net adresinde bulabilirsiniz. Bu video bilgilendirme amaçlıdır. Her dosya, kendi koşullarına göre ayrıca değerlendirilir. İzlediğiniz için teşekkür ederim."
+        }
+    ]
+}
